@@ -2,6 +2,9 @@
   const STORAGE_KEY = "tlu_mech_done_v1";
   const allChapters = [...(window.TLU_STATICS || []), ...(window.TLU_KINEMATICS || [])];
   const guides = window.TLU_GUIDES || {};
+  const formulas = window.TLU_FORMULAS || [];
+  const formulaMap = window.TLU_FORMULA_MAP || {};
+  const stepFormulas = window.TLU_STEP_FORMULAS || {};
 
   const state = {
     view: "guide",
@@ -13,6 +16,7 @@
     supportFilter: "ALL",
     supportFlashcardMode: false,
     revealedSupports: new Set(),
+    formulaFilter: "ALL",
     quizAnswers: {},
     theoryOpen: {}
   };
@@ -21,6 +25,7 @@
   const sidebarEl = document.getElementById("sidebar");
   const backdropEl = document.getElementById("backdrop");
   const searchEl = document.getElementById("searchInput");
+  const modalEl = document.getElementById("formulaModal");
 
   function saveDone() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.doneIds]));
@@ -160,10 +165,27 @@
     const stepsHtml = p.steps
       .map((st, idx) => {
         if (idx < revealed) {
+          const fIds = (stepFormulas[p.id] && stepFormulas[p.id][idx]) || [];
+          const chipsHtml = fIds.length
+            ? `<div class="step-formulas">
+                 <span class="step-formulas-label">Công thức áp dụng:</span>
+                 ${fIds
+                   .map((fid) => {
+                     const f = formulaMap[fid];
+                     if (!f) return "";
+                     return `<button class="formula-chip" type="button" data-action="open-formula" data-fid="${fid}">
+                       <span class="formula-chip-badge">fx</span>
+                       <span>${f.name}</span>
+                     </button>`;
+                   })
+                   .join("")}
+               </div>`
+            : "";
           return `
             <div class="step-item">
               <div class="step-title">${st.title}</div>
               <div class="step-content">${st.html}</div>
+              ${chipsHtml}
             </div>`;
         }
         return `
@@ -541,6 +563,107 @@
     `;
   }
 
+  function getRelatedProblemsForFormula(fid) {
+    const out = [];
+    for (const ch of allChapters) {
+      for (const p of ch.problems) {
+        const arr = stepFormulas[p.id] || [];
+        if (arr.some((stepList) => stepList.includes(fid))) {
+          out.push({ view: ch.id, pid: p.id });
+        }
+      }
+    }
+    return out;
+  }
+
+  function openFormulaModal(fid) {
+    const f = formulaMap[fid];
+    if (!f || !modalEl) return;
+    const related = getRelatedProblemsForFormula(fid);
+    modalEl.innerHTML = `
+      <div class="formula-modal">
+        <div class="formula-modal-head">
+          <div>
+            <span class="badge-group">${f.chapter}</span>
+            <h2 id="formulaModalTitle" class="formula-modal-title">${f.name}</h2>
+          </div>
+          <button class="btn btn-sm" type="button" data-action="close-formula">Đóng</button>
+        </div>
+
+        <div class="formula-hero">${f.formulaHtml}</div>
+
+        <div class="formula-section-title">Giải thích ký hiệu &amp; đơn vị</div>
+        <ul class="formula-vars">${f.variables.map((v) => `<li>${v}</li>`).join("")}</ul>
+
+        <div class="formula-section-title">Khi nào áp dụng?</div>
+        <p style="margin:0 0 8px;">${f.whenToUse}</p>
+
+        <div class="trap-box"><strong>Mẹo nhớ nhanh:</strong> ${f.memoryTip}</div>
+
+        ${related.length
+          ? `<div class="formula-section-title">Bài tập sử dụng công thức này (${related.length} bài)</div>
+             <div class="formula-related">
+               ${related
+                 .map(
+                   (r) =>
+                     `<button class="pill-btn" type="button" data-action="jump-from-formula" data-view="${r.view}" data-pid="${r.pid}">Bài ${r.pid}</button>`
+                 )
+                 .join("")}
+             </div>`
+          : ""}
+      </div>
+    `;
+    modalEl.hidden = false;
+  }
+
+  function closeFormulaModal() {
+    if (modalEl) {
+      modalEl.hidden = true;
+      modalEl.innerHTML = "";
+    }
+  }
+
+  function renderFormulasView() {
+    const chaptersFilter = ["ALL", "Chương 1", "Chương 2", "Chương 3", "Chương 5", "Chương 6"];
+    const list = state.formulaFilter === "ALL" ? formulas : formulas.filter((f) => f.chapter === state.formulaFilter);
+
+    return `
+      <div class="page-header">
+        <h1>Kho 29 Công thức Giải nhanh (Mở nổi Tra cứu)</h1>
+        <p>Bấm vào từng thẻ để mở cửa sổ nổi xem ký hiệu, điều kiện áp dụng, mẹo nhớ nhanh và các bài tập liên quan.</p>
+      </div>
+
+      <section class="card">
+        <div class="problem-pills" style="margin-bottom:0;">
+          ${chaptersFilter
+            .map(
+              (cf) =>
+                `<button class="pill-btn ${state.formulaFilter === cf ? "active" : ""}" data-action="filter-formula" data-val="${cf}">${cf === "ALL" ? `Tất cả (${formulas.length})` : cf}</button>`
+            )
+            .join("")}
+        </div>
+      </section>
+
+      <div class="formula-grid">
+        ${list
+          .map(
+            (f) => `
+          <div class="formula-card-mini">
+            <div>
+              <span class="badge-group">${f.chapter}</span>
+              <h3 style="margin:6px 0;">${f.name}</h3>
+              <div class="math-block" style="font-size:0.96em;">${f.formulaHtml}</div>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" data-action="open-formula" data-fid="${f.id}">
+              Mở chi tiết &amp; Mẹo nhớ
+            </button>
+          </div>`
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
   function render() {
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.classList.toggle("active", !state.searchQuery && btn.dataset.view === state.view);
@@ -551,6 +674,8 @@
       html = renderSearchView(state.searchQuery);
     } else if (state.view === "guide") {
       html = renderGuideView();
+    } else if (state.view === "formulas") {
+      html = renderFormulasView();
     } else if (state.view === "converter") {
       html = renderConverterView();
     } else if (state.view === "supports") {
@@ -677,6 +802,21 @@
       state.activeProblemByChapter[state.view] = actBtn.dataset.pid;
       render();
       window.scrollTo({ top: 0 });
+    } else if (action === "open-formula") {
+      openFormulaModal(actBtn.dataset.fid);
+    } else if (action === "close-formula") {
+      closeFormulaModal();
+    } else if (action === "filter-formula") {
+      state.formulaFilter = actBtn.dataset.val;
+      render();
+    } else if (action === "jump-from-formula") {
+      closeFormulaModal();
+      state.searchQuery = "";
+      if (searchEl) searchEl.value = "";
+      state.view = actBtn.dataset.view;
+      state.activeProblemByChapter[state.view] = actBtn.dataset.pid;
+      render();
+      window.scrollTo({ top: 0 });
     } else if (action === "answer-quiz") {
       state.quizAnswers[Number(actBtn.dataset.qi)] = Number(actBtn.dataset.oi);
       render();
@@ -701,6 +841,18 @@
   backdropEl.addEventListener("click", () => {
     sidebarEl.classList.remove("open");
     backdropEl.classList.remove("open");
+  });
+
+  if (modalEl) {
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeFormulaModal();
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modalEl && !modalEl.hidden) {
+      closeFormulaModal();
+    }
   });
 
   updateProgressUI();
