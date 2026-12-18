@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập Cơ học Kỹ thuật — ĐH Thủy lợi (TLU)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Menu điều hướng học phần">
+      <div class="brand">
+        <h1 class="brand-title">Cơ học Kỹ thuật TLU</h1>
+        <p class="brand-sub">Sổ tay tương tác 5 chương (42 bài)</p>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-row">
+          <span>Tiến độ đã nắm</span>
+          <span id="progressText">0 / 42 bài</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Tìm bài (vd: 3-8, C5-6, Coriolis)..."
+          aria-label="Tìm kiếm bài tập hoặc chủ đề"
+        >
+      </div>
+
+      <nav class="nav-group" aria-label="Kỹ năng và Công cụ">
+        <p class="nav-group-title">Kỹ năng &amp; Công cụ</p>
+        <button class="nav-btn active" data-view="guide">
+          <span>Cẩm nang Tư duy &amp; Trình bày</span>
+          <span class="nav-count">5 bước</span>
+        </button>
+        <button class="nav-btn" data-view="converter">
+          <span>Máy tính Đổi đơn vị SI &harr; US</span>
+          <span class="nav-count">7 nhóm</span>
+        </button>
+        <button class="nav-btn" data-view="supports">
+          <span>20 Loại Liên kết (Flashcard)</span>
+          <span class="nav-count">2D/3D</span>
+        </button>
+        <button class="nav-btn" data-view="traps">
+          <span>12 Bẫy Phòng thi Kinh điển</span>
+          <span class="nav-count">12</span>
+        </button>
+        <button class="nav-btn" data-view="quiz">
+          <span>Kiểm tra nhanh Tư duy</span>
+          <span class="nav-count">10 câu</span>
+        </button>
+      </nav>
+
+      <nav class="nav-group" aria-label="Các chương học phần">
+        <p class="nav-group-title">Chương trình Học (Ch. 1–6, không Ch. 4)</p>
+        <button class="nav-btn" data-view="ch1">
+          <span>Ch. 1: Nền tảng &amp; Hệ đơn vị</span>
+          <span class="nav-count">5</span>
+        </button>
+        <button class="nav-btn" data-view="ch2">
+          <span>Ch. 2: Véctơ lực &amp; Mômen</span>
+          <span class="nav-count">10</span>
+        </button>
+        <button class="nav-btn" data-view="ch3">
+          <span>Ch. 3: Cân bằng &amp; Vẽ FBD</span>
+          <span class="nav-count">10</span>
+        </button>
+        <button class="nav-btn" data-view="ch5">
+          <span>Ch. 5: Động học Chất điểm</span>
+          <span class="nav-count">9</span>
+        </button>
+        <button class="nav-btn" data-view="ch6">
+          <span>Ch. 6: Vật rắn &amp; Coriolis</span>
+          <span class="nav-count">8</span>
+        </button>
+      </nav>
+    </aside>
+
+    <div class="main-area">
+      <header class="mobile-topbar">
+        <button id="menuToggle" class="menu-toggle" type="button">Danh mục</button>
+        <strong>Cơ học Kỹ thuật TLU</strong>
+        <span id="mobileProgress" style="font-size:12.5px;color:#486581;">0/42</span>
+      </header>
+
+      <main id="mainContent" class="content-container" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <script src="data/guides.js"></script>
+  <script src="data/chapters-statics.js"></script>
+  <script src="data/chapters-kinematics.js"></script>
+  <script src="svg-diagrams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

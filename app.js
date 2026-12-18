@@ -1,0 +1,708 @@
+(function () {
+  const STORAGE_KEY = "tlu_mech_done_v1";
+  const allChapters = [...(window.TLU_STATICS || []), ...(window.TLU_KINEMATICS || [])];
+  const guides = window.TLU_GUIDES || {};
+
+  const state = {
+    view: "guide",
+    searchQuery: "",
+    activeProblemByChapter: {},
+    layers: {}, // problemId -> { showFbd, showAxes, showHints }
+    revealedSteps: {}, // problemId -> number of revealed steps (1..4)
+    doneIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")),
+    supportFilter: "ALL",
+    supportFlashcardMode: false,
+    revealedSupports: new Set(),
+    quizAnswers: {},
+    theoryOpen: {}
+  };
+
+  const mainEl = document.getElementById("mainContent");
+  const sidebarEl = document.getElementById("sidebar");
+  const backdropEl = document.getElementById("backdrop");
+  const searchEl = document.getElementById("searchInput");
+
+  function saveDone() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.doneIds]));
+    updateProgressUI();
+  }
+
+  function totalProblemsCount() {
+    return allChapters.reduce((sum, ch) => sum + ch.problems.length, 0);
+  }
+
+  function updateProgressUI() {
+    const total = totalProblemsCount();
+    const done = state.doneIds.size;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    const pText = document.getElementById("progressText");
+    const pFill = document.getElementById("progressFill");
+    const mProg = document.getElementById("mobileProgress");
+    if (pText) pText.textContent = `${done} / ${total} bài`;
+    if (pFill) pFill.style.width = `${pct}%`;
+    if (mProg) mProg.textContent = `${done}/${total}`;
+  }
+
+  function getLayerState(id) {
+    if (!state.layers[id]) {
+      state.layers[id] = { showFbd: true, showAxes: true, showHints: false };
+    }
+    return state.layers[id];
+  }
+
+  function getRevealedCount(id) {
+    if (state.revealedSteps[id] === undefined) {
+      state.revealedSteps[id] = 1;
+    }
+    return state.revealedSteps[id];
+  }
+
+  function findProblemById(problemId) {
+    for (const ch of allChapters) {
+      const p = ch.problems.find((x) => x.id === problemId);
+      if (p) return { chapter: ch, problem: p };
+    }
+    return null;
+  }
+
+  function formatSigFigs(num, sig = 3) {
+    if (!isFinite(num)) return "0";
+    if (num === 0) return "0";
+    const abs = Math.abs(num);
+    if (abs >= 1e-4 && abs < 1e6) {
+      return Number(num.toPrecision(sig)).toString().replace(".", ",");
+    }
+    return num.toExponential(sig - 1).replace(".", ",");
+  }
+
+  /* === CONVERTER DATA === */
+  const CONVERTER_GROUPS = {
+    length: {
+      label: "Chiều dài",
+      base: "m",
+      units: {
+        m: { name: "Mét (m)", toBase: 1 },
+        mm: { name: "Milimét (mm)", toBase: 0.001 },
+        ft: { name: "Foot (ft)", toBase: 0.3048 },
+        in: { name: "Inch (in)", toBase: 0.0254 },
+        mi: { name: "Dặm (mi)", toBase: 1609.344 }
+      }
+    },
+    force: {
+      label: "Lực / Trọng lượng",
+      base: "N",
+      units: {
+        N: { name: "Newton (N)", toBase: 1 },
+        kN: { name: "Kilonewton (kN)", toBase: 1000 },
+        lb: { name: "Pound-force (lb)", toBase: 4.4482216 },
+        kip: { name: "Kip (1000 lb)", toBase: 4448.2216 }
+      }
+    },
+    mass: {
+      label: "Khối lượng",
+      base: "kg",
+      units: {
+        kg: { name: "Kilôgam (kg)", toBase: 1 },
+        tan: { name: "Tấn (1000 kg)", toBase: 1000 },
+        slug: { name: "Slug (lb\u00B7s\u00B2/ft)", toBase: 14.593903 }
+      }
+    },
+    moment: {
+      label: "Mômen / Ngẫu lực",
+      base: "Nm",
+      units: {
+        Nm: { name: "Newton-mét (N\u00B7m)", short: "N\u00B7m", toBase: 1 },
+        kNm: { name: "Kilonewton-mét (kN\u00B7m)", short: "kN\u00B7m", toBase: 1000 },
+        lbft: { name: "Pound-foot (lb\u00B7ft)", short: "lb\u00B7ft", toBase: 1.355818 },
+        lbin: { name: "Pound-inch (lb\u00B7in)", short: "lb\u00B7in", toBase: 0.112985 }
+      }
+    },
+    pressure: {
+      label: "Áp suất / Ứng suất",
+      base: "Pa",
+      units: {
+        Pa: { name: "Pascal (N/m\u00B2)", toBase: 1 },
+        kPa: { name: "Kilopascal (kPa)", toBase: 1000 },
+        psf: { name: "lb/ft\u00B2 (psf)", toBase: 47.880259 },
+        psi: { name: "lb/in\u00B2 (psi)", toBase: 6894.7573 }
+      }
+    },
+    velocity: {
+      label: "Vận tốc dài",
+      base: "ms",
+      units: {
+        ms: { name: "Mét/giây (m/s)", toBase: 1 },
+        kmh: { name: "Km/giờ (km/h)", toBase: 1 / 3.6 },
+        fts: { name: "Foot/giây (ft/s)", toBase: 0.3048 },
+        mih: { name: "Dặm/giờ (mi/h)", toBase: 0.44704 }
+      }
+    },
+    omega: {
+      label: "Tốc độ quay góc",
+      base: "rads",
+      units: {
+        rads: { name: "Radian/giây (rad/s)", toBase: 1 },
+        rpm: { name: "Vòng/phút (rpm)", toBase: (2 * Math.PI) / 60 },
+        degs: { name: "Độ/giây (\u00B0/s)", toBase: Math.PI / 180 }
+      }
+    }
+  };
+
+  let convState = { group: "moment", from: "lbft", to: "Nm", value: "450" };
+
+  /* === RENDERERS === */
+  function renderProblemCard(p, chId) {
+    const layers = getLayerState(p.id);
+    const revealed = getRevealedCount(p.id);
+    const isDone = state.doneIds.has(p.id);
+    const svgHtml = window.TLU_SVG.renderProblemSvg(p.id, layers);
+
+    const stepsHtml = p.steps
+      .map((st, idx) => {
+        if (idx < revealed) {
+          return `
+            <div class="step-item">
+              <div class="step-title">${st.title}</div>
+              <div class="step-content">${st.html}</div>
+            </div>`;
+        }
+        return `
+          <div class="step-item locked">
+            <span><strong>${st.title}</strong> (đang ẩn để bạn tự nháp trước)</span>
+            <button class="btn btn-sm" data-action="reveal-step" data-id="${p.id}" data-step="${idx + 1}">Mở bước này</button>
+          </div>`;
+      })
+      .join("");
+
+    const showResult = revealed >= p.steps.length;
+
+    return `
+      <article class="problem-card" id="prob-${p.id}">
+        <div class="problem-head">
+          <div class="problem-title-wrap">
+            <span class="problem-id">${p.id}</span>
+            <h2 class="problem-title">${p.title}</h2>
+            <span class="tag">${p.topic}</span>
+            <span class="tag">Hệ ${p.unitSystem}</span>
+          </div>
+          <button class="btn btn-teal btn-sm ${isDone ? "is-done" : ""}" data-action="toggle-done" data-id="${p.id}">
+            ${isDone ? "Đã nắm bài này" : "Đánh dấu đã nắm"}
+          </button>
+        </div>
+
+        <div class="problem-statement">${p.statement}</div>
+
+        <div class="diagram-box">
+          <div class="diagram-toolbar">
+            <span class="diagram-label">Sơ đồ Kỹ thuật Tương tác</span>
+            <div class="layer-toggles">
+              <button class="layer-btn ${layers.showFbd ? "active" : ""}" data-action="toggle-layer" data-id="${p.id}" data-layer="showFbd">
+                Lớp FBD / Véctơ
+              </button>
+              <button class="layer-btn ${layers.showAxes ? "active" : ""}" data-action="toggle-layer" data-id="${p.id}" data-layer="showAxes">
+                Hệ trục Tự do / Tâm I
+              </button>
+              <button class="layer-btn ${layers.showHints ? "active-amber" : ""}" data-action="toggle-layer" data-id="${p.id}" data-layer="showHints">
+                Gợi ý Góc &amp; Tỷ lệ
+              </button>
+            </div>
+          </div>
+          <div class="diagram-canvas">${svgHtml}</div>
+        </div>
+
+        <div class="steps-toolbar">
+          <strong>Hướng dẫn Trình bày Tự luận (${revealed}/${p.steps.length} bước)</strong>
+          <div class="steps-actions">
+            ${revealed < p.steps.length
+              ? `<button class="btn btn-primary btn-sm" data-action="reveal-next" data-id="${p.id}">Hiện bước tiếp theo</button>`
+              : ""}
+            <button class="btn btn-sm" data-action="reveal-all" data-id="${p.id}">Mở tất cả</button>
+            <button class="btn btn-sm" data-action="collapse-steps" data-id="${p.id}">Thu gọn</button>
+          </div>
+        </div>
+
+        <div class="step-list">${stepsHtml}</div>
+
+        ${showResult
+          ? `<div class="answer-box"><strong>Đáp số chuẩn (3 chữ số có nghĩa):</strong> ${p.answer}</div>
+             <div class="trap-box"><strong>Bẫy cần tránh:</strong> ${p.trap}</div>`
+          : ""}
+      </article>
+    `;
+  }
+
+  function renderChapterView(ch) {
+    const activeId = state.activeProblemByChapter[ch.id] || "ALL";
+    const isTheoryOpen = Boolean(state.theoryOpen[ch.id]);
+    const listToShow = activeId === "ALL" ? ch.problems : ch.problems.filter((p) => p.id === activeId);
+
+    const pillsHtml = `
+      <div class="problem-pills">
+        <button class="pill-btn ${activeId === "ALL" ? "active" : ""}" data-action="pick-problem" data-ch="${ch.id}" data-pid="ALL">
+          Tất cả (${ch.problems.length} bài)
+        </button>
+        ${ch.problems
+          .map((p) => {
+            const doneCls = state.doneIds.has(p.id) ? "done-pill" : "";
+            const actCls = activeId === p.id ? "active" : "";
+            return `<button class="pill-btn ${doneCls} ${actCls}" data-action="pick-problem" data-ch="${ch.id}" data-pid="${p.id}">${p.id}</button>`;
+          })
+          .join("")}
+      </div>`;
+
+    return `
+      <div class="page-header">
+        <h1>${ch.code}: ${ch.title}</h1>
+        <p>${ch.subtitle}</p>
+      </div>
+
+      <section class="card">
+        <button class="theory-toggle" data-action="toggle-theory" data-ch="${ch.id}" aria-expanded="${isTheoryOpen}">
+          <h2>Tóm tắt Lý thuyết &amp; Công thức Trọng tâm</h2>
+          <span class="btn btn-sm">${isTheoryOpen ? "Thu gọn" : "Mở xem nhanh"}</span>
+        </button>
+        <div class="theory-body" ${isTheoryOpen ? "" : "hidden"}>${ch.theoryHtml}</div>
+      </section>
+
+      ${pillsHtml}
+      ${listToShow.map((p) => renderProblemCard(p, ch.id)).join("")}
+    `;
+  }
+
+  function renderGuideView() {
+    const flowHtml = (guides.thinkingFlow || [])
+      .map(
+        (b) => `
+        <div class="step-item">
+          <div class="step-title">${b.branch}</div>
+          <ul>${b.items.map((it) => `<li>${it}</li>`).join("")}</ul>
+        </div>`
+      )
+      .join("");
+
+    const presHtml = (guides.presentationSteps || [])
+      .map(
+        (st) => `
+        <div class="step-item">
+          <div class="step-title">${st.title}</div>
+          <p>${st.desc}</p>
+        </div>`
+      )
+      .join("");
+
+    const axesRows = (guides.axesStrategies || [])
+      .map(
+        (row) => `<tr><td>${row.situation}</td><td>${row.choice}</td><td>${row.benefit}</td></tr>`
+      )
+      .join("");
+
+    const samplesHtml = (guides.sampleIds || [])
+      .map((pid) => {
+        const found = findProblemById(pid);
+        if (!found) return "";
+        state.revealedSteps[pid] = found.problem.steps.length;
+        return renderProblemCard(found.problem, found.chapter.id);
+      })
+      .join("");
+
+    return `
+      <div class="page-header">
+        <h1>Cẩm nang Tư duy, Vẽ hình, Trục tự do &amp; Trình bày Tự luận</h1>
+        <p>Quy trình chuẩn hóa cho cả 5 chương Cơ học Kỹ thuật ĐH Thủy lợi (Ch. 1, 2, 3, 5, 6 &mdash; lớp không học Ch. 4).</p>
+      </div>
+
+      <section class="card">
+        <h2>Lưu đồ Nhận dạng Bài toán trong 30 Giây</h2>
+        <div class="step-list">${flowHtml}</div>
+      </section>
+
+      <section class="card">
+        <h2>Khung Trình bày Tự luận 5 Bước Chuẩn Chấm Điểm TLU</h2>
+        <div class="step-list">${presHtml}</div>
+      </section>
+
+      <section class="card">
+        <h2>Chiến thuật Chọn Hệ trục Tự do &amp; Tâm Lấy Mômen Tối ưu</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Tình huống trên đề bài</th><th>Cách chọn tối ưu</th><th>Lợi ích trực tiếp</th></tr></thead>
+            <tbody>${axesRows}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Hai Bài Mẫu Tự luận 10/10 Điểm (Bài 3-8 Tĩnh học &amp; Bài 6-7 Coriolis)</h2>
+        <p>Đã mở sẵn cả 4 bước và sơ đồ SVG tương tác để bạn xem cách trình bày mẫu.</p>
+      </section>
+      ${samplesHtml}
+    `;
+  }
+
+  function renderConverterView() {
+    const grp = CONVERTER_GROUPS[convState.group];
+    const unitKeys = Object.keys(grp.units);
+    if (!grp.units[convState.from]) convState.from = unitKeys[0];
+    if (!grp.units[convState.to]) convState.to = unitKeys[1] || unitKeys[0];
+
+    const numVal = parseFloat(String(convState.value).replace(",", "."));
+    const valid = !isNaN(numVal);
+    const fromU = grp.units[convState.from];
+    const toU = grp.units[convState.to];
+    const factor = fromU.toBase / toU.toBase;
+    const rawOut = valid ? numVal * factor : 0;
+
+    return `
+      <div class="page-header">
+        <h1>Máy tính Đổi Đơn vị Kỹ thuật SI &harr; Hệ Anh (US)</h1>
+        <p>Quy đổi tức thời và hiển thị bước tính trung gian + đáp số làm tròn 3 chữ số có nghĩa chuẩn TLU.</p>
+      </div>
+
+      <section class="card">
+        <div class="converter-grid">
+          <div class="field">
+            <label for="convGroup">Nhóm đại lượng</label>
+            <select id="convGroup">
+              ${Object.entries(CONVERTER_GROUPS)
+                .map(([k, v]) => `<option value="${k}" ${k === convState.group ? "selected" : ""}>${v.label}</option>`)
+                .join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label for="convVal">Giá trị cần đổi</label>
+            <input id="convVal" type="text" value="${convState.value}" placeholder="Nhập số...">
+          </div>
+          <div class="field">
+            <label for="convFrom">Từ đơn vị</label>
+            <select id="convFrom">
+              ${unitKeys.map((k) => `<option value="${k}" ${k === convState.from ? "selected" : ""}>${grp.units[k].name}</option>`).join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label for="convTo">Sang đơn vị</label>
+            <select id="convTo">
+              ${unitKeys.map((k) => `<option value="${k}" ${k === convState.to ? "selected" : ""}>${grp.units[k].name}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+
+        <div class="converter-result">
+          <div class="converter-main">
+            ${valid ? `Kết quả chuẩn (3 chữ số có nghĩa): ${formatSigFigs(rawOut, 3)} ${toU.short || convState.to}` : "Vui lòng nhập giá trị số hợp lệ"}
+          </div>
+          ${valid
+            ? `<div>Giá trị chính xác: <span class="math">${rawOut.toFixed(6).replace(".", ",")}</span> | Cách viết tự luận: <span class="math">${convState.value} &times; ${factor.toPrecision(6).replace(".", ",")} = ${formatSigFigs(rawOut, 3)}</span></div>`
+            : ""}
+        </div>
+
+        <h3>Quy tắc vàng về gia tốc trọng trường g</h3>
+        <ul>
+          <li>Bài cho đơn vị <strong>m, kg, N</strong> &rArr; dùng <strong>g = 9,81 m/s<sup>2</sup></strong>.</li>
+          <li>Bài cho đơn vị <strong>ft, lb</strong> &rArr; dùng <strong>g = 32,2 ft/s<sup>2</sup></strong> (và nhớ <code>lb</code> bản thân đã là lực).</li>
+        </ul>
+      </section>
+    `;
+  }
+
+  function renderSupportsView() {
+    const all = guides.supports || [];
+    const list = state.supportFilter === "ALL" ? all : all.filter((s) => s.group === state.supportFilter);
+
+    return `
+      <div class="page-header">
+        <h1>20 Loại Liên kết Phẳng (2D) &amp; Không gian (3D)</h1>
+        <p>Đầy đủ Bảng 3-1 (10 liên kết phẳng) và Bảng 3-2 (10 liên kết không gian) kèm chế độ Flashcard tự kiểm tra số ẩn.</p>
+      </div>
+
+      <section class="card">
+        <div class="steps-toolbar">
+          <div class="problem-pills" style="margin-bottom:0;">
+            <button class="pill-btn ${state.supportFilter === "ALL" ? "active" : ""}" data-action="filter-support" data-val="ALL">Tất cả (20)</button>
+            <button class="pill-btn ${state.supportFilter === "2D" ? "active" : ""}" data-action="filter-support" data-val="2D">Bảng 3-1: Phẳng 2D (10)</button>
+            <button class="pill-btn ${state.supportFilter === "3D" ? "active" : ""}" data-action="filter-support" data-val="3D">Bảng 3-2: Không gian 3D (10)</button>
+          </div>
+          <button class="btn ${state.supportFlashcardMode ? "btn-primary" : ""}" data-action="toggle-support-flash">
+            ${state.supportFlashcardMode ? "Đang bật Chế độ Tự kiểm tra" : "Bật Chế độ Flashcard ẩn đáp án"}
+          </button>
+        </div>
+      </section>
+
+      <div class="support-grid">
+        ${list
+          .map((s) => {
+            const hiddenAnswer = state.supportFlashcardMode && !state.revealedSupports.has(s.id);
+            return `
+              <div class="support-card">
+                <div class="support-head">
+                  <div>
+                    <span class="badge-group">${s.group} &middot; ${s.id}</span>
+                    <h3 style="margin:4px 0 0;">${s.name}</h3>
+                  </div>
+                  ${hiddenAnswer ? "" : `<span class="badge-unknown">${s.unknowns} ẩn</span>`}
+                </div>
+                <div class="support-svg">${window.TLU_SVG.renderSupportSvg(s.svgType)}</div>
+                ${hiddenAnswer
+                  ? `<button class="btn btn-sm" data-action="flip-support" data-sid="${s.id}">Lật xem số ẩn &amp; phản lực</button>`
+                  : `<div><strong>Phản lực:</strong> ${s.reaction}</div>
+                     <div style="font-size:13px;color:#486581;"><strong>Mẹo nhớ:</strong> ${s.tip}</div>`
+                }
+              </div>`;
+          })
+          .join("")}
+      </div>
+    `;
+  }
+
+  function renderTrapsView() {
+    const traps = guides.traps || [];
+    return `
+      <div class="page-header">
+        <h1>12 Bẫy Mất Điểm Kinh Điển Khi Thi TLU</h1>
+        <p>Rà nhanh các lỗi sinh viên hay mắc nhất và bấm mở ngay bài tập minh họa tương ứng.</p>
+      </div>
+      <div class="step-list">
+        ${traps
+          .map(
+            (t) => `
+          <div class="card" style="margin-bottom:4px;">
+            <div class="problem-head">
+              <h3 style="margin:0;color:#92400E;">Bẫy ${t.id}: ${t.title}</h3>
+              <button class="btn btn-sm btn-primary" data-action="jump-problem" data-view="${t.refView}" data-pid="${t.refProblem}">
+                Xem Bài ${t.refProblem}
+              </button>
+            </div>
+            <p style="margin:6px 0 0;">${t.desc}</p>
+          </div>`
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  function renderQuizView() {
+    const quiz = guides.quiz || [];
+    const answeredCount = Object.keys(state.quizAnswers).length;
+    const score = quiz.reduce((acc, q, idx) => acc + (state.quizAnswers[idx] === q.answerIndex ? 1 : 0), 0);
+
+    return `
+      <div class="page-header">
+        <h1>Kiểm tra nhanh Tư duy &amp; Công thức (10 câu)</h1>
+        <p>Điểm hiện tại: <strong>${score} / ${quiz.length}</strong> (đã trả lời ${answeredCount}/${quiz.length} câu).</p>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <button class="btn" data-action="reset-quiz">Làm lại từ đầu</button>
+      </div>
+
+      ${quiz
+        .map((q, qi) => {
+          const picked = state.quizAnswers[qi];
+          const hasPicked = picked !== undefined;
+          return `
+            <div class="card">
+              <h3 style="margin-top:0;">${q.q}</h3>
+              <div>
+                ${q.options
+                  .map((opt, oi) => {
+                    let cls = "quiz-option";
+                    if (hasPicked) {
+                      if (oi === q.answerIndex) cls += " correct";
+                      else if (oi === picked) cls += " wrong";
+                    }
+                    return `<button class="${cls}" data-action="answer-quiz" data-qi="${qi}" data-oi="${oi}" ${hasPicked ? "disabled" : ""}>${opt}</button>`;
+                  })
+                  .join("")}
+              </div>
+              ${hasPicked ? `<div class="answer-box" style="margin-top:8px;"><strong>Giải thích:</strong> ${q.explain}</div>` : ""}
+            </div>`;
+        })
+        .join("")}
+    `;
+  }
+
+  function renderSearchView(query) {
+    const q = query.trim().toLowerCase();
+    const hits = [];
+    for (const ch of allChapters) {
+      for (const p of ch.problems) {
+        const hay = `${p.id} ${p.title} ${p.topic} ${p.statement}`.toLowerCase();
+        if (hay.includes(q)) hits.push({ ch, p });
+      }
+    }
+    return `
+      <div class="page-header">
+        <h1>Kết quả tìm kiếm: "${query}"</h1>
+        <p>Tìm thấy ${hits.length} bài tập phù hợp trong 5 chương.</p>
+      </div>
+      ${hits.length === 0
+        ? `<div class="card"><p>Không có bài nào khớp từ khóa "${query}". Thử tìm theo mã bài (<code>2-4</code>, <code>3-8</code>, <code>C5-6</code>, <code>6-7</code>) hoặc chủ đề (<code>Coriolis</code>, <code>puli</code>, <code>ngàm</code>).</p></div>`
+        : hits.map(({ ch, p }) => renderProblemCard(p, ch.id)).join("")
+      }
+    `;
+  }
+
+  function render() {
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.classList.toggle("active", !state.searchQuery && btn.dataset.view === state.view);
+    });
+
+    let html = "";
+    if (state.searchQuery.trim()) {
+      html = renderSearchView(state.searchQuery);
+    } else if (state.view === "guide") {
+      html = renderGuideView();
+    } else if (state.view === "converter") {
+      html = renderConverterView();
+    } else if (state.view === "supports") {
+      html = renderSupportsView();
+    } else if (state.view === "traps") {
+      html = renderTrapsView();
+    } else if (state.view === "quiz") {
+      html = renderQuizView();
+    } else {
+      const ch = allChapters.find((c) => c.id === state.view) || allChapters[0];
+      html = renderChapterView(ch);
+    }
+
+    mainEl.innerHTML = html;
+    bindConverterInputs();
+  }
+
+  function bindConverterInputs() {
+    const gEl = document.getElementById("convGroup");
+    const vEl = document.getElementById("convVal");
+    const fEl = document.getElementById("convFrom");
+    const tEl = document.getElementById("convTo");
+    if (!gEl) return;
+
+    gEl.addEventListener("change", (e) => {
+      convState.group = e.target.value;
+      const keys = Object.keys(CONVERTER_GROUPS[convState.group].units);
+      convState.from = keys[0];
+      convState.to = keys[1] || keys[0];
+      render();
+    });
+    fEl.addEventListener("change", (e) => {
+      convState.from = e.target.value;
+      render();
+    });
+    tEl.addEventListener("change", (e) => {
+      convState.to = e.target.value;
+      render();
+    });
+    vEl.addEventListener("input", (e) => {
+      convState.value = e.target.value;
+      const grp = CONVERTER_GROUPS[convState.group];
+      const numVal = parseFloat(String(convState.value).replace(",", "."));
+      const valid = !isNaN(numVal);
+      const toU = grp.units[convState.to];
+      const factor = grp.units[convState.from].toBase / toU.toBase;
+      const rawOut = valid ? numVal * factor : 0;
+      const box = document.querySelector(".converter-result");
+      if (box) {
+        box.innerHTML = `
+          <div class="converter-main">
+            ${valid ? `Kết quả chuẩn (3 chữ số có nghĩa): ${formatSigFigs(rawOut, 3)} ${toU.short || convState.to}` : "Vui lòng nhập giá trị số hợp lệ"}
+          </div>
+          ${valid ? `<div>Giá trị chính xác: <span class="math">${rawOut.toFixed(6).replace(".", ",")}</span> | Cách viết tự luận: <span class="math">${convState.value} &times; ${factor.toPrecision(6).replace(".", ",")} = ${formatSigFigs(rawOut, 3)}</span></div>` : ""}
+        `;
+      }
+    });
+  }
+
+  /* === EVENT DELEGATION === */
+  document.addEventListener("click", (e) => {
+    const navBtn = e.target.closest(".nav-btn");
+    if (navBtn) {
+      state.searchQuery = "";
+      if (searchEl) searchEl.value = "";
+      state.view = navBtn.dataset.view;
+      sidebarEl.classList.remove("open");
+      backdropEl.classList.remove("open");
+      render();
+      window.scrollTo({ top: 0 });
+      return;
+    }
+
+    const actBtn = e.target.closest("[data-action]");
+    if (!actBtn) return;
+    const action = actBtn.dataset.action;
+    const id = actBtn.dataset.id;
+
+    if (action === "toggle-theory") {
+      const chId = actBtn.dataset.ch;
+      state.theoryOpen[chId] = !state.theoryOpen[chId];
+      render();
+    } else if (action === "pick-problem") {
+      state.activeProblemByChapter[actBtn.dataset.ch] = actBtn.dataset.pid;
+      render();
+    } else if (action === "toggle-layer") {
+      const l = getLayerState(id);
+      const key = actBtn.dataset.layer;
+      l[key] = !l[key];
+      render();
+    } else if (action === "reveal-step") {
+      state.revealedSteps[id] = Number(actBtn.dataset.step);
+      render();
+    } else if (action === "reveal-next") {
+      const cur = getRevealedCount(id);
+      state.revealedSteps[id] = cur + 1;
+      render();
+    } else if (action === "reveal-all") {
+      const found = findProblemById(id);
+      state.revealedSteps[id] = found ? found.problem.steps.length : 4;
+      render();
+    } else if (action === "collapse-steps") {
+      state.revealedSteps[id] = 1;
+      render();
+    } else if (action === "toggle-done") {
+      if (state.doneIds.has(id)) state.doneIds.delete(id);
+      else state.doneIds.add(id);
+      saveDone();
+      render();
+    } else if (action === "filter-support") {
+      state.supportFilter = actBtn.dataset.val;
+      render();
+    } else if (action === "toggle-support-flash") {
+      state.supportFlashcardMode = !state.supportFlashcardMode;
+      state.revealedSupports.clear();
+      render();
+    } else if (action === "flip-support") {
+      state.revealedSupports.add(actBtn.dataset.sid);
+      render();
+    } else if (action === "jump-problem") {
+      state.searchQuery = "";
+      if (searchEl) searchEl.value = "";
+      state.view = actBtn.dataset.view;
+      state.activeProblemByChapter[state.view] = actBtn.dataset.pid;
+      render();
+      window.scrollTo({ top: 0 });
+    } else if (action === "answer-quiz") {
+      state.quizAnswers[Number(actBtn.dataset.qi)] = Number(actBtn.dataset.oi);
+      render();
+    } else if (action === "reset-quiz") {
+      state.quizAnswers = {};
+      render();
+    }
+  });
+
+  if (searchEl) {
+    searchEl.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      render();
+    });
+  }
+
+  document.getElementById("menuToggle").addEventListener("click", () => {
+    sidebarEl.classList.toggle("open");
+    backdropEl.classList.toggle("open");
+  });
+
+  backdropEl.addEventListener("click", () => {
+    sidebarEl.classList.remove("open");
+    backdropEl.classList.remove("open");
+  });
+
+  updateProgressUI();
+  render();
+})();
