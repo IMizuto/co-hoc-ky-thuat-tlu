@@ -49,6 +49,32 @@ def main() -> None:
     assert len(sup_ids) == 20, f"Expected 20 supports, got {len(sup_ids)}"
     assert quiz_cnt == 10, f"Expected 10 quiz questions, got {quiz_cnt}"
 
+    # Verify formulas.js integrity via Node
+    import subprocess
+    all_pids = statics_ids + kin_ids
+    node_script = r"""
+    const fs = require('fs');
+    global.window = {};
+    eval(fs.readFileSync('D:\\CoHocKyThuat_TLU\\web\\data\\formulas.js', 'utf8'));
+    const fMap = window.TLU_FORMULA_MAP;
+    const sMap = window.TLU_STEP_FORMULAS;
+    if (window.TLU_FORMULAS.length !== 29) throw new Error('Expected 29 formulas, got ' + window.TLU_FORMULAS.length);
+    const pids = %s;
+    for (const pid of pids) {
+      if (!Array.isArray(sMap[pid]) || sMap[pid].length !== 4) {
+        throw new Error('Missing or invalid step formulas for ' + pid);
+      }
+      for (const arr of sMap[pid]) {
+        for (const fid of arr) {
+          if (!fMap[fid]) throw new Error('Unknown formula id ' + fid + ' in ' + pid);
+        }
+      }
+    }
+    console.log('FORMULAS_OK:', window.TLU_FORMULAS.length, 'mapped_problems:', pids.length);
+    """ % repr(all_pids)
+    proc = subprocess.run(["node", "-e", node_script], capture_output=True, text=True, check=True)
+    print(proc.stdout.strip())
+
     print(
         f"WEB_CHECK_OK: files={len(files)}, statics={len(statics_ids)}, "
         f"kinematics={len(kin_ids)}, total_problems={len(statics_ids)+len(kin_ids)}, "

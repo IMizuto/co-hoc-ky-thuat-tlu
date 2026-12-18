@@ -575,6 +575,152 @@ html, body {
   color: #78350F;
 }
 
+/* Step Formula Chips & Floating Formula Modal */
+.step-formulas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.step-formulas-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.formula-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.formula-chip:hover {
+  background: #DBEAFE;
+  border-color: var(--primary);
+}
+
+.formula-chip-badge {
+  font-family: var(--font-math);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 11px;
+  background: #FFFFFF;
+  color: var(--primary);
+  border-radius: 99px;
+  padding: 0 5px;
+  border: 1px solid var(--primary-border);
+}
+
+.formula-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 42, 67, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 60;
+}
+
+.formula-modal-overlay[hidden] {
+  display: none;
+}
+
+.formula-modal {
+  width: 100%;
+  max-width: 580px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(16, 42, 67, 0.22);
+  padding: 18px 20px;
+}
+
+.formula-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.formula-modal-title {
+  margin: 4px 0 0;
+  font-size: 17.5px;
+  color: var(--text);
+}
+
+.formula-hero {
+  background: var(--surface-muted);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--primary);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin: 10px 0 14px;
+  font-family: var(--font-math);
+  font-size: 1.18em;
+  line-height: 1.75;
+  overflow-x: auto;
+}
+
+.formula-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 12px 0 6px;
+}
+
+.formula-vars {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.formula-vars li {
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.formula-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.formula-card-mini {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 /* Math HTML-CSS Engine (0% LaTeX raw syntax) */
 .math, .math-block {
   font-family: var(--font-math);
