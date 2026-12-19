@@ -92,6 +92,44 @@
     <text x="${ox + 5}" y="${oy - 47}" font-size="11" font-weight="700" fill="#486581">${labelY}</text>
   `;
 
+  const angleArc = (cx, cy, r, degStart, degEnd, color, label, lx, ly, dashed) => {
+    const map = { blue: "#1D4ED8", red: "#DC2626", amber: "#D97706", teal: "#0F766E", dark: "#102A43" };
+    const c = map[color] || "#1D4ED8";
+    const sRad = (degStart * Math.PI) / 180;
+    const eRad = (degEnd * Math.PI) / 180;
+    const x1 = +(cx + r * Math.cos(sRad)).toFixed(2);
+    const y1 = +(cy - r * Math.sin(sRad)).toFixed(2);
+    const x2 = +(cx + r * Math.cos(eRad)).toFixed(2);
+    const y2 = +(cy - r * Math.sin(eRad)).toFixed(2);
+    const sweepFlag = degEnd >= degStart ? 0 : 1;
+    const largeArc = Math.abs(degEnd - degStart) > 180 ? 1 : 0;
+    const dash = dashed ? 'stroke-dasharray="4 3"' : "";
+    const marker = map[color] ? color : "blue";
+    const txt = label
+      ? `<text x="${lx !== undefined ? lx : cx + (r + 14) * Math.cos(((degStart + degEnd) / 2) * Math.PI / 180)}" y="${ly !== undefined ? ly : cy - (r + 14) * Math.sin(((degStart + degEnd) / 2) * Math.PI / 180)}" text-anchor="middle" font-size="11" font-weight="700" fill="${c}">${label}</text>`
+      : "";
+    return `<path d="M ${x1} ${y1} A ${r} ${r} 0 ${largeArc} ${sweepFlag} ${x2} ${y2}" fill="none" stroke="${c}" stroke-width="1.8" ${dash} marker-end="url(#arr-${marker})"/>${txt}`;
+  };
+
+  const stepSvgWrap = (svgId, ariaLabel, body, height = 240) =>
+    `<svg viewBox="0 0 560 ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${ariaLabel}" data-step-svg="${svgId}">${DEFS}${body}</svg>`;
+
+  const noteBox = (title, lines) => {
+    const gap = lines.length >= 9 ? 18 : 20;
+    const rows = lines
+      .map((item, i) => {
+        const obj = typeof item === "string" ? { t: item } : item;
+        const fill = obj.c || "#334E68";
+        const weight = obj.b ? "700" : "400";
+        return `<text x="352" y="${62 + i * gap}" font-size="10.4" font-weight="${weight}" fill="${fill}">${obj.t}</text>`;
+      })
+      .join("");
+    return `<rect x="342" y="16" width="206" height="218" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+            <text x="352" y="36" font-size="11.2" font-weight="700" fill="#1D4ED8">${title}</text>
+            <line x1="352" y1="44" x2="538" y2="44" stroke="#E2E8F0" stroke-width="1"/>
+            ${rows}`;
+  };
+
   function drawDiagram(id, opts) {
     const fbd = Boolean(opts.showFbd);
     const axes = Boolean(opts.showAxes);
@@ -331,13 +369,13 @@
             ? vec(270, 178, 228, 120, "red", "TAB = 340 N", 136, 134)
               + vec(270, 178, 355, 178, "red", "TAE = 170 N", 342, 166)
               + vec(270, 178, 270, 218, "amber", "TAF = 294 N", 280, 210)
-              + vec(210, 95, 294, 58, "teal", "TBD = 491 N", 198, 36)
+              + vec(210, 95, 294, 58, "teal", "TBD = 491 N", 206, 40)
               + vec(210, 95, 128, 95, "teal", "TBC = 562 N", 64, 80)
             : ""}
           ${axes
             ? axesMini(270, 178)
-              + `<rect x="20" y="18" width="195" height="28" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
-                 <text x="117" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">Giải nút A trước (2 ẩn)</text>`
+              + `<rect x="20" y="232" width="195" height="28" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+                 <text x="117" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">Giải nút A trước (2 ẩn)</text>`
             : ""}
           ${hints
             ? `<line x1="205" y1="178" x2="270" y2="178" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 2"/>
@@ -776,6 +814,310 @@
     return `<svg width="150" height="84" viewBox="0 0 130 86" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
   }
 
+  function renderStepSvg(svgId) {
+    switch (svgId) {
+      case "step-2-1":
+        return stepSvgWrap(
+          svgId,
+          "Phân tích góc theta bài 2-1: FAy triệt tiêu FBy",
+          `<line x1="45" y1="130" x2="315" y2="130" stroke="#627D98" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+           <line x1="125" y1="232" x2="125" y2="24" stroke="#627D98" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+           <text x="319" y="134" font-size="11.5" font-weight="700" fill="#486581">+x</text>
+           <text x="131" y="28" font-size="11.5" font-weight="700" fill="#486581">+y</text>
+           <text x="110" y="144" font-size="10.5" fill="#486581">O</text>
+           <line x1="175" y1="43" x2="175" y2="130" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3 2"/>
+           <line x1="215" y1="130" x2="215" y2="217" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 2"/>
+           ${vec(125, 130, 175, 43, "blue", "FA = 400 lb", 182, 46)}
+           ${vec(110, 130, 110, 43, "teal", "FAy=+346,4", 22, 86)}
+           ${angleArc(125, 130, 34, 90, 60, "blue", "30\u00B0", 144, 84)}
+           ${vec(125, 130, 215, 217, "amber", "FB = 500 lb", 222, 224)}
+           ${vec(110, 130, 110, 217, "amber", "FBy=\u2212346,4", 22, 182)}
+           ${angleArc(125, 130, 46, 0, -43.85, "amber", "\u03B8=43,9\u00B0", 198, 162)}
+           ${vec(125, 130, 295, 130, "red", "FR = 561 lb", 220, 118)}
+           ${noteBox("V\u00EC sao sin(\u03B8) = 346,4 / 500?", [
+             "FR h\u01B0\u1EDBng d\u1ECDc +x \u21D2 FRy = 0.",
+             "Do \u0111\u00F3 FAy v\u00E0 FBy tri\u1EC7t ti\u00EAu:",
+             { t: "FAy = +400\u00B7cos30\u00B0 = +346,4 lb", c: "#0F766E" },
+             { t: "FBy = \u2212500\u00B7sin(\u03B8) = \u2212346,4 lb", c: "#D97706" },
+             "G\u00F3c 30\u00B0 \u0111o t\u1EEB +y n\u00EAn d\u00F9ng cos.",
+             "Suy ra sin(\u03B8) = 0,69282",
+             { t: "\u21D2 \u03B8 = 43,9\u00B0  |  FR = 561 lb", c: "#DC2626", b: true }
+           ])}`,
+          250
+        );
+      case "step-2-2":
+        return stepSvgWrap(
+          svgId,
+          "Tìm góc theta bài 2-2 ở góc phần tư III: 180 + alpha = 253 độ",
+          `<rect x="45" y="108" width="130" height="122" fill="#FEF2F2" opacity="0.6"/>
+           <text x="48" y="224" font-size="9.6" font-weight="700" fill="#B91C1C">G\u00F3c ph\u1EA7n t\u01B0 III (\u2212,\u2212)</text>
+           <line x1="45" y1="108" x2="305" y2="108" stroke="#627D98" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+           <line x1="175" y1="234" x2="175" y2="22" stroke="#627D98" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+           <text x="309" y="112" font-size="11.5" font-weight="700" fill="#486581">+x</text>
+           <text x="181" y="26" font-size="11.5" font-weight="700" fill="#486581">+y</text>
+           <line x1="141" y1="108" x2="141" y2="216" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>
+           <line x1="141" y1="216" x2="175" y2="216" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>
+           ${vec(175, 108, 141, 108, "blue", "FRx=\u2212162,8", 22, 96)}
+           ${vec(175, 108, 175, 216, "teal", "FRy=\u2212520,9", 184, 185)}
+           ${vec(175, 108, 141, 216, "red", "FR = 546 N", 52, 192)}
+           ${angleArc(175, 108, 40, 180, 252.64, "amber", "\u03B1=72,6\u00B0", 88, 134)}
+           ${angleArc(175, 108, 64, 0, 252.64, "red", "\u03B8=253\u00B0 (CCW)", 246, 44)}
+           ${noteBox("V\u00EC sao ph\u1EA3i c\u1ED9ng th\u00EAm 180\u00B0?", [
+             { t: "FRx = \u2212162,83 N < 0 (tr\u00E1i)", c: "#1D4ED8" },
+             { t: "FRy = \u2212520,94 N < 0 (d\u01B0\u1EDBi)", c: "#0F766E" },
+             "\u21D2 FR thu\u1ED9c g\u00F3c ph\u1EA7n t\u01B0 III.",
+             "M\u00E1y t\u00EDnh ch\u1EC9 cho g\u00F3c nh\u1ECDn:",
+             { t: "\u03B1 = arctan(520,94 / 162,83)", c: "#D97706" },
+             { t: "\u03B1 = 72,64\u00B0 (t\u1EEB tr\u1EE5c \u2212x)", c: "#D97706" },
+             "C\u1ED9ng n\u1EEDa v\u00F2ng \u0111o t\u1EEB +x:",
+             { t: "\u03B8 = 180\u00B0 + 72,64\u00B0 = 253\u00B0", c: "#DC2626", b: true }
+           ])}`,
+          250
+        );
+      case "step-2-3":
+        return stepSvgWrap(
+          svgId,
+          "Tìm góc theta bài 2-3 ở góc phần tư III: 180 + 22,45 = 202 độ",
+          `<rect x="42" y="118" width="163" height="108" fill="#FEF2F2" opacity="0.6"/>
+           <text x="50" y="218" font-size="10.2" font-weight="700" fill="#B91C1C">G\u00F3c ph\u1EA7n t\u01B0 III (\u2212, \u2212)</text>
+           <line x1="42" y1="118" x2="312" y2="118" stroke="#627D98" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+           <line x1="205" y1="230" x2="205" y2="24" stroke="#627D98" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+           <text x="316" y="122" font-size="11.5" font-weight="700" fill="#486581">+x</text>
+           <text x="211" y="28" font-size="11.5" font-weight="700" fill="#486581">+y</text>
+           <line x1="79" y1="118" x2="79" y2="170" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>
+           <line x1="79" y1="170" x2="205" y2="170" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>
+           ${vec(205, 118, 79, 118, "blue", "FRx=\u2212103,0 lb", 22, 105)}
+           ${vec(205, 118, 205, 170, "teal", "FRy=\u221242,6 lb", 214, 152)}
+           ${vec(205, 118, 79, 170, "red", "FR = 111 lb", 48, 192)}
+           ${angleArc(205, 118, 56, 180, 202.45, "amber", "\u03B1=22,5\u00B0", 104, 134)}
+           ${angleArc(205, 118, 74, 0, 202.45, "red", "\u03B8=202\u00B0 (CCW)", 254, 46)}
+           ${noteBox("V\u00EC sao \u03B8 = 180\u00B0 + 22,45\u00B0?", [
+             { t: "FRx = \u2212103,05 lb < 0 (tr\u00E1i)", c: "#1D4ED8" },
+             { t: "FRy = \u221242,57 lb < 0 (d\u01B0\u1EDBi)", c: "#0F766E" },
+             "\u21D2 FR thu\u1ED9c g\u00F3c ph\u1EA7n t\u01B0 III.",
+             "G\u00F3c nh\u1ECDn ph\u1EE5 t\u1EEB tr\u1EE5c \u2212x:",
+             { t: "\u03B1 = arctan(42,57 / 103,05)", c: "#D97706" },
+             { t: "\u03B1 = 22,45\u00B0", c: "#D97706" },
+             "C\u1ED9ng th\u00EAm 180\u00B0 t\u1EEB +x CCW:",
+             { t: "\u03B8 = 180\u00B0 + 22,45\u00B0 = 202\u00B0", c: "#DC2626", b: true }
+           ])}`,
+          250
+        );
+      case "step-2-4":
+        return stepSvgWrap(
+          svgId,
+          "Chuyển gốc đo sang trục nghiêng x' bài 2-4: 72,7 trừ 30 bằng 42,7 độ",
+          `<rect x="105" y="30" width="200" height="175" fill="#F0FDFA" opacity="0.6"/>
+           <line x1="45" y1="205" x2="312" y2="205" stroke="#627D98" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+           <line x1="105" y1="235" x2="105" y2="22" stroke="#627D98" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+           <text x="316" y="209" font-size="11.5" font-weight="700" fill="#486581">+x</text>
+           <text x="111" y="26" font-size="11.5" font-weight="700" fill="#486581">+y</text>
+           <line x1="105" y1="205" x2="287" y2="100" stroke="#0F766E" stroke-width="1.9" stroke-dasharray="5 3" marker-end="url(#arr-teal)"/>
+           <text x="290" y="96" font-size="11" font-weight="700" fill="#0F766E">tr\u1EE5c x'</text>
+           <line x1="153" y1="205" x2="153" y2="51" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>
+           <line x1="105" y1="51" x2="153" y2="51" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>
+           ${vec(105, 205, 153, 205, "blue", "FRx=+115,8", 112, 224)}
+           ${vec(105, 205, 105, 51, "blue", "FRy=+371,8", 22, 128)}
+           ${vec(105, 205, 153, 51, "red", "FR = 389 N", 160, 48)}
+           ${angleArc(105, 205, 58, 0, 30, "teal", "30\u00B0", 180, 192)}
+           ${angleArc(105, 205, 84, 30, 72.71, "red", "\u03C6x'=42,7\u00B0", 160, 112)}
+           ${angleArc(105, 205, 136, 0, 72.71, "amber", "\u03C6x=72,7\u00B0", 278, 162, true)}
+           ${noteBox("V\u00EC sao ph\u1EA3i tr\u1EEB \u0111i 30\u00B0?", [
+             "Tr\u1EE5c x' h\u1EE3p +y g\u00F3c 60\u00B0",
+             { t: "\u21D2 h\u1EE3p +x g\u00F3c 90\u00B0 \u2212 60\u00B0 = 30\u00B0", c: "#0F766E" },
+             "T\u00EDnh g\u00F3c FR so v\u1EDBi +x:",
+             { t: "\u03C6x = arctan(371,84/115,75)", c: "#D97706" },
+             { t: "\u03C6x = 72,71\u00B0 (g\u00F3c ph\u1EA7n t\u01B0 I)", c: "#D97706" },
+             "\u0110\u1EC1 h\u1ECFi g\u00F3c CCW t\u1EEB tr\u1EE5c x':",
+             { t: "\u03C6x' = 72,71\u00B0 \u2212 30\u00B0 = 42,7\u00B0", c: "#DC2626", b: true },
+             "D\u1EC5 nh\u1EA7m n\u1ED9p 72,7\u00B0!"
+           ])}`,
+          250
+        );
+      case "step-2-5":
+        return stepSvgWrap(
+          svgId,
+          "Góc CW từ +x bài 2-5 ở góc phần tư IV: 15,0 độ đối chiếu 345 độ CCW",
+          `<rect x="105" y="118" width="200" height="104" fill="#FFFBEB" opacity="0.7"/>
+           <text x="192" y="214" font-size="10.2" font-weight="700" fill="#B45309">G\u00F3c ph\u1EA7n t\u01B0 IV (+, \u2212)</text>
+           <line x1="42" y1="118" x2="312" y2="118" stroke="#627D98" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+           <line x1="105" y1="230" x2="105" y2="24" stroke="#627D98" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+           <text x="316" y="122" font-size="11.5" font-weight="700" fill="#486581">+x</text>
+           <text x="111" y="28" font-size="11.5" font-weight="700" fill="#486581">+y</text>
+           <line x1="280" y1="118" x2="280" y2="165" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>
+           <line x1="105" y1="165" x2="280" y2="165" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>
+           ${vec(105, 118, 280, 118, "blue", "FRx=+58,28 kN", 165, 107)}
+           ${vec(105, 118, 105, 165, "teal", "FRy=\u221215,60", 14, 184)}
+           ${vec(105, 118, 280, 165, "red", "FR = 60,3 kN", 206, 188)}
+           ${angleArc(105, 118, 108, 0, -15, "red", "\u03C6CW=15,0\u00B0", 288, 144)}
+           ${angleArc(105, 118, 36, 0, 345, "amber", "CCW=345\u00B0", 54, 68, true)}
+           ${noteBox("V\u00EC sao l\u1EA5y 15,0\u00B0 CW?", [
+             { t: "FRx = +58,28 kN > 0 (ph\u1EA3i)", c: "#1D4ED8" },
+             { t: "FRy = \u221215,60 kN < 0 (d\u01B0\u1EDBi)", c: "#0F766E" },
+             "\u21D2 FR n\u1EB1m g\u00F3c ph\u1EA7n t\u01B0 IV.",
+             "G\u00F3c nh\u1ECDn d\u01B0\u1EDBi +x (chi\u1EC1u CW):",
+             { t: "\u03C6 = arctan(15,60 / 58,28)", c: "#DC2626" },
+             { t: "\u03C6CW = 15,0\u00B0 (theo y\u00EAu c\u1EA7u)", c: "#DC2626", b: true },
+             "N\u1EBFu \u0111\u1EC1 h\u1ECFi CCW t\u1EEB +x:",
+             { t: "\u03B8CCW = 360\u00B0 \u2212 15\u00B0 = 345\u00B0", c: "#D97706" }
+           ])}`,
+          250
+        );
+      case "step-2-6":
+        return stepSvgWrap(
+          svgId,
+          "Định lý Varignon bài 2-6 quanh tâm P(4, 3)",
+          `${pivotRing(175, 58, "P(4, 3)", 175, 25)}
+           ${angleArc(175, 58, 17, -25, 195, "red", "", 175, 58, true)}
+           <circle cx="245" cy="118" r="3.5" fill="#102A43"/>
+           <text x="252" y="114" font-size="10.2" font-weight="700" fill="#102A43">B(6,0)</text>
+           ${dimLine(175, 118, 245, 118, "\u0394xB=+2m", 210, 134, "#0F766E")}
+           ${dimLine(175, 58, 175, 118, "\u0394yB=\u22123m", 142, 92, "#0F766E")}
+           ${vec(245, 118, 298, 118, "blue", "FBx=+100", 268, 134)}
+           ${vec(245, 118, 245, 62, "red", "FBy=+240", 252, 74)}
+           <circle cx="105" cy="210" r="3.5" fill="#102A43"/>
+           <text x="48" y="216" font-size="10.2" font-weight="700" fill="#102A43">A(2,\u22125)</text>
+           ${dimLine(105, 58, 175, 58, "\u0394xA=\u22122m", 118, 46, "#0F766E")}
+           ${dimLine(105, 58, 105, 210, "\u0394yA=\u22128m", 66, 138, "#0F766E")}
+           ${vec(105, 210, 200, 210, "blue", "FAx=+346,4", 128, 228)}
+           ${vec(105, 210, 105, 152, "amber", "FAy=+200", 112, 166)}
+           ${noteBox("Chi\u1EC1u quay quanh P (CCW +)", [
+             "MP = \u0394x\u00B7Fy \u2212 \u0394y\u00B7Fx",
+             { t: "B: +2\u00B7240 = +480 (CCW)", c: "#DC2626" },
+             { t: "B: \u2212(\u22123)\u00B7100 = +300 (CCW)", c: "#1D4ED8" },
+             { t: "A: (\u22122)\u00B7200 = \u2212400 (CW)", c: "#D97706" },
+             { t: "A: \u2212(\u22128)\u00B7346,4 = +2771 (CCW)", c: "#1D4ED8" },
+             "T\u1ED5ng m\u00F4men quanh P:",
+             { t: "MP = +3151 N\u00B7m", c: "#0F766E", b: true },
+             { t: "\u2248 3,15 kN\u00B7m (CCW)", c: "#DC2626", b: true }
+           ])}`,
+          250
+        );
+      case "step-2-7":
+        return stepSvgWrap(
+          svgId,
+          "Tách F3x và F3y tại (5, -4) quanh tâm A bài 2-7",
+          `<polygon points="60,65 257,65 257,200 243,200 243,79 60,79" fill="#E2E8F0" stroke="#486581" stroke-width="1.4"/>
+           ${pivotRing(60, 72, "T\u00E2m A(0,0)", 60, 50)}
+           <line x1="60" y1="200" x2="250" y2="200" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>
+           ${dimLine(60, 96, 250, 96, "\u0394x = 5 m", 168, 110, "#DC2626")}
+           ${dimLine(60, 72, 60, 200, "4 m", 36, 140, "#0F766E")}
+           ${vec(136, 72, 136, 122, "blue", "F1y (CW \u2212)", 84, 136)}
+           ${vec(250, 72, 250, 24, "teal", "F2y (CCW +)", 256, 38)}
+           ${vec(250, 200, 316, 200, "teal", "F3x (+)", 276, 218)}
+           ${vec(250, 200, 250, 242, "red", "F3y (\u2212)", 188, 238)}
+           ${noteBox("V\u00EC sao F3x v\u00E0 F3y ng\u01B0\u1EE3c d\u1EA5u?", [
+             "F1x, F2x \u0111i qua A \u21D2 M = 0.",
+             "M(F1y) = \u2212519,6 N\u00B7m (CW)",
+             "M(F2y) = +1732,1 N\u00B7m (CCW)",
+             "T\u1EA1i (5, \u22124) x\u00E9t ri\u00EAng F3:",
+             { t: "F3y xu\u1ED1ng, d=5 \u21D2 \u22124,0\u00B7F3", c: "#DC2626" },
+             { t: "F3x ph\u1EA3i, d=4 \u21D2 +2,4\u00B7F3", c: "#0F766E" },
+             "Hai m\u00F4men ng\u01B0\u1EE3c chi\u1EC1u quay!",
+             { t: "M(F3) = \u22124 + 2,4 = \u22121,6\u00B7F3", c: "#DC2626", b: true }
+           ])}`,
+          250
+        );
+      case "step-2-8":
+        return stepSvgWrap(
+          svgId,
+          "Tính mômen ngẫu lực 5 kN bài 2-8 chọn tâm tại A",
+          `<line x1="45" y1="215" x2="310" y2="215" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+           <line x1="115" y1="232" x2="115" y2="22" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+           <text x="314" y="219" font-size="10.5" fill="#486581">x</text>
+           <text x="120" y="30" font-size="10.5" fill="#486581">y</text>
+           <text x="103" y="229" font-size="10" fill="#627D98">O</text>
+           ${pivotRing(95, 55, "A(\u22120,5; 4)", 60, 34)}
+           <circle cx="220" cy="175" r="4" fill="#102A43"/>
+           <text x="226" y="194" font-size="10.5" font-weight="700" fill="#102A43">B(2; 1)</text>
+           <line x1="95" y1="175" x2="220" y2="175" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>
+           ${dimLine(95, 55, 220, 55, "\u0394x = +2,5 m", 172, 46, "#0F766E")}
+           ${dimLine(95, 55, 95, 175, "\u0394y=\u22123m", 58, 120, "#0F766E")}
+           ${vec(220, 175, 282, 175, "blue", "FBx=+2,5", 242, 166)}
+           ${vec(220, 175, 220, 95, "red", "FBy=+4,33", 228, 116)}
+           ${angleArc(155, 125, 30, -35, 205, "amber", "CCW (+)", 155, 129)}
+           ${noteBox("Ch\u1ECDn t\u00E2m A \u0111\u1EC3 b\u1ECF l\u1EF1c FA", [
+             "A n\u1EB1m TR\u00C1I tr\u1EE5c y (\u22120,5),",
+             "B n\u1EB1m PH\u1EA2I tr\u1EE5c y (+2):",
+             { t: "\u0394x = 2 \u2212 (\u22120,5) = +2,5 m", c: "#0F766E" },
+             { t: "\u0394y = 1 \u2212 4 = \u22123,0 m", c: "#0F766E" },
+             "Quay quanh A (c\u1EA3 hai CCW):",
+             { t: "FBy: 2,5\u00B74,330 = +10,825", c: "#DC2626" },
+             { t: "FBx: \u2212(\u22123)\u00B72,5 = +7,500", c: "#1D4ED8" },
+             { t: "MC = +18,3 kN\u00B7m (CCW)", c: "#DC2626", b: true }
+           ])}`,
+          250
+        );
+      case "step-2-9":
+        return stepSvgWrap(
+          svgId,
+          "Phân tích cánh tay đòn thực hai ngẫu lực bài 2-9",
+          `<text x="22" y="28" font-size="10.5" font-weight="700" fill="#1D4ED8">Ng\u1EABu 1 (200 lb ngang)</text>
+           <line x1="65" y1="48" x2="270" y2="48" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+           <line x1="65" y1="96" x2="270" y2="96" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+           ${vec(235, 48, 155, 48, "blue", "200 lb (\u2190)", 150, 39)}
+           ${vec(95, 96, 175, 96, "blue", "200 lb (\u2192)", 110, 114)}
+           ${dimLine(262, 48, 262, 96, "d1=1,5ft", 300, 76, "#0F766E")}
+           ${dimLine(95, 72, 235, 72, "2 ft (nhi\u1EC5u)", 165, 68, "#94A3B8")}
+           ${angleArc(56, 72, 16, -30, 200, "amber", "+300", 56, 76)}
+           <line x1="20" y1="124" x2="328" y2="124" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+           <text x="22" y="140" font-size="10.5" font-weight="700" fill="#DC2626">Ng\u1EABu 2 (c\u1EB7p F nghi\u00EAng 30\u00B0)</text>
+           <line x1="165" y1="158" x2="165" y2="216" stroke="#486581" stroke-width="1.5"/>
+           <circle cx="165" cy="158" r="3" fill="#102A43"/>
+           <circle cx="165" cy="216" r="3" fill="#102A43"/>
+           ${vec(165, 158, 165, 136, "dark", "Fsin30\u00B0 (d=0)", 174, 144, true)}
+           ${vec(165, 216, 165, 238, "dark", "Fsin30\u00B0 (d=0)", 174, 238, true)}
+           ${vec(165, 158, 92, 158, "red", "Fcos30\u00B0 (\u2190)", 40, 152)}
+           ${vec(165, 216, 238, 216, "red", "Fcos30\u00B0 (\u2192)", 244, 220)}
+           ${dimLine(78, 158, 78, 216, "d2=1,25", 42, 190, "#0F766E")}
+           ${noteBox("C\u00E1nh tay \u0111\u00F2n vu\u00F4ng g\u00F3c th\u1EF1c", [
+             "L\u1EF1c ngang \u2192 \u0111o d theo \u0110\u1EE8NG:",
+             { t: "M1 = +200\u00B71,5 = +300 lb\u00B7ft", c: "#1D4ED8" },
+             "2 ft song song l\u1EF1c \u21D2 B\u1ECE!",
+             "C\u1EB7p F: 2 \u0111i\u1EC3m c\u00F9ng \u0111\u01B0\u1EDDng \u0111\u1EE9ng",
+             "\u21D2 Fsin30\u00B0 c\u00F3 d = 0 (tri\u1EC7t ti\u00EAu).",
+             { t: "M2 = +1,25\u00B7F\u00B7cos30\u00B0 (CCW)", c: "#DC2626" },
+             "Gi\u1EA3i 300 + M2 = 450:",
+             { t: "F = 138,6 \u2248 139 lb", c: "#DC2626", b: true }
+           ])}`,
+          250
+        );
+      case "step-2-10":
+        return stepSvgWrap(
+          svgId,
+          "Chứng minh tính bất biến của ngẫu lực bài 2-10 quanh O và A",
+          `<rect x="75" y="110" width="230" height="24" fill="#E2E8F0" stroke="#334E68" stroke-width="1.5"/>
+           <rect x="305" y="72" width="14" height="96" fill="#94A3B8"/>
+           ${pivotRing(305, 110, "O(0,0)", 295, 86)}
+           ${pivotRing(180, 134, "A(\u22121,8;\u22120,3)", 128, 166)}
+           <circle cx="75" cy="110" r="3.5" fill="#102A43"/>
+           <text x="22" y="156" font-size="10.2" font-weight="700" fill="#102A43">B(\u22123,3;0)</text>
+           ${vec(75, 110, 26, 110, "blue", "RBx=\u22124,66", 16, 98)}
+           ${vec(75, 110, 75, 42, "red", "RBy=+7,39", 82, 54)}
+           ${vec(180, 134, 225, 134, "blue", "RAx", 228, 146, true)}
+           ${vec(180, 134, 180, 182, "red", "RAy", 186, 182, true)}
+           ${dimLine(75, 196, 180, 196, "\u0394x = \u22121,5 m", 128, 210, "#0F766E")}
+           ${dimLine(180, 196, 305, 196, "1,8 m", 242, 210, "#627D98")}
+           ${dimLine(75, 228, 305, 228, "xB = \u22123,3 m (t\u1EDBi O)", 190, 242, "#1D4ED8")}
+           ${dimLine(146, 110, 146, 134, "0,3m", 122, 126, "#0F766E")}
+           ${noteBox("\u0110\u1ED5i t\u00E2m O \u2192 A: M kh\u00F4ng \u0111\u1ED5i!", [
+             "RB = (\u22124,657; +7,389) kN",
+             "RA = \u2212RB = (+4,657; \u22127,389)",
+             { t: "C\u00E1ch (a) quanh O(0,0):", c: "#1D4ED8", b: true },
+             "MO(B) = (\u22123,3)(7,389) = \u221224,383",
+             "MO(A) = +13,300+1,397 = +14,697",
+             { t: "\u21D2 MO = \u22129,686 kN\u00B7m (CW)", c: "#DC2626" },
+             { t: "C\u00E1ch (b) quanh A (\u22121,5; +0,3):", c: "#0F766E", b: true },
+             "MA = \u221211,083 + 1,397 = \u22129,686",
+             { t: "MO = MA = 9,69 kN\u00B7m CW", c: "#DC2626", b: true }
+           ])}`,
+          250
+        );
+      default:
+        return "";
+    }
+  }
+
   const layerSupportCache = {};
   function getSupportedLayers(id) {
     if (!layerSupportCache[id]) {
@@ -792,6 +1134,7 @@
   window.TLU_SVG = {
     renderProblemSvg: drawDiagram,
     renderSupportSvg: renderSupportSvg,
+    renderStepSvg: renderStepSvg,
     getSupportedLayers: getSupportedLayers
   };
 })();

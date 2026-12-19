@@ -37,24 +37,88 @@ window.TLU_STATICS = [
         statement: "Thực hiện các phép đổi đơn vị sau (làm tròn 3 chữ số có nghĩa): (a) Vận tốc <span class=\"math\">v = 60 mi/h</span> sang <span class=\"math\">ft/s</span> và <span class=\"math\">m/s</span>; (b) Mômen <span class=\"math\">M = 450 lb&middot;ft</span> sang <span class=\"math\">N&middot;m</span>; (c) Áp suất gió <span class=\"math\">p = 200 lb/ft<sup>2</sup></span> sang <span class=\"math\">kPa</span>.",
         steps: [
           {
-            title: "Bước 1 — Xác định hệ số quy đổi gốc",
-            html: "<p>Ghi nhớ 3 hệ số nền tảng: <span class=\"math\">1 ft = 0,3048 m</span>, <span class=\"math\">1 lb = 4,44822 N</span>, <span class=\"math\">1 mi = 5280 ft</span>, <span class=\"math\">1 h = 3600 s</span>.</p>"
+            title: "Bước 1 — Đọc đề, nhận dạng đại lượng &amp; phân tích đơn vị gốc",
+            html: `<div class="math-lines">
+  <div class="math-line">(a) Vận tốc: v = 60 mi/h &rarr; đổi sang ft/s và m/s</div>
+  <div class="math-line">(b) Mômen lực: M = 450 lb&middot;ft &rarr; đổi sang N&middot;m</div>
+  <div class="math-line">(c) Áp suất gió: p = 200 lb/ft<sup>2</sup> &rarr; đổi sang kPa (1 kPa = 1000 N/m<sup>2</sup>)</div>
+</div>
+<p>Các hệ số quy đổi gốc dùng xuyên suốt: <span class="math">1 mi = 5280 ft</span>, <span class="math">1 h = 3600 s</span>, <span class="math">1 ft = 0,3048 m</span>, <span class="math">1 lb = 4,44822 N</span>.</p>`,
+            explainHtml: `<p>Trước khi bấm máy, luôn tách đơn vị phức hợp về các đơn vị cơ bản (<strong>dài, lực, thời gian</strong>) và ghi rõ bậc lũy thừa (ví dụ <code>ft<sup>2</sup></code> là bậc 2 của chiều dài). Đây là bước quan trọng nhất để không bao giờ quên bình phương hay nhân ngược hệ số.</p>`
           },
           {
-            title: "Bước 2 — Đổi vận tốc (câu a)",
-            html: "<span class=\"math-block\">v = <span class=\"frac\"><span class=\"num\">60 &times; 5280 ft</span><span class=\"den\">3600 s</span></span> = 88,0 ft/s</span><span class=\"math-block\">v = 88,0 &times; 0,3048 = 26,8224 &approx; 26,8 m/s</span>"
+            title: "Bước 2 — Lập bảng hệ số quy đổi &amp; phân tích thứ nguyên",
+            html: `<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Đại lượng</th>
+        <th>Đơn vị gốc</th>
+        <th>Hệ số gốc áp dụng</th>
+        <th>Bậc lũy thừa</th>
+        <th>Đơn vị đích</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Vận tốc v</strong></td>
+        <td>mi/h</td>
+        <td>1 mi = 5280 ft; 1 h = 3600 s; 1 ft = 0,3048 m</td>
+        <td class="num-col">mi<sup>1</sup>, h<sup>&minus;1</sup>, ft<sup>1</sup></td>
+        <td>ft/s và m/s</td>
+      </tr>
+      <tr>
+        <td><strong>Mômen M</strong></td>
+        <td>lb&middot;ft</td>
+        <td>1 lb = 4,44822 N; 1 ft = 0,3048 m</td>
+        <td class="num-col">lb<sup>1</sup>, ft<sup>1</sup></td>
+        <td>N&middot;m</td>
+      </tr>
+      <tr>
+        <td><strong>Áp suất p</strong></td>
+        <td>lb/ft<sup>2</sup></td>
+        <td>1 lb = 4,44822 N; 1 ft = 0,3048 m; 1 kPa = 10<sup>3</sup> Pa</td>
+        <td class="num-col">lb<sup>1</sup>, ft<sup>&minus;2</sup></td>
+        <td>kPa (kN/m<sup>2</sup>)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            explainHtml: `<p>Dùng phương pháp <strong>khử đơn vị (phân số đơn vị bằng 1)</strong>: đơn vị nào nằm ở <em>tử số</em> và cần triệt tiêu thì đặt hệ số chứa đơn vị đó ở <em>mẫu số</em>, và ngược lại. Nhìn cột <strong>Bậc lũy thừa</strong> sẽ thấy ngay áp suất có <code>ft<sup>&minus;2</sup></code> nên phải chia cho <code>(0,3048)<sup>2</sup></code>.</p>`
           },
           {
-            title: "Bước 3 — Đổi mômen &amp; áp suất (câu b, c)",
-            html: "<span class=\"math-block\">M = 450 &times; 4,44822 &times; 0,3048 = 610,12 &approx; 610 N&middot;m</span><span class=\"math-block\">p = <span class=\"frac\"><span class=\"num\">200 &times; 4,44822 N</span><span class=\"den\">(0,3048 m)<sup>2</sup></span></span> = 9576,05 Pa &approx; 9,58 kPa</span>"
+            title: "Bước 3 — Chốt phương pháp đổi đơn vị &amp; quy tắc giữ chữ số trung gian",
+            html: `<p>Thực hiện đổi tuần tự từ tử số sang mẫu số theo từng phân số đơn vị; <strong>giữ ít nhất 5 chữ số có nghĩa</strong> ở bước trung gian rồi mới làm tròn <strong>3 chữ số có nghĩa</strong> ở kết quả cuối cùng.</p>
+<div class="math-lines">
+  <div class="math-line">1 mi/h = (5280 ft) / (3600 s) &nbsp;|&nbsp; 1 ft = 0,3048 m</div>
+  <div class="math-line">1 Pa = 1 N/m<sup>2</sup> &nbsp;|&nbsp; 1 kPa = 1000 Pa = 1000 N/m<sup>2</sup></div>
+</div>`,
+            explainHtml: `<p>Nếu làm tròn sớm ngay bước trung gian (ví dụ lấy <code>1 lb &approx; 4,45 N</code> hay <code>1 ft &approx; 0,305 m</code>), sai số sẽ tích lũy khi nhân chia nhiều lần. Dùng đủ hệ số chính xác chuẩn Hibbeler đảm bảo đáp số không lệch chữ số có nghĩa thứ 3.</p>`
           },
           {
-            title: "Bước 4 — Kết luận &amp; Kiểm tra thứ nguyên",
-            html: "<p>Kiểm tra bậc lũy thừa của đơn vị diện tích ở câu (c): <span class=\"math\">ft<sup>2</sup> &rarr; m<sup>2</sup></span> bắt buộc bình phương <span class=\"math\">(0,3048)<sup>2</sup></span>.</p>"
+            title: "Bước 4 — Thế số và biến đổi từng dòng",
+            html: `<div class="math-lines">
+  <div class="math-line"><strong>(a)</strong> v = 60 <span class="frac"><span class="num">mi</span><span class="den">h</span></span> &times; <span class="frac"><span class="num">5280 ft</span><span class="den">1 mi</span></span> &times; <span class="frac"><span class="num">1 h</span><span class="den">3600 s</span></span> = <span class="frac"><span class="num">316 800</span><span class="den">3600</span></span> = 88,0 ft/s</div>
+  <div class="math-line">&nbsp;&nbsp;&nbsp;&nbsp;v = 88,0 <span class="frac"><span class="num">ft</span><span class="den">s</span></span> &times; <span class="frac"><span class="num">0,3048 m</span><span class="den">1 ft</span></span> = 26,8224 m/s &approx; <strong>26,8 m/s</strong></div>
+  <div class="math-line"><strong>(b)</strong> M = 450 lb&middot;ft &times; <span class="frac"><span class="num">4,44822 N</span><span class="den">1 lb</span></span> &times; <span class="frac"><span class="num">0,3048 m</span><span class="den">1 ft</span></span> = 2001,699 &times; 0,3048 = 610,1179 N&middot;m &approx; <strong>610 N&middot;m</strong></div>
+  <div class="math-line"><strong>(c)</strong> p = 200 <span class="frac"><span class="num">lb</span><span class="den">ft<sup>2</sup></span></span> &times; <span class="frac"><span class="num">4,44822 N</span><span class="den">1 lb</span></span> &times; (<span class="frac"><span class="num">1 ft</span><span class="den">0,3048 m</span></span>)<sup>2</sup> = <span class="frac"><span class="num">889,644</span><span class="den">0,092903</span></span> = 9576,05 Pa</div>
+  <div class="math-line">&nbsp;&nbsp;&nbsp;&nbsp;p = <span class="frac"><span class="num">9576,05 Pa</span><span class="den">1000</span></span> = 9,57605 kPa &approx; <strong>9,58 kPa</strong></div>
+</div>`,
+            explainHtml: `<p>Quan sát cách đơn vị tự gạch chéo nhau: ở câu (a), <code>mi</code> triệt tiêu <code>mi</code>, <code>h</code> triệt tiêu <code>h</code>, chỉ còn <code>ft/s</code>. Ở câu (c), bình phương cả phân số <code>(1 ft / 0,3048 m)<sup>2</sup></code> cho <code>ft<sup>2</sup></code> ở tử để gạch sạch <code>ft<sup>2</sup></code> ở mẫu, còn lại đúng <code>N/m<sup>2</sup> = Pa</code>.</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận &amp; Kiểm chứng chéo bằng hệ số gộp",
+            html: `<div class="math-lines">
+  <div class="math-line">Kiểm chứng (a): 1 mi/h = 0,44704 m/s &rArr; 60 &times; 0,44704 = 26,8224 m/s (khớp tuyệt đối)</div>
+  <div class="math-line">Kiểm chứng (b): 1 lb&middot;ft = 1,35582 N&middot;m &rArr; 450 &times; 1,35582 = 610,119 N&middot;m (khớp)</div>
+  <div class="math-line">Kiểm chứng (c): 1 lb/ft<sup>2</sup> = 47,8803 Pa &rArr; 200 &times; 47,8803 / 1000 = 9,57606 kPa (khớp)</div>
+</div>
+<p>Kết quả cuối làm tròn 3 chữ số có nghĩa: <span class="math">v = 88,0 ft/s = 26,8 m/s</span>; <span class="math">M = 610 N&middot;m</span>; <span class="math">p = 9,58 kPa</span>.</p>`,
+            explainHtml: `<p>Kiểm chứng chéo bằng hệ số gộp giúp phát hiện ngay lỗi bấm thiếu bình phương hoặc nhân/chia ngược. Cả 3 kết quả đều khớp đến chữ số thứ 5; nếu chỉ cần ước lượng nhanh trong phòng thi, nhớ <code>60 mi/h = 88 ft/s</code> và <code>1 lb&middot;ft &approx; 1,356 N&middot;m</code>.</p>`
           }
         ],
         answer: "<span class=\"math\">v = 88,0 ft/s = 26,8 m/s; &nbsp; M = 610 N&middot;m; &nbsp; p = 9,58 kPa</span>",
-        trap: "Rất dễ quên bình phương 0,3048 khi đổi ft<sup>2</sup> sang m<sup>2</sup>."
+        trap: "Rất dễ quên bình phương 0,3048 khi đổi ft<sup>2</sup> sang m<sup>2</sup>, làm kết quả câu (c) sai lệch hơn 3 lần."
       },
       {
         id: "1-2",
@@ -64,20 +128,83 @@ window.TLU_STATICS = [
         statement: "Cho <span class=\"math\">g = 9,81 m/s<sup>2</sup></span> (SI) và <span class=\"math\">g = 32,2 ft/s<sup>2</sup></span> (US). Tính: (a) Trọng lượng theo N và kN của ống thép <span class=\"math\">m = 30 kg</span>; (b) Trọng lượng theo kN của dầm <span class=\"math\">m = 2,5 tấn</span>; (c) Kiện hàng nặng <span class=\"math\">W = 400 lb</span>: đổi sang N và tìm khối lượng theo kg và slug.",
         steps: [
           {
-            title: "Bước 1 — Phân biệt kg (khối lượng) với lb (lực)",
-            html: "<p>Kilôgam là khối lượng nên phải nhân <span class=\"math\">g = 9,81 m/s<sup>2</sup></span> để ra lực Newton. Pound (<span class=\"math\">lb</span>) đã là lực trọng lượng sẵn.</p>"
+            title: "Bước 1 — Đọc đề &amp; phân biệt đại lượng Khối lượng với Lực",
+            html: `<div class="math-lines">
+  <div class="math-line">(a) Ống thép: m<sub>a</sub> = 30 kg &nbsp;(hệ SI &rArr; g = 9,81 m/s<sup>2</sup>)</div>
+  <div class="math-line">(b) Dầm bê tông: m<sub>b</sub> = 2,5 tấn = 2,5 &times; 1000 = 2500 kg &nbsp;(hệ SI &rArr; g = 9,81 m/s<sup>2</sup>)</div>
+  <div class="math-line">(c) Kiện hàng: W<sub>c</sub> = 400 lb &nbsp;(hệ Anh &rArr; lb đã là đơn vị lực, g = 32,2 ft/s<sup>2</sup>)</div>
+</div>`,
+            explainHtml: `<p>Sai lầm phổ biến nhất của sinh viên năm nhất là lẫn lộn giữa <strong>khối lượng</strong> (lượng vật chất, đo bằng <code>kg</code> hoặc <code>slug</code>) và <strong>trọng lượng</strong> (lực hút của Trái Đất, đo bằng <code>N</code> hoặc <code>lb</code>). Đề cho <code>400 lb</code> nghĩa là đã cho sẵn trọng lượng <code>W</code>, tuyệt đối không nhân thêm <code>32,2</code>.</p>`
           },
           {
-            title: "Bước 2 — Tính trọng lượng câu (a) và (b)",
-            html: "<span class=\"math-block\">W<sub>a</sub> = 30 &times; 9,81 = 294,3 N &approx; 294 N = 0,294 kN</span><span class=\"math-block\">m<sub>b</sub> = 2,5 &times; 1000 = 2500 kg &rArr; W<sub>b</sub> = 2500 &times; 9,81 = 24 525 N &approx; 24,5 kN</span>"
+            title: "Bước 2 — Lập bảng phân loại dữ kiện &amp; công thức chuyển đổi",
+            html: `<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Vật khảo sát</th>
+        <th>Dữ kiện đề cho</th>
+        <th>Bản chất vật lý</th>
+        <th>Công thức chuyển đổi</th>
+        <th>Đại lượng cần tìm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>(a) Ống thép</strong></td>
+        <td>30 kg</td>
+        <td>Khối lượng m (SI)</td>
+        <td>W<sub>a</sub> = m<sub>a</sub> &middot; g<sub>SI</sub></td>
+        <td>W<sub>a</sub> (N, kN)</td>
+      </tr>
+      <tr>
+        <td><strong>(b) Dầm bê tông</strong></td>
+        <td>2,5 tấn (= 2500 kg)</td>
+        <td>Khối lượng m (SI)</td>
+        <td>W<sub>b</sub> = m<sub>b</sub> &middot; g<sub>SI</sub></td>
+        <td>W<sub>b</sub> (kN)</td>
+      </tr>
+      <tr>
+        <td><strong>(c) Kiện hàng</strong></td>
+        <td>400 lb</td>
+        <td>Trọng lượng / Lực W (US)</td>
+        <td>W<sub>c(SI)</sub> = W<sub>c</sub> &times; 4,44822; m = W / g</td>
+        <td>W<sub>c</sub> (N/kN), m (kg, slug)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            explainHtml: `<p>Trong hệ SI, đơn vị lực chuẩn là <code>N = kg&middot;m/s<sup>2</sup></code> nên nhân <code>m (kg)</code> với <code>g (9,81 m/s<sup>2</sup>)</code> ra đúng <code>N</code>. Trong hệ Anh, đơn vị khối lượng dẫn xuất là <code>slug = lb&middot;s<sup>2</sup>/ft</code> nên chia <code>W (lb)</code> cho <code>g (32,2 ft/s<sup>2</sup>)</code> ra đúng <code>slug</code>.</p>`
           },
           {
-            title: "Bước 3 — Đổi W<sub>c</sub> = 400 lb sang N, kg, slug",
-            html: "<span class=\"math-block\">W<sub>c</sub> = 400 &times; 4,44822 = 1779,29 N &approx; 1,78 kN</span><span class=\"math-block\">m = <span class=\"frac\"><span class=\"num\">1779,29</span><span class=\"den\">9,81</span></span> = 181,37 &approx; 181 kg; &nbsp;&nbsp; m = <span class=\"frac\"><span class=\"num\">400</span><span class=\"den\">32,2</span></span> = 12,42 &approx; 12,4 slug</span>"
+            title: "Bước 3 — Chốt hằng số chuẩn TLU / Hibbeler &amp; quy ước đơn vị",
+            html: `<div class="math-lines">
+  <div class="math-line">Hệ SI: g<sub>SI</sub> = 9,81 m/s<sup>2</sup> &nbsp;|&nbsp; 1 tấn = 1000 kg &nbsp;|&nbsp; 1 kN = 1000 N</div>
+  <div class="math-line">Hệ Anh (US): g<sub>US</sub> = 32,2 ft/s<sup>2</sup> &nbsp;|&nbsp; 1 lb = 4,44822 N &nbsp;|&nbsp; 1 slug = 14,5939 kg</div>
+</div>
+<p>Tuyệt đối không trộn <code>g<sub>SI</sub> = 9,81</code> với <code>lb</code> hay <code>g<sub>US</sub> = 32,2</code> với <code>kg</code>.</p>`,
+            explainHtml: `<p>Nhiều giáo trình phổ thông lấy <code>g = 9,8</code> hoặc <code>10 m/s<sup>2</sup></code>, nhưng môn Cơ học Kỹ thuật ĐH Thủy lợi theo chuẩn Hibbeler bắt buộc dùng <strong>9,81 m/s<sup>2</sup></strong> (SI) và <strong>32,2 ft/s<sup>2</sup></strong> (US). Dùng sai <code>g = 9,8</code> sẽ lệch ngay chữ số có nghĩa thứ 3 ở nhiều bài.</p>`
           },
           {
-            title: "Bước 4 — Kiểm chứng chéo slug &rarr; kg",
-            html: "<p>Thử lại: <span class=\"math\">12,422 slug &times; 14,5939 = 181,3 kg</span> (khớp tuyệt đối).</p>"
+            title: "Bước 4 — Thế số và tính toán từng dòng",
+            html: `<div class="math-lines">
+  <div class="math-line"><strong>(a)</strong> W<sub>a</sub> = m<sub>a</sub> &middot; g<sub>SI</sub> = 30 &times; 9,81 = 294,30 N &approx; <strong>294 N = 0,294 kN</strong></div>
+  <div class="math-line"><strong>(b)</strong> m<sub>b</sub> = 2,5 &times; 1000 = 2500 kg</div>
+  <div class="math-line">&nbsp;&nbsp;&nbsp;&nbsp;W<sub>b</sub> = 2500 &times; 9,81 = 24 525 N = 24,525 kN &approx; <strong>24,5 kN</strong></div>
+  <div class="math-line"><strong>(c)</strong> W<sub>c</sub> = 400 &times; 4,44822 = 1779,288 N &approx; <strong>1,78 kN</strong></div>
+  <div class="math-line">&nbsp;&nbsp;&nbsp;&nbsp;m<sub>c</sub> (kg) = <span class="frac"><span class="num">W<sub>c</sub></span><span class="den">g<sub>SI</sub></span></span> = <span class="frac"><span class="num">1779,288</span><span class="den">9,81</span></span> = 181,375 kg &approx; <strong>181 kg</strong></div>
+  <div class="math-line">&nbsp;&nbsp;&nbsp;&nbsp;m<sub>c</sub> (slug) = <span class="frac"><span class="num">W<sub>c (lb)</sub></span><span class="den">g<sub>US</sub></span></span> = <span class="frac"><span class="num">400</span><span class="den">32,2</span></span> = 12,4224 slug &approx; <strong>12,4 slug</strong></div>
+</div>`,
+            explainHtml: `<p>Ở câu (c), muốn tìm khối lượng theo <code>kg</code> thì phải lấy <strong>trọng lượng theo N</strong> chia cho <code>g<sub>SI</sub> = 9,81 m/s<sup>2</sup></code>; còn muốn tìm khối lượng theo <code>slug</code> thì lấy <strong>trọng lượng theo lb</strong> chia cho <code>g<sub>US</sub> = 32,2 ft/s<sup>2</sup></code>. Hai phép chia thực chất mô tả cùng một lượng vật chất của kiện hàng.</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận &amp; Kiểm chứng chéo slug &harr; kg",
+            html: `<div class="math-lines">
+  <div class="math-line">Kiểm chứng: 12,4224 slug &times; 14,5939 kg/slug = 181,29 kg</div>
+  <div class="math-line">Độ lệch so với 181,375 kg: <span class="frac"><span class="num">0,085</span><span class="den">181,375</span></span> &approx; 0,047% (&lt; 0,05%)</div>
+</div>
+<p>Kết quả cuối: (a) <span class="math">294 N (0,294 kN)</span>; (b) <span class="math">24,5 kN</span>; (c) <span class="math">1779 N &approx; 1,78 kN</span>, <span class="math">181 kg</span>, <span class="math">12,4 slug</span>.</p>`,
+            explainHtml: `<p>Sai khác nhỏ <code>0,047%</code> hoàn toàn do <code>g<sub>US</sub> = 32,2 ft/s<sup>2</sup></code> là giá trị đã làm tròn 3 chữ số (giá trị chuẩn xác hơn là <code>32,174 ft/s<sup>2</sup></code>: <code>400 / 32,174 = 12,4324 slug &rArr; 181,44 kg</code>). Khi làm tròn 3 chữ số có nghĩa, cả hai cách đều cho đúng <strong>181 kg</strong>.</p>`
           }
         ],
         answer: "(a) <span class=\"math\">294 N (0,294 kN)</span>; (b) <span class=\"math\">24,5 kN</span>; (c) <span class=\"math\">1,78 kN, 181 kg, 12,4 slug</span>",
@@ -91,24 +218,86 @@ window.TLU_STATICS = [
         statement: "Hai quả cầu thép khối lượng <span class=\"math\">m<sub>1</sub> = 80 kg</span> và <span class=\"math\">m<sub>2</sub> = 50 kg</span>, tâm cách nhau <span class=\"math\">r = 0,4 m</span>. Tính lực hấp dẫn giữa hai quả cầu và lập tỷ số so với trọng lượng của quả cầu <span class=\"math\">m<sub>2</sub></span>.",
         steps: [
           {
-            title: "Bước 1 — Tóm tắt dữ kiện chuẩn SI",
-            html: "<p><span class=\"math\">m<sub>1</sub> = 80 kg, m<sub>2</sub> = 50 kg, r = 0,4 m, G = 66,73 &times; 10<sup>&minus;12</sup> m<sup>3</sup>/(kg&middot;s<sup>2</sup>)</span>.</p>"
+            title: "Bước 1 — Đọc đề &amp; tóm tắt dữ kiện chuẩn SI",
+            html: `<div class="math-lines">
+  <div class="math-line">m<sub>1</sub> = 80 kg; &nbsp; m<sub>2</sub> = 50 kg; &nbsp; r = 0,4 m &nbsp;(tất cả đã ở hệ SI)</div>
+  <div class="math-line">G = 66,73 &times; 10<sup>&minus;12</sup> m<sup>3</sup>/(kg&middot;s<sup>2</sup>); &nbsp; g = 9,81 m/s<sup>2</sup></div>
+</div>`,
+            explainHtml: `<p>Hai quả cầu là chất điểm đối xứng cầu đặt cách nhau khoảng cách <code>r = 0,4 m</code> tính giữa <strong>hai tâm</strong>. Mọi đại lượng đã cùng hệ SI (<code>kg, m, s</code>) nên lực thu được chắc chắn có đơn vị <code>N</code>.</p>`
           },
           {
-            title: "Bước 2 — Tính lực hấp dẫn",
-            html: "<span class=\"math-block\">F = G<span class=\"frac\"><span class=\"num\">m<sub>1</sub>m<sub>2</sub></span><span class=\"den\">r<sup>2</sup></span></span> = 66,73&times;10<sup>&minus;12</sup> &times; <span class=\"frac\"><span class=\"num\">80 &times; 50</span><span class=\"den\">0,4<sup>2</sup></span></span> = 1,66825 &times; 10<sup>&minus;6</sup> N &approx; 1,67 &mu;N</span>"
+            title: "Bước 2 — Lập bảng thông số vật lý &amp; so sánh bậc độ lớn",
+            html: `<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Đại lượng / Tương tác</th>
+        <th>Biểu thức / Giá trị</th>
+        <th>Đơn vị SI</th>
+        <th>Ghi chú ý nghĩa</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Hằng số G</strong></td>
+        <td>66,73 &times; 10<sup>&minus;12</sup></td>
+        <td>m<sup>3</sup>/(kg&middot;s<sup>2</sup>)</td>
+        <td>Cực nhỏ (~ 10<sup>&minus;11</sup>)</td>
+      </tr>
+      <tr>
+        <td><strong>Lực hấp dẫn F</strong></td>
+        <td>G &middot; m<sub>1</sub>m<sub>2</sub> / r<sup>2</sup></td>
+        <td>N (hoặc &mu;N = 10<sup>&minus;6</sup> N)</td>
+        <td>Lực hút dọc đường nối hai tâm</td>
+      </tr>
+      <tr>
+        <td><strong>Trọng lượng W<sub>2</sub></strong></td>
+        <td>m<sub>2</sub> &middot; g</td>
+        <td>N</td>
+        <td>Lực hút của Trái Đất lên m<sub>2</sub></td>
+      </tr>
+      <tr>
+        <td><strong>Tỷ số F / W<sub>2</sub></strong></td>
+        <td>(F) / (W<sub>2</sub>)</td>
+        <td>không thứ nguyên</td>
+        <td>Đo mức độ nhỏ hơn (~ 10<sup>&minus;9</sup>)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            explainHtml: `<p>Lập bảng so sánh giúp thấy trước bậc độ lớn của kết quả: hằng số <code>G</code> có thừa số <code>10<sup>&minus;12</sup></code> nên lực hấp dẫn giữa hai vật trên mặt đất sẽ rơi vào cỡ <strong>micrô-niutơn (&mu;N)</strong>, hoàn toàn không thể cảm nhận được bằng tay.</p>`
           },
           {
-            title: "Bước 3 — Tính trọng lượng W<sub>2</sub> &amp; lập tỷ số",
-            html: "<span class=\"math-block\">W<sub>2</sub> = 50 &times; 9,81 = 490,5 N &rArr; <span class=\"frac\"><span class=\"num\">F</span><span class=\"den\">W<sub>2</sub></span></span> = <span class=\"frac\"><span class=\"num\">1,66825&times;10<sup>&minus;6</sup></span><span class=\"den\">490,5</span></span> &approx; 3,40 &times; 10<sup>&minus;9</sup></span>"
+            title: "Bước 3 — Chốt công thức &amp; kiểm tra thứ nguyên",
+            html: `<div class="math-lines">
+  <div class="math-line">Định luật vạn vật hấp dẫn: &nbsp; F = G &middot; <span class="frac"><span class="num">m<sub>1</sub> &middot; m<sub>2</sub></span><span class="den">r<sup>2</sup></span></span></div>
+  <div class="math-line">Thứ nguyên vế phải: &nbsp; <span class="frac"><span class="num">m<sup>3</sup></span><span class="den">kg&middot;s<sup>2</sup></span></span> &middot; <span class="frac"><span class="num">kg<sup>2</sup></span><span class="den">m<sup>2</sup></span></span> = kg&middot;m/s<sup>2</sup> = N &nbsp;(đúng!)</div>
+  <div class="math-line">Trọng lượng quả cầu 2: &nbsp; W<sub>2</sub> = m<sub>2</sub> &middot; g</div>
+</div>`,
+            explainHtml: `<p>Kiểm tra thứ nguyên chỉ tốn 5 giây nhưng đảm bảo không nhớ nhầm <code>r</code> (bậc 1) thay vì <code>r<sup>2</sup></code> (bậc 2). Chú ý <code>G</code> ở chuẩn Hibbeler viết <code>66,73 &times; 10<sup>&minus;12</sup></code> (tương đương <code>6,673 &times; 10<sup>&minus;11</sup></code>).</p>`
           },
           {
-            title: "Bước 4 — Ý nghĩa kỹ thuật",
-            html: "<p>Lực hấp dẫn giữa các vật thông thường nhỏ hơn hàng tỷ lần so với trọng lực Trái Đất nên bỏ qua trong tính toán kết cấu.</p>"
+            title: "Bước 4 — Thế số và tính toán từng dòng",
+            html: `<div class="math-lines">
+  <div class="math-line">m<sub>1</sub> &middot; m<sub>2</sub> = 80 &times; 50 = 4000 kg<sup>2</sup>; &nbsp; r<sup>2</sup> = (0,4)<sup>2</sup> = 0,16 m<sup>2</sup></div>
+  <div class="math-line">F = 66,73 &times; 10<sup>&minus;12</sup> &times; <span class="frac"><span class="num">4000</span><span class="den">0,16</span></span> = 66,73 &times; 10<sup>&minus;12</sup> &times; 25 000 = 1,66825 &times; 10<sup>&minus;6</sup> N &approx; <strong>1,67 &mu;N</strong></div>
+  <div class="math-line">W<sub>2</sub> = 50 &times; 9,81 = <strong>490,5 N</strong></div>
+  <div class="math-line"><span class="frac"><span class="num">F</span><span class="den">W<sub>2</sub></span></span> = <span class="frac"><span class="num">1,66825 &times; 10<sup>&minus;6</sup></span><span class="den">490,5</span></span> = 3,40112 &times; 10<sup>&minus;9</sup> &approx; <strong>3,40 &times; 10<sup>&minus;9</sup></strong></div>
+</div>`,
+            explainHtml: `<p>Nhớ giữ nguyên số chưa làm tròn <code>1,66825 &times; 10<sup>&minus;6</sup> N</code> khi chia cho <code>490,5 N</code>. Nếu lấy <code>1,67 &times; 10<sup>&minus;6</sup> / 490,5</code> sẽ ra <code>3,405 &times; 10<sup>&minus;9</sup> &approx; 3,41 &times; 10<sup>&minus;9</sup></code> (bị lệch chữ số cuối!).</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận &amp; Kiểm chứng độc lập không phụ thuộc m<sub>2</sub>",
+            html: `<div class="math-lines">
+  <div class="math-line">Rút gọn đại số: &nbsp; <span class="frac"><span class="num">F</span><span class="den">W<sub>2</sub></span></span> = <span class="frac"><span class="num">G&middot;m<sub>1</sub>&middot;m<sub>2</sub> / r<sup>2</sup></span><span class="den">m<sub>2</sub>&middot;g</span></span> = <span class="frac"><span class="num">G&middot;m<sub>1</sub></span><span class="den">g&middot;r<sup>2</sup></span></span></div>
+  <div class="math-line">Thế số kiểm tra: &nbsp; <span class="frac"><span class="num">66,73&times;10<sup>&minus;12</sup> &times; 80</span><span class="den">9,81 &times; 0,16</span></span> = <span class="frac"><span class="num">5,3384&times;10<sup>&minus;9</sup></span><span class="den">1,5696</span></span> = 3,40112 &times; 10<sup>&minus;9</sup> &nbsp;(khớp tuyệt đối)</div>
+</div>
+<p>Ý nghĩa kỹ thuật: Lực hút giữa hai vật thông thường nhỏ hơn trọng lượng của chúng gần <strong>300 triệu lần</strong>, nên trong các bài toán cơ học công trình ta chỉ xét trọng lực của Trái Đất.</p>`,
+            explainHtml: `<p>Tỷ số <code>F / W<sub>2</sub></code> thực chất bằng <strong>gia tốc hấp dẫn do quả cầu m<sub>1</sub> gây ra tại m<sub>2</sub> chia cho gia tốc trọng trường g</strong>, nên hoàn toàn không phụ thuộc khối lượng <code>m<sub>2</sub></code>. Đây là phép kiểm chứng độc lập cực sạch.</p>`
           }
         ],
         answer: "<span class=\"math\">F = 1,67 &mu;N; &nbsp; W<sub>2</sub> = 490,5 N; &nbsp; F/W<sub>2</sub> = 3,40 &times; 10<sup>&minus;9</sup></span>",
-        trap: "Chú ý tiền tố &mu;N = 10<sup>&minus;6</sup> N và bình phương khoảng cách r = 0,4 m."
+        trap: "Chú ý tiền tố &mu;N = 10<sup>&minus;6</sup> N, bình phương khoảng cách r = 0,4 m, và không dùng số 1,67 đã làm tròn để tính tỷ số F/W<sub>2</sub>."
       },
       {
         id: "1-4",
@@ -118,24 +307,84 @@ window.TLU_STATICS = [
         statement: "Hai lực <span class=\"math\"><span class=\"vec\">F</span><sub>1</sub></span> (<span class=\"math\">300 N</span>) và <span class=\"math\"><span class=\"vec\">F</span><sub>2</sub></span> (<span class=\"math\">400 N</span>) đồng quy tạo với nhau góc <span class=\"math\">&phi; = 60&deg;</span>. Xác định độ lớn hợp lực <span class=\"math\">F<sub>R</sub></span> và góc <span class=\"math\">&alpha;</span> hợp bởi <span class=\"math\"><span class=\"vec\">F</span><sub>R</sub></span> với <span class=\"math\"><span class=\"vec\">F</span><sub>1</sub></span>.",
         steps: [
           {
-            title: "Bước 1 — Đọc đề &amp; nhận dạng dạng bài",
-            html: "<p>Hai lực đồng quy cho độ lớn và góc kẹp <span class=\"math\">&phi; = 60&deg;</span> &rarr; dùng Quy tắc Hình bình hành (định lý hàm cos &amp; hàm sin).</p>"
+            title: "Bước 1 — Đọc đề &amp; nhận dạng bài toán tổng hợp 2 lực đồng quy",
+            html: `<div class="math-lines">
+  <div class="math-line">Dữ kiện: F<sub>1</sub> = 300 N; &nbsp; F<sub>2</sub> = 400 N; &nbsp; góc kẹp giữa hai véctơ &phi; = 60&deg;</div>
+  <div class="math-line">Cần tìm: Độ lớn hợp lực F<sub>R</sub> và góc &alpha; = (<span class="vec">F</span><sub>R</sub>, <span class="vec">F</span><sub>1</sub>)</div>
+</div>
+<p>Cả hai lực cùng đặt tại một chốt và cùng đơn vị Newton (SI) &rArr; áp dụng <strong>Quy tắc Hình bình hành lực</strong> (Tiên đề 3).</p>`,
+            explainHtml: `<p>Khi chỉ có đúng <strong>2 lực đồng quy</strong> và đề cho trực tiếp góc kẹp <code>&phi;</code> giữa hai véctơ (không cần chọn trục <code>Oxy</code>), dùng tam giác lực kết hợp định lý hàm cos và hàm sin thường ngắn gọn và trực quan hơn chiếu trục.</p>`
           },
           {
-            title: "Bước 2 — Dựng tam giác lực",
-            html: "<p>Tịnh tiến <span class=\"math\"><span class=\"vec\">F</span><sub>2</sub></span> nối tiếp vào ngọn <span class=\"math\"><span class=\"vec\">F</span><sub>1</sub></span>. Trong tam giác lực tạo thành, góc xen giữa cạnh <span class=\"math\">F<sub>1</sub></span> và cạnh <span class=\"math\">F<sub>2</sub></span> là <span class=\"math\">180&deg; &minus; 60&deg; = 120&deg;</span>.</p>"
+            title: "Bước 2 — Dựng tam giác lực &amp; lập bảng cạnh – góc đối diện",
+            html: `<p>Tịnh tiến véctơ <span class="math"><span class="vec">F</span><sub>2</sub></span> song song với chính nó sao cho gốc <span class="math"><span class="vec">F</span><sub>2</sub></span> nối tiếp vào ngọn <span class="math"><span class="vec">F</span><sub>1</sub></span>. Véctơ hợp lực <span class="math"><span class="vec">F</span><sub>R</sub></span> nối từ gốc <span class="math"><span class="vec">F</span><sub>1</sub></span> tới ngọn <span class="math"><span class="vec">F</span><sub>2</sub></span>. Góc xen giữa hai cạnh kề trong tam giác lực là góc bù của <span class="math\">&phi;</span>: <span class="math">180&deg; &minus; 60&deg; = 120&deg;</span>.</p>
+<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Cạnh tam giác lực</th>
+        <th>Độ lớn (N)</th>
+        <th>Góc đối diện cạnh đó</th>
+        <th>Ghi chú định lý</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F<sub>1</sub></strong></td>
+        <td class="num-col">300</td>
+        <td>&beta; = góc (<span class="vec">F</span><sub>R</sub>, <span class="vec">F</span><sub>2</sub>)</td>
+        <td>Dùng để kiểm chứng &alpha; + &beta; = 60&deg;</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>2</sub></strong></td>
+        <td class="num-col">400</td>
+        <td>&alpha; = góc (<span class="vec">F</span><sub>R</sub>, <span class="vec">F</span><sub>1</sub>)</td>
+        <td>Góc cần tìm theo yêu cầu đề</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>R</sub></strong></td>
+        <td class="num-col">ẩn số</td>
+        <td>&gamma; = 180&deg; &minus; 60&deg; = 120&deg;</td>
+        <td>Góc kẹp trong tam giác lực</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            explainHtml: `<p>Rất nhiều bạn mắc lỗi lấy góc đối diện <code>F<sub>R</sub></code> bằng <code>60&deg;</code> thay vì <code>120&deg;</code>! Hai góc kề nhau của hình bình hành luôn <strong>bù nhau</strong> (tổng bằng <code>180&deg;</code>): góc ở gốc hai véctơ là <code>60&deg;</code> nên góc chuyển sang đỉnh ngọn của <code>F<sub>1</sub></code> phải là <code>180&deg; &minus; 60&deg; = 120&deg;</code>.</p>`
           },
           {
-            title: "Bước 3 — Tính độ lớn hợp lực &amp; góc &alpha;",
-            html: "<span class=\"math-block\">F<sub>R</sub> = <span class=\"sqrt\"><span class=\"sqrt-sign\">&radic;</span><span class=\"sqrt-body\">300<sup>2</sup> + 400<sup>2</sup> + 2(300)(400)cos60&deg;</span></span> = <span class=\"sqrt\"><span class=\"sqrt-sign\">&radic;</span><span class=\"sqrt-body\">370 000</span></span> = 608,28 &approx; 608 N</span><span class=\"math-block\"><span class=\"frac\"><span class=\"num\">sin&alpha;</span><span class=\"den\">400</span></span> = <span class=\"frac\"><span class=\"num\">sin120&deg;</span><span class=\"den\">608,28</span></span> &rArr; sin&alpha; = 0,5695 &rArr; &alpha; = 34,715&deg; &approx; 34,7&deg;</span>"
+            title: "Bước 3 — Chọn công thức định lý hàm cos &amp; định lý hàm sin",
+            html: `<div class="math-lines">
+  <div class="math-line">Định lý hàm cos trong tam giác lực: &nbsp; F<sub>R</sub><sup>2</sup> = F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> &minus; 2F<sub>1</sub>F<sub>2</sub>cos(180&deg; &minus; &phi;)</div>
+  <div class="math-line">Do &minus;cos(180&deg; &minus; &phi;) = +cos&phi; &nbsp;&rArr;&nbsp; F<sub>R</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> + 2F<sub>1</sub>F<sub>2</sub>cos&phi;</span></span></div>
+  <div class="math-line">Định lý hàm sin: &nbsp; <span class="frac"><span class="num">sin&alpha;</span><span class="den">F<sub>2</sub></span></span> = <span class="frac"><span class="num">sin(120&deg;)</span><span class="den">F<sub>R</sub></span></span></div>
+</div>`,
+            explainHtml: `<p>Chú ý dấu của định lý hàm cos: dùng góc <strong>giữa hai véctơ đồng quy</strong> (<code>&phi; = 60&deg;</code>) thì mang <strong>dấu +</strong>; còn dùng góc <strong>trong tam giác lực</strong> (<code>&gamma; = 120&deg;</code>) thì mang <strong>dấu &minus;</strong>. Vì <code>cos(120&deg;) = &minus;cos(60&deg;) = &minus;0,5</code> nên hai công thức cho cùng một kết quả.</p>`
           },
           {
-            title: "Bước 4 — Kiểm chứng bằng tọa độ",
-            html: "<p>Đặt <span class=\"math\"><span class=\"vec\">F</span><sub>1</sub></span> dọc +x: <span class=\"math\">F<sub>Rx</sub> = 300 + 400cos60&deg; = 500 N</span>, <span class=\"math\">F<sub>Ry</sub> = 400sin60&deg; = 346,41 N</span> &rArr; <span class=\"math\">arctan(346,41/500) = 34,715&deg;</span> (khớp).</p>"
+            title: "Bước 4 — Thế số và giải từng dòng",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>R</sub><sup>2</sup> = 300<sup>2</sup> + 400<sup>2</sup> + 2(300)(400)cos60&deg; = 90 000 + 160 000 + 240 000(0,5) = 370 000</div>
+  <div class="math-line">F<sub>R</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">370 000</span></span> = 608,276 N &approx; <strong>608 N</strong></div>
+  <div class="math-line">sin&alpha; = <span class="frac"><span class="num">F<sub>2</sub> &middot; sin120&deg;</span><span class="den">F<sub>R</sub></span></span> = <span class="frac"><span class="num">400 &times; 0,866025</span><span class="den">608,276</span></span> = 0,569495</div>
+  <div class="math-line">&rArr; &alpha; = arcsin(0,569495) = 34,715&deg; &approx; <strong>34,7&deg;</strong> &nbsp;(nhọn vì F<sub>2</sub> &lt; F<sub>R</sub> và đối diện cạnh trung bình)</div>
+</div>`,
+            explainHtml: `<p>Mỗi khi dùng <code>arcsin</code>, hãy kiểm tra nhanh tính hợp lý của góc nhọn/tù: tổng 3 góc tam giác là <code>180&deg;</code>, riêng <code>&gamma; = 120&deg; &gt; 90&deg;</code> nên cả hai góc còn lại (<code>&alpha;</code> và <code>&beta;</code>) bắt buộc đều là <strong>góc nhọn</strong>. Ngoài ra <code>F<sub>2</sub> = 400 N &gt; F<sub>1</sub> = 300 N</code> nên <code>F<sub>R</sub></code> nghiêng gần về phía <code>F<sub>2</sub></code> hơn (<code>&alpha; = 34,7&deg; &gt; 30&deg;</code>).</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận &amp; Kiểm chứng chéo bằng phép chiếu Đề-các",
+            html: `<div class="math-lines">
+  <div class="math-line">Đặt <span class="vec">F</span><sub>1</sub> dọc trục +x &rArr; F<sub>Rx</sub> = 300 + 400cos60&deg; = 300 + 200 = 500,00 N</div>
+  <div class="math-line">F<sub>Ry</sub> = 0 + 400sin60&deg; = 346,410 N</div>
+  <div class="math-line">Kiểm chứng F<sub>R</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">500<sup>2</sup> + 346,410<sup>2</sup></span></span> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">370 000</span></span> = 608,276 N &nbsp;(khớp tuyệt đối)</div>
+  <div class="math-line">Kiểm chứng &alpha; = arctan(<span class="frac"><span class="num">346,410</span><span class="den">500</span></span>) = 34,715&deg; &approx; 34,7&deg; &nbsp;(khớp tuyệt đối)</div>
+</div>
+<p>Kết luận: Hợp lực có độ lớn <span class="math">F<sub>R</sub> = 608 N</span>, hợp với véctơ <span class="math"><span class="vec">F</span><sub>1</sub></span> góc <span class="math">&alpha; = 34,7&deg;</span> (nằm giữa <span class="math"><span class="vec">F</span><sub>1</sub></span> và <span class="math"><span class="vec">F</span><sub>2</sub></span>).</p>`,
+            explainHtml: `<p>Phương pháp chiếu trục Đề-các (đặt tạm <code>+x</code> trùng <code>F<sub>1</sub></code>) là cách kiểm chứng chéo độc lập tốt nhất cho mọi bài toán hình bình hành lực. Hai cách ra trùng khít đến 6 chữ số có nghĩa.</p>`
           }
         ],
-        answer: "<span class=\"math\">F<sub>R</sub> = 608 N; &nbsp; &alpha; = 34,7&deg;</span>",
-        trap: "Trong tam giác lực góc đối diện cạnh F<sub>R</sub> là 180&deg; &minus; &phi; = 120&deg;, nên dùng dấu + ở công thức tổng quát hoặc dấu &minus; với cos120&deg;."
+        answer: "<span class=\"math\">F<sub>R</sub> = 608 N; &nbsp; &alpha; = 34,7&deg;</span> (hợp với <span class=\"vec\">F</span><sub>1</sub>)",
+        trap: "Trong tam giác lực góc đối diện cạnh F<sub>R</sub> là 180&deg; &minus; &phi; = 120&deg;; không được nhầm dấu &minus; với cos60&deg;."
       },
       {
         id: "1-5",
@@ -145,20 +394,79 @@ window.TLU_STATICS = [
         statement: "Phân tích lực thẳng đứng <span class=\"math\">F = 600 N</span> (hướng xuống) thành hai thành phần dọc theo trục <span class=\"math\">u</span> (hợp phương ngang góc <span class=\"math\">30&deg;</span> xuống-phải) và trục <span class=\"math\">v</span> (hợp phương đứng góc <span class=\"math\">45&deg;</span> xuống-trái).",
         steps: [
           {
-            title: "Bước 1 — Xác định góc kẹp giữa lực F và các trục",
-            html: "<p>Trục <span class=\"math\">u</span> hợp phương ngang 30&deg; &rArr; hợp phương đứng (hướng xuống của <span class=\"math\"><span class=\"vec\">F</span></span>) góc <span class=\"math\">90&deg; &minus; 30&deg; = 60&deg;</span>. Trục <span class=\"math\">v</span> hợp phương đứng góc <span class=\"math\">45&deg;</span>.</p>"
+            title: "Bước 1 — Đọc đề &amp; quy đổi mọi góc về cùng phương chuẩn (phương đứng)",
+            html: `<div class="math-lines">
+  <div class="math-line">Lực cần phân tích: F = 600 N, hướng thẳng đứng xuống (&minus;y)</div>
+  <div class="math-line">Trục u (xuống-phải) hợp phương ngang 30&deg; &rArr; hợp phương đứng (chiều của <span class="vec">F</span>) góc: 90&deg; &minus; 30&deg; = 60&deg;</div>
+  <div class="math-line">Trục v (xuống-trái) hợp phương đứng (chiều của <span class="vec">F</span>) góc: 45&deg;</div>
+  <div class="math-line">Góc kẹp giữa hai trục u và v: 60&deg; + 45&deg; = 105&deg; (&ne; 90&deg;)</div>
+</div>`,
+            explainHtml: `<p>Vì góc giữa hai trục <code>u</code> và <code>v</code> là <strong>105&deg; (không vuông góc)</strong>, ta <strong>không thể</strong> lấy <code>F<sub>u</sub> = F&middot;cos60&deg;</code> hay <code>F<sub>v</sub> = F&middot;cos45&deg;</code>. Bài toán bắt buộc phải giải bằng quy tắc hình bình hành ngược (dựng tam giác lực và dùng định lý hàm sin).</p>`
           },
           {
-            title: "Bước 2 — Dựng tam giác lực &amp; đọc 3 góc trong",
-            html: "<p>Hai góc kề cạnh <span class=\"math\">F</span> là <span class=\"math\">60&deg;</span> (đối diện <span class=\"math\">F<sub>v</sub></span>) và <span class=\"math\">45&deg;</span> (đối diện <span class=\"math\">F<sub>u</sub></span>). Góc còn lại đối diện <span class=\"math\">F</span> là <span class=\"math\">&gamma; = 180&deg; &minus; 60&deg; &minus; 45&deg; = 75&deg;</span>.</p>"
+            title: "Bước 2 — Dựng tam giác lực &amp; lập bảng góc – cạnh đối diện",
+            html: `<p>Từ gốc và ngọn của véctơ <span class="math"><span class="vec">F</span></span> kẻ các đường song song với trục <code>u</code> và <code>v</code> để khép thành tam giác lực có <span class="math"><span class="vec">F</span> = <span class="vec">F</span><sub>u</sub> + <span class="vec">F</span><sub>v</sub></span>.</p>
+<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Cạnh tam giác lực</th>
+        <th>Phương &amp; chiều</th>
+        <th>Góc kề với cạnh F</th>
+        <th>Góc đối diện cạnh đó</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F = 600 N</strong></td>
+        <td>Thẳng đứng xuống (&minus;y)</td>
+        <td>&mdash;</td>
+        <td>&gamma; = 180&deg; &minus; 60&deg; &minus; 45&deg; = 75&deg;</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>u</sub> (ẩn)</strong></td>
+        <td>Dọc trục u (xuống-phải, 30&deg; ngang)</td>
+        <td>60&deg; (giữa F và F<sub>u</sub>)</td>
+        <td>45&deg; (góc giữa F và F<sub>v</sub>)</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>v</sub> (ẩn)</strong></td>
+        <td>Dọc trục v (xuống-trái, 45&deg; đứng)</td>
+        <td>45&deg; (giữa F và F<sub>v</sub>)</td>
+        <td>60&deg; (góc giữa F và F<sub>u</sub>)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            explainHtml: `<p>Theo tính chất <strong>so le trong</strong> của hai đường song song, hai góc kề cạnh <code>F</code> trong tam giác lực đúng bằng hai góc mà <code>u</code> và <code>v</code> hợp với phương đứng (<code>60&deg;</code> và <code>45&deg;</code>). Góc còn lại luôn tìm bằng <code>180&deg; &minus; 60&deg; &minus; 45&deg; = 75&deg;</code>.</p>`
           },
           {
-            title: "Bước 3 — Áp dụng Định lý hàm sin",
-            html: "<span class=\"math-block\"><span class=\"frac\"><span class=\"num\">F<sub>u</sub></span><span class=\"den\">sin45&deg;</span></span> = <span class=\"frac\"><span class=\"num\">F<sub>v</sub></span><span class=\"den\">sin60&deg;</span></span> = <span class=\"frac\"><span class=\"num\">600</span><span class=\"den\">sin75&deg;</span></span></span><span class=\"math-block\">F<sub>u</sub> = 600&middot;<span class=\"frac\"><span class=\"num\">sin45&deg;</span><span class=\"den\">sin75&deg;</span></span> = 439,23 &approx; 439 N; &nbsp; F<sub>v</sub> = 600&middot;<span class=\"frac\"><span class=\"num\">sin60&deg;</span><span class=\"den\">sin75&deg;</span></span> = 537,95 &approx; 538 N</span>"
+            title: "Bước 3 — Thiết lập tỷ lệ theo Định lý hàm sin",
+            html: `<div class="math-lines">
+  <div class="math-line">Áp dụng Định lý hàm sin cho tam giác lực (cạnh chia sin góc đối diện):</div>
+  <div class="math-line"><span class="frac"><span class="num">F<sub>u</sub></span><span class="den">sin45&deg;</span></span> = <span class="frac"><span class="num">F<sub>v</sub></span><span class="den">sin60&deg;</span></span> = <span class="frac"><span class="num">F</span><span class="den">sin75&deg;</span></span> = <span class="frac"><span class="num">600</span><span class="den">sin75&deg;</span></span></div>
+</div>`,
+            explainHtml: `<p>Mẹo kiểm tra nhanh trước khi bấm máy: cạnh <code>F<sub>v</sub></code> đối diện góc lớn hơn (<code>60&deg; &gt; 45&deg;</code>) nên kết quả <code>F<sub>v</sub></code> <strong>bắt buộc lớn hơn</strong> <code>F<sub>u</sub></code>; cạnh <code>F = 600 N</code> đối diện góc lớn nhất (<code>75&deg;</code>) nên cả <code>F<sub>u</sub></code> và <code>F<sub>v</sub></code> đều nhỏ hơn <code>600 N</code>.</p>`
           },
           {
-            title: "Bước 4 — Kiểm chứng chiếu ngang &amp; đứng",
-            html: "<p>Chiếu ngang: <span class=\"math\">439,23cos30&deg; &minus; 537,95sin45&deg; = 380,38 &minus; 380,38 = 0</span>. Chiếu đứng: <span class=\"math\">&minus;439,23sin30&deg; &minus; 537,95cos45&deg; = &minus;600 N</span>.</p>"
+            title: "Bước 4 — Giải tìm F<sub>u</sub> và F<sub>v</sub> từng dòng",
+            html: `<div class="math-lines">
+  <div class="math-line">Giá trị trung gian: sin45&deg; = 0,707107; &nbsp; sin60&deg; = 0,866025; &nbsp; sin75&deg; = 0,965926</div>
+  <div class="math-line">F<sub>u</sub> = 600 &times; <span class="frac"><span class="num">sin45&deg;</span><span class="den">sin75&deg;</span></span> = 600 &times; <span class="frac"><span class="num">0,707107</span><span class="den">0,965926</span></span> = 439,230 N &approx; <strong>439 N</strong></div>
+  <div class="math-line">F<sub>v</sub> = 600 &times; <span class="frac"><span class="num">sin60&deg;</span><span class="den">sin75&deg;</span></span> = 600 &times; <span class="frac"><span class="num">0,866025</span><span class="den">0,965926</span></span> = 537,945 N &approx; <strong>538 N</strong></div>
+</div>`,
+            explainHtml: `<p>Ta có thể dự đoán trước: hai góc kẹp <code>60&deg;</code> và <code>45&deg;</code> không nhỏ quá nhưng tổng <code>F<sub>u</sub> + F<sub>v</sub> = 977 N &gt; 600 N</code> — hoàn toàn bình thường vì theo bất đẳng thức tam giác, tổng hai cạnh luôn lớn hơn cạnh thứ ba.</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận &amp; Kiểm chứng chéo bằng hệ phương trình hình chiếu",
+            html: `<div class="math-lines">
+  <div class="math-line">&sum;F<sub>x</sub> = +F<sub>u</sub>cos30&deg; &minus; F<sub>v</sub>sin45&deg; = 439,230(0,866025) &minus; 537,945(0,707107)</div>
+  <div class="math-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= +380,384 &minus; 380,384 = <strong>0,000 N</strong> &nbsp;(triệt tiêu chính xác!)</div>
+  <div class="math-line">&sum;F<sub>y</sub> = &minus;F<sub>u</sub>sin30&deg; &minus; F<sub>v</sub>cos45&deg; = &minus;439,230(0,5) &minus; 537,945(0,707107)</div>
+  <div class="math-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= &minus;219,615 &minus; 380,384 = <strong>&minus;600,00 N</strong> &nbsp;(trùng khít <span class="vec">F</span>!)</div>
+</div>
+<p>Đáp số: <span class="math">F<sub>u</sub> = 439 N</span> (dọc trục u xuống-phải); <span class="math">F<sub>v</sub> = 538 N</span> (dọc trục v xuống-trái).</p>`,
+            explainHtml: `<p>Phép kiểm chứng ngược (chiếu lại hai thành phần vừa tìm lên trục <code>x</code> và <code>y</code>) là "lá chắn" hoàn hảo: nếu tổng theo <code>x</code> bằng <code>0</code> và tổng theo <code>y</code> đúng bằng <code>&minus;600 N</code> thì chắc chắn 100% không ghép nhầm <code>sin/cos</code> hay góc đối diện.</p>`
           }
         ],
         answer: "<span class=\"math\">F<sub>u</sub> = 439 N; &nbsp; F<sub>v</sub> = 538 N</span>",
@@ -200,12 +508,80 @@ window.TLU_STATICS = [
         unitSystem: "US",
         statement: "Xác định góc <span class=\"math\">&theta;</span> giữa thanh B với trục x nếu véctơ hợp lực của <span class=\"math\"><span class=\"vec\">F</span><sub>A</sub></span> (<span class=\"math\">400 lb</span>) và <span class=\"math\"><span class=\"vec\">F</span><sub>B</sub></span> (<span class=\"math\">500 lb</span>) có chiều theo chiều dương trục x. Khi đó xác định độ lớn của hợp lực.",
         steps: [
-          { title: "Bước 1 — Đọc góc &amp; điều kiện bài toán", html: "<p><span class=\"math\"><span class=\"vec\">F</span><sub>A</sub> = 400 lb</span> hợp với trục đứng <strong>+y</strong> góc 30&deg; (góc phần tư I). <span class=\"math\"><span class=\"vec\">F</span><sub>B</sub> = 500 lb</span> hợp trục +x góc <span class=\"math\">&theta;</span> (góc phần tư IV). Hợp lực hướng dọc +x &rArr; <span class=\"math\">F<sub>Ry</sub> = 0</span>.</p>" },
-          { title: "Bước 2 — Chiếu các lực lên trục x, y", html: "<span class=\"math-block\">F<sub>Ax</sub> = +400sin30&deg; = 200 lb; &nbsp; F<sub>Ay</sub> = +400cos30&deg; = 346,41 lb</span><span class=\"math-block\">F<sub>Bx</sub> = +500cos&theta;; &nbsp; F<sub>By</sub> = &minus;500sin&theta;</span>" },
-          { title: "Bước 3 — Giải &theta; và tính F<sub>R</sub>", html: "<span class=\"math-block\">F<sub>Ry</sub> = 400cos30&deg; &minus; 500sin&theta; = 0 &rArr; sin&theta; = <span class=\"frac\"><span class=\"num\">346,41</span><span class=\"den\">500</span></span> = 0,69282 &rArr; &theta; = 43,854&deg; &approx; 43,9&deg;</span><span class=\"math-block\">F<sub>R</sub> = F<sub>Rx</sub> = 200 + 500cos(43,854&deg;) = 200 + 360,56 = 560,56 &approx; 561 lb</span>" },
-          { title: "Bước 4 — Kết luận &amp; Bẫy", html: "<p>Kiểm tra: <span class=\"math\">400cos30&deg; &minus; 500sin(43,854&deg;) = 0</span>. Chú ý góc 30&deg; đo từ trục <strong>+y</strong>.</p>" }
+          {
+            title: "Bước 1 — Đọc đề, xác định góc phần tư &amp; điều kiện hợp lực",
+            html: `<div class="math-lines">
+  <div class="math-line"><span class="vec">F</span><sub>A</sub> = 400 lb &nbsp;(góc phần tư I, hợp với trục đứng <strong>+y</strong> góc 30&deg;)</div>
+  <div class="math-line"><span class="vec">F</span><sub>B</sub> = 500 lb &nbsp;(góc phần tư IV, hợp với trục ngang <strong>+x</strong> góc &theta;)</div>
+  <div class="math-line">Điều kiện đề bài: <span class="vec">F</span><sub>R</sub> hướng dọc +x &rArr; F<sub>Ry</sub> = 0 và F<sub>Rx</sub> = F<sub>R</sub> &gt; 0</div>
+</div>`,
+            explainHtml: `<p>Câu then chốt của đề là <em>"hợp lực hướng dọc chiều dương trục x"</em>. Nói cách khác, hai thành phần thẳng đứng <code>F<sub>Ay</sub></code> (hướng lên) và <code>F<sub>By</sub></code> (hướng xuống) bắt buộc phải <strong>triệt tiêu nhau hoàn toàn</strong> (tổng bằng 0).</p>`
+          },
+          {
+            title: "Bước 2 — Chốt hệ trục Oxy &amp; lập bảng phân tích thành phần lực",
+            html: `<p>Quy ước dấu phẳng chuẩn: <strong>+x sang phải</strong>, <strong>+y hướng lên</strong>.</p>
+<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Lực</th>
+        <th class="num-col">Độ lớn (lb)</th>
+        <th>Góc tham chiếu</th>
+        <th>Thành phần F<sub>x</sub> (+/&minus;)</th>
+        <th>Thành phần F<sub>y</sub> (+/&minus;)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F<sub>A</sub></strong></td>
+        <td class="num-col">400</td>
+        <td>30&deg; đo từ <strong>+y</strong> (góc I)</td>
+        <td>+400sin30&deg; = +200,00</td>
+        <td>+400cos30&deg; = +346,41</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>B</sub></strong></td>
+        <td class="num-col">500</td>
+        <td>&theta; đo từ <strong>+x</strong> (góc IV)</td>
+        <td>+500cos&theta;</td>
+        <td>&minus;500sin&theta;</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            explainHtml: `<p>Chú ý cột <strong>Góc tham chiếu</strong>: với <code>F<sub>A</sub></code>, góc <code>30&deg;</code> kề với trục <strong>+y</strong> nên thành phần <code>y</code> dùng <strong>cos30&deg;</strong> và thành phần <code>x</code> dùng <strong>sin30&deg;</strong> (ngược với thói quen hay dùng <code>cos</code> cho <code>x</code>!). Với <code>F<sub>B</sub></code>, góc <code>&theta;</code> kề trục <strong>+x</strong> nên <code>x</code> dùng <code>cos&theta;</code>, <code>y</code> dùng <code>sin&theta;</code>.</p>`
+          },
+          {
+            title: "Bước 3 — Lập biểu thức tổng hợp F<sub>Rx</sub> và F<sub>Ry</sub> từng dòng",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>Rx</sub> = &sum;F<sub>x</sub> = F<sub>Ax</sub> + F<sub>Bx</sub> = +200,00 + 500cos&theta;</div>
+  <div class="math-line">F<sub>Ry</sub> = &sum;F<sub>y</sub> = F<sub>Ay</sub> + F<sub>By</sub> = +346,41 &minus; 500sin&theta;</div>
+</div>`,
+            explainHtml: `<p>Viết riêng hai phương trình <code>&sum;F<sub>x</sub></code> và <code>&sum;F<sub>y</sub></code> giúp thấy ngay phương trình theo <code>y</code> chỉ chứa duy nhất 1 ẩn <code>&theta;</code>, nên ta luôn giải <code>F<sub>Ry</sub> = 0</code> trước rồi mới thay <code>&theta;</code> vào <code>F<sub>Rx</sub></code>.</p>`
+          },
+          {
+            title: "Bước 4 — Giải góc &theta; và tính độ lớn F<sub>R</sub> (kèm hình tách góc)",
+            html: `<div class="math-lines">
+  <div class="math-line">Từ F<sub>Ry</sub> = 0: &nbsp; 346,41 &minus; 500sin&theta; = 0</div>
+  <div class="math-line">&rArr; sin&theta; = <span class="frac"><span class="num">346,41</span><span class="den">500</span></span> = 0,69282 &rArr; &theta; = arcsin(0,69282) = 43,854&deg; &approx; <strong>43,9&deg;</strong></div>
+  <div class="math-line">Thay vào F<sub>Rx</sub>: &nbsp; F<sub>R</sub> = F<sub>Rx</sub> = 200,00 + 500cos(43,854&deg;)</div>
+  <div class="math-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 200,00 + 360,555 = 560,555 lb &approx; <strong>561 lb</strong></div>
+</div>`,
+            svgId: "step-2-1",
+            svgCaption: "Hình tách thành phần đứng/ngang và góc θ = 43,9° để ∑Fy = 0",
+            explainHtml: `<p>Nhìn hình phụ: mũi tên xanh ngọc <code>F<sub>Ay</sub> = +346,4 lb</code> (lên) và mũi tên cam <code>F<sub>By</sub> = &minus;346,4 lb</code> (xuống) có độ dài <strong>bằng nhau và ngược chiều</strong> nên cộng lại triệt tiêu đúng bằng 0. Do đó chỉ còn hai thành phần ngang cộng cùng chiều sang phải tạo thành <code>F<sub>R</sub> = 561 lb</code>.</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận &amp; Kiểm chứng chéo",
+            html: `<div class="math-lines">
+  <div class="math-line">Thử lại F<sub>Ry</sub>: &nbsp; 400cos30&deg; &minus; 500sin(43,854&deg;) = 346,410 &minus; 346,410 = <strong>0,000 lb</strong> &nbsp;(đạt!)</div>
+  <div class="math-line">Kiểm tra Pitago cho F<sub>B</sub>: &nbsp; <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">360,555<sup>2</sup> + 346,410<sup>2</sup></span></span> = 500,00 lb &nbsp;(khớp!)</div>
+</div>
+<p>Đáp số (3 chữ số có nghĩa): <span class="math">&theta; = 43,9&deg;</span>; <span class="math">F<sub>R</sub> = 561 lb</span> (hướng dọc +x).</p>`,
+            explainHtml: `<p>Phép thử Pitago <code>F<sub>Bx</sub><sup>2</sup> + F<sub>By</sub><sup>2</sup> = 500<sup>2</sup></code> xác nhận không hề có sai sót khi giữ 5 chữ số trung gian của góc <code>&theta; = 43,854&deg;</code>.</p>`
+          }
         ],
-        answer: "<span class=\"math\">&theta; = 43,9&deg;; &nbsp; F<sub>R</sub> = 561 lb</span>",
+        answer: "<span class=\"math\">&theta; = 43,9&deg;; &nbsp; F<sub>R</sub> = 561 lb</span> (dọc +x)",
         trap: "Đo góc 30&deg; của F<sub>A</sub> từ trục +y nên chiếu lên x phải dùng sin30&deg; và lên y dùng cos30&deg;."
       },
       {
@@ -215,10 +591,85 @@ window.TLU_STATICS = [
         unitSystem: "SI",
         statement: "Xác định độ lớn lực tổng hợp của 3 lực (<span class=\"math\">F<sub>1</sub> = 850 N</span> tỷ lệ 3-4-5, <span class=\"math\">F<sub>2</sub> = 625 N</span> hợp &minus;y góc 30&deg;, <span class=\"math\">F<sub>3</sub> = 750 N</span> hợp +y góc 45&deg;) và phương tính theo chiều CCW từ +x.",
         steps: [
-          { title: "Bước 1 — Xác định góc phần tư từng lực", html: "<p><span class=\"math\"><span class=\"vec\">F</span><sub>1</sub></span> ở góc phần tư IV (ngang 4, đứng 3, huyền 5). <span class=\"math\"><span class=\"vec\">F</span><sub>2</sub></span> ở góc phần tư III (hợp &minus;y góc 30&deg;). <span class=\"math\"><span class=\"vec\">F</span><sub>3</sub></span> ở góc phần tư II (hợp +y góc 45&deg;).</p>" },
-          { title: "Bước 2 — Chiếu lên x và y", html: "<span class=\"math-block\">F<sub>Rx</sub> = 850(<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span>) &minus; 625sin30&deg; &minus; 750sin45&deg; = 680 &minus; 312,5 &minus; 530,33 = &minus;162,83 N</span><span class=\"math-block\">F<sub>Ry</sub> = &minus;850(<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span>) &minus; 625cos30&deg; + 750cos45&deg; = &minus;510 &minus; 541,27 + 530,33 = &minus;520,94 N</span>" },
-          { title: "Bước 3 — Tính độ lớn &amp; góc phần tư III", html: "<span class=\"math-block\">F<sub>R</sub> = <span class=\"sqrt\"><span class=\"sqrt-sign\">&radic;</span><span class=\"sqrt-body\">(&minus;162,83)<sup>2</sup> + (&minus;520,94)<sup>2</sup></span></span> = 545,79 &approx; 546 N</span><span class=\"math-block\">&alpha; = arctan(<span class=\"frac\"><span class=\"num\">520,94</span><span class=\"den\">162,83</span></span>) = 72,64&deg; &rArr; &theta; = 180&deg; + 72,64&deg; = 252,64&deg; &approx; 253&deg;</span>" },
-          { title: "Bước 4 — Kết luận", html: "<p>Do F<sub>Rx</sub> &lt; 0 và F<sub>Ry</sub> &lt; 0 nên hợp lực nằm ở góc phần tư III.</p>" }
+          {
+            title: "Bước 1 — Đọc đề, xác định góc phần tư &amp; yêu cầu chiều đo góc",
+            html: `<div class="math-lines">
+  <div class="math-line"><span class="vec">F</span><sub>1</sub> = 850 N &nbsp;(góc phần tư IV: xuống-phải, tam giác ngang 4 &ndash; đứng 3 &ndash; huyền 5)</div>
+  <div class="math-line"><span class="vec">F</span><sub>2</sub> = 625 N &nbsp;(góc phần tư III: xuống-trái, hợp trục &minus;y góc 30&deg;)</div>
+  <div class="math-line"><span class="vec">F</span><sub>3</sub> = 750 N &nbsp;(góc phần tư II: lên-trái, hợp trục +y góc 45&deg;)</div>
+</div>
+<p>Yêu cầu: tìm độ lớn <span class="math">F<sub>R</sub></span> và góc <span class="math">&theta;</span> đo theo chiều <strong>ngược chiều kim đồng hồ (CCW) từ +x</strong>.</p>`,
+            explainHtml: `<p>Trước khi viết bất kỳ phép nhân nào, hãy đọc kỹ 2 thứ trên mỗi lực: (1) mũi tên nằm ở <strong>góc phần tư nào</strong> để gán dấu <code>(+/−)</code> chắc chắn đúng; (2) góc đề cho đo từ trục <strong>x</strong> hay trục <strong>y</strong> (với tam giác tỷ lệ thì đọc cạnh ngang hay cạnh đứng).</p>`
+          },
+          {
+            title: "Bước 2 — Chốt hệ trục Oxy &amp; lập bảng chiếu 3 lực",
+            html: `<p>Quy ước: <strong>+x sang phải</strong>, <strong>+y hướng lên</strong>.</p>
+<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Lực</th>
+        <th class="num-col">Độ lớn (N)</th>
+        <th>Góc / Tỷ lệ</th>
+        <th>Thành phần F<sub>x</sub> (N)</th>
+        <th>Thành phần F<sub>y</sub> (N)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F<sub>1</sub></strong></td>
+        <td class="num-col">850</td>
+        <td>Tam giác 4&ndash;3&ndash;5 (góc IV)</td>
+        <td>+850 &times; (4/5) = +680,00</td>
+        <td>&minus;850 &times; (3/5) = &minus;510,00</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>2</sub></strong></td>
+        <td class="num-col">625</td>
+        <td>30&deg; từ &minus;y (góc III)</td>
+        <td>&minus;625sin30&deg; = &minus;312,50</td>
+        <td>&minus;625cos30&deg; = &minus;541,27</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>3</sub></strong></td>
+        <td class="num-col">750</td>
+        <td>45&deg; từ +y (góc II)</td>
+        <td>&minus;750sin45&deg; = &minus;530,33</td>
+        <td>+750cos45&deg; = +530,33</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            explainHtml: `<p>Với <code>F<sub>1</sub></code> có tam giác <code>4&ndash;3&ndash;5</code>, tuyệt đối <strong>không bấm arctan(3/4)</strong> gây sai số làm tròn; nhân thẳng tỷ số <code>4/5</code> cho ngang và <code>3/5</code> cho đứng. Với <code>F<sub>2</sub></code>, góc <code>30&deg;</code> đo từ trục đứng <code>&minus;y</code> nên chiếu lên <code>x</code> dùng <code>sin30&deg;</code>, lên <code>y</code> dùng <code>cos30&deg;</code>.</p>`
+          },
+          {
+            title: "Bước 3 — Tổng hợp thành phần F<sub>Rx</sub> và F<sub>Ry</sub>",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>Rx</sub> = &sum;F<sub>x</sub> = +680,00 &minus; 312,50 &minus; 530,330 = <strong>&minus;162,830 N</strong> &nbsp;(hướng sang trái)</div>
+  <div class="math-line">F<sub>Ry</sub> = &sum;F<sub>y</sub> = &minus;510,00 &minus; 541,266 + 530,330 = <strong>&minus;520,936 N</strong> &nbsp;(hướng xuống dưới)</div>
+</div>`,
+            explainHtml: `<p>Cả <code>F<sub>Rx</sub></code> và <code>F<sub>Ry</sub></code> đều mang <strong>dấu âm (&minus;)</strong>, điều đó chốt cứng rằng véctơ hợp lực <code>F<sub>R</sub></code> chắc chắn nằm ở <strong>góc phần tư III</strong> (xuống và sang trái). Nhờ ghi dấu trước nên ta không bao giờ bị máy tính đánh lừa.</p>`
+          },
+          {
+            title: "Bước 4 — Tính độ lớn F<sub>R</sub> &amp; xác định góc CCW (kèm hình vẽ lại góc)",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>R</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">(&minus;162,830)<sup>2</sup> + (&minus;520,936)<sup>2</sup></span></span> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">26 513,6 + 271 374,1</span></span> = 545,791 N &approx; <strong>546 N</strong></div>
+  <div class="math-line">Góc nhọn phụ từ trục &minus;x: &nbsp; &alpha; = arctan(<span class="frac"><span class="num">520,936</span><span class="den">162,830</span></span>) = arctan(3,19926) = 72,642&deg;</div>
+  <div class="math-line">Vì F<sub>R</sub> ở góc phần tư III &rArr; &theta; = 180&deg; + &alpha; = 180&deg; + 72,642&deg; = 252,642&deg; &approx; <strong>253&deg;</strong></div>
+</div>`,
+            svgId: "step-2-2",
+            svgCaption: "Hình tách góc phần tư III: góc nhọn α = 72,6° và góc CCW θ = 180° + α = 253°",
+            explainHtml: `<p>Khi bấm <code>arctan(&minus;520,94 / &minus;162,83)</code>, hai dấu trừ triệt tiêu nhau nên máy tính trả về <code>72,64&deg;</code> (nằm ở góc phần tư I, ngược hẳn hướng thực!). Nhìn hình phụ thấy ngay <code>&alpha; = 72,6&deg;</code> là góc nhọn tính từ <strong>trục &minus;x</strong>, nên muốn đo CCW từ <strong>+x</strong> ta bắt buộc phải đi qua nửa vòng <strong>180&deg;</strong> rồi cộng thêm <code>&alpha;</code>: <code>&theta; = 180&deg; + 72,64&deg; = 253&deg;</code>.</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận &amp; Kiểm chứng chéo ngược",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>R</sub>&middot;cos(252,642&deg;) = 545,791 &times; (&minus;0,29834) = <strong>&minus;162,830 N</strong> &nbsp;(= F<sub>Rx</sub>, khớp!)</div>
+  <div class="math-line">F<sub>R</sub>&middot;sin(252,642&deg;) = 545,791 &times; (&minus;0,95446) = <strong>&minus;520,936 N</strong> &nbsp;(= F<sub>Ry</sub>, khớp!)</div>
+</div>
+<p>Đáp số (3 chữ số có nghĩa): <span class="math">F<sub>R</sub> = 546 N</span>; <span class="math">&theta; = 253&deg;</span> (CCW từ +x).</p>`,
+            explainHtml: `<p>Chiếu ngược kết quả <code>(F<sub>R</sub>, &theta;)</code> lại ra đúng <code>(&minus;162,83; &minus;520,94) N</code> trùng khít 6 chữ số có nghĩa — bằng chứng tuyệt đối không sai dấu góc phần tư.</p>`
+          }
         ],
         answer: "<span class=\"math\">F<sub>R</sub> = 546 N; &nbsp; &theta; = 253&deg;</span> (CCW từ +x)",
         trap: "Bấm arctan(520,94/162,83) ra 72,6&deg; nếu quên cộng 180&deg; sẽ bị ngược chiều."
@@ -230,13 +681,88 @@ window.TLU_STATICS = [
         unitSystem: "US",
         statement: "Xác định độ lớn hợp lực và phương CCW từ +x của 3 lực: <span class=\"math\">F<sub>1</sub> = 60 lb</span> (tam giác 1-1-<span class=\"math\">&radic;2</span> ở góc phần tư II), <span class=\"math\">F<sub>2</sub> = 70 lb</span> (góc phần tư III, hợp &minus;y góc 60&deg;), <span class=\"math\">F<sub>3</sub> = 50 lb</span> (hướng xuống dọc &minus;y).",
         steps: [
-          { title: "Bước 1 — Đọc tọa độ &amp; phương lực", html: "<p>F<sub>1</sub> hướng lên-trái (45&deg;), F<sub>2</sub> hướng xuống-trái (60&deg; từ &minus;y), F<sub>3</sub> hướng thẳng đứng xuống dưới.</p>" },
-          { title: "Bước 2 — Chiếu lên x và y", html: "<span class=\"math-block\">F<sub>Rx</sub> = &minus;<span class=\"frac\"><span class=\"num\">60</span><span class=\"den\">&radic;2</span></span> &minus; 70sin60&deg; = &minus;42,426 &minus; 60,622 = &minus;103,05 lb</span><span class=\"math-block\">F<sub>Ry</sub> = +<span class=\"frac\"><span class=\"num\">60</span><span class=\"den\">&radic;2</span></span> &minus; 70cos60&deg; &minus; 50 = 42,426 &minus; 35 &minus; 50 = &minus;42,57 lb</span>" },
-          { title: "Bước 3 — Độ lớn &amp; góc CCW", html: "<span class=\"math-block\">F<sub>R</sub> = <span class=\"sqrt\"><span class=\"sqrt-sign\">&radic;</span><span class=\"sqrt-body\">(&minus;103,05)<sup>2</sup> + (&minus;42,57)<sup>2</sup></span></span> = 111,496 &approx; 111 lb</span><span class=\"math-block\">&theta; = 180&deg; + arctan(<span class=\"frac\"><span class=\"num\">42,574</span><span class=\"den\">103,048</span></span>) = 180&deg; + 22,45&deg; = 202,45&deg; &approx; 202&deg;</span>" },
-          { title: "Bước 4 — Lưu ý làm tròn", html: "<p>Giá trị chính xác là 111,496 lb &lt; 111,5 nên làm tròn 3 chữ số có nghĩa là 111 lb.</p>" }
+          {
+            title: "Bước 1 — Đọc đề &amp; phân loại góc phần tư từng lực",
+            html: `<div class="math-lines">
+  <div class="math-line"><span class="vec">F</span><sub>1</sub> = 60 lb &nbsp;(góc phần tư II: lên-trái, tam giác 1&ndash;1&ndash;&radic;2 tức 45&deg;)</div>
+  <div class="math-line"><span class="vec">F</span><sub>2</sub> = 70 lb &nbsp;(góc phần tư III: xuống-trái, hợp trục &minus;y góc 60&deg;)</div>
+  <div class="math-line"><span class="vec">F</span><sub>3</sub> = 50 lb &nbsp;(hướng thẳng đứng xuống dọc trục &minus;y)</div>
+</div>
+<p>Đơn vị toàn bài là <strong>lb</strong> (hệ Anh). Yêu cầu góc <span class="math">&theta;</span> đo theo chiều <strong>CCW từ +x</strong>.</p>`,
+            explainHtml: `<p>Cẩn thận nhất ở <code>F<sub>2</sub></code>: góc <code>60&deg;</code> đo từ trục đứng <strong>&minus;y</strong> (nên lực nghiêng nhiều sang trái hơn là xuống dưới). Dễ nhất là <code>F<sub>3</sub></code> vì nằm hẳn trên trục <code>&minus;y</code> nên thành phần ngang bằng đúng 0.</p>`
+          },
+          {
+            title: "Bước 2 — Chốt hệ trục Oxy &amp; lập bảng chiếu 3 lực",
+            html: `<p>Quy ước: <strong>+x sang phải</strong>, <strong>+y hướng lên</strong>.</p>
+<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Lực</th>
+        <th class="num-col">Độ lớn (lb)</th>
+        <th>Góc / Tỷ lệ</th>
+        <th>Thành phần F<sub>x</sub> (lb)</th>
+        <th>Thành phần F<sub>y</sub> (lb)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F<sub>1</sub></strong></td>
+        <td class="num-col">60</td>
+        <td>Tam giác 1&ndash;1&ndash;&radic;2 (góc II)</td>
+        <td>&minus;60/&radic;2 = &minus;42,426</td>
+        <td>+60/&radic;2 = +42,426</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>2</sub></strong></td>
+        <td class="num-col">70</td>
+        <td>60&deg; từ &minus;y (góc III)</td>
+        <td>&minus;70sin60&deg; = &minus;60,622</td>
+        <td>&minus;70cos60&deg; = &minus;35,000</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>3</sub></strong></td>
+        <td class="num-col">50</td>
+        <td>Dọc trục &minus;y</td>
+        <td>0,000</td>
+        <td>&minus;50,000</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            explainHtml: `<p>Nhớ <code>cos60&deg; = 0,5</code> (đẹp đúng <code>&minus;35 lb</code>) và <code>sin60&deg; = &radic;3/2 &approx; 0,86603</code>. Với tam giác cân vuông <code>1&ndash;1&ndash;&radic;2</code>, hai hình chiếu ngang/đứng có độ lớn bằng nhau <code>60/&radic;2 = 42,426 lb</code>, chỉ khác dấu (<code>x</code> âm, <code>y</code> dương).</p>`
+          },
+          {
+            title: "Bước 3 — Tổng hợp thành phần F<sub>Rx</sub> và F<sub>Ry</sub>",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>Rx</sub> = &sum;F<sub>x</sub> = &minus;42,4264 &minus; 60,6218 + 0 = <strong>&minus;103,048 lb</strong> &nbsp;(sang trái)</div>
+  <div class="math-line">F<sub>Ry</sub> = &sum;F<sub>y</sub> = +42,4264 &minus; 35,0000 &minus; 50,0000 = <strong>&minus;42,574 lb</strong> &nbsp;(xuống dưới)</div>
+</div>`,
+            explainHtml: `<p>Chú ý dấu của <code>F<sub>Ry</sub></code>: phần dương của <code>F<sub>1y</sub> (+42,43)</code> nhỏ hơn phần âm của <code>F<sub>2y</sub> + F<sub>3y</sub> (&minus;85,00)</code> nên tổng vẫn âm (<code>&minus;42,57 lb</code>). Vì cả <code>F<sub>Rx</sub> &lt; 0</code> và <code>F<sub>Ry</sub> &lt; 0</code> nên hợp lực ở <strong>góc phần tư III</strong>.</p>`
+          },
+          {
+            title: "Bước 4 — Tính độ lớn F<sub>R</sub> &amp; xác định góc CCW (kèm hình vẽ lại góc)",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>R</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">(&minus;103,048)<sup>2</sup> + (&minus;42,574)<sup>2</sup></span></span> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">10 618,9 + 1812,5</span></span> = 111,496 lb &approx; <strong>111 lb</strong></div>
+  <div class="math-line">Góc nhọn phụ từ &minus;x: &nbsp; &alpha; = arctan(<span class="frac"><span class="num">42,574</span><span class="den">103,048</span></span>) = arctan(0,41314) = 22,448&deg;</div>
+  <div class="math-line">Vì F<sub>R</sub> ở góc phần tư III &rArr; &theta; = 180&deg; + 22,448&deg; = 202,448&deg; &approx; <strong>202&deg;</strong></div>
+</div>`,
+            svgId: "step-2-3",
+            svgCaption: "Hình tách góc phần tư III: góc nhọn α = 22,5° và góc CCW θ = 180° + α = 202°",
+            explainHtml: `<p>Vì <code>|F<sub>Rx</sub>| = 103,0 lb</code> lớn hơn gấp đôi <code>|F<sub>Ry</sub>| = 42,6 lb</code>, véctơ <code>F<sub>R</sub></code> nằm <strong>gần trục &minus;x</strong> nên góc nhọn phụ nhỏ (<code>&alpha; = 22,45&deg;</code>). Đi từ <code>+x</code> ngược chiều kim đồng hồ qua nửa vòng <code>180&deg;</code> rồi đi thêm <code>22,45&deg;</code> sẽ tới đúng <code>&theta; = 202&deg;</code>. Cũng lưu ý làm tròn: <code>111,496 &lt; 111,5</code> nên làm tròn 3 chữ số có nghĩa là <strong>111 lb</strong> (không phải 112 lb).</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận &amp; Kiểm chứng chéo ngược",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>R</sub>&middot;cos(202,448&deg;) = 111,496 &times; (&minus;0,92423) = <strong>&minus;103,048 lb</strong> &nbsp;(= F<sub>Rx</sub>, khớp!)</div>
+  <div class="math-line">F<sub>R</sub>&middot;sin(202,448&deg;) = 111,496 &times; (&minus;0,38183) = <strong>&minus;42,574 lb</strong> &nbsp;(= F<sub>Ry</sub>, khớp!)</div>
+</div>
+<p>Đáp số (3 chữ số có nghĩa): <span class="math">F<sub>R</sub> = 111 lb</span>; <span class="math">&theta; = 202&deg;</span> (CCW từ +x).</p>`,
+            explainHtml: `<p>Nếu bạn từng làm tròn <code>111,496</code> thành <code>111,5</code> trước rồi mới làm tròn tiếp thành <code>112</code> sẽ bị sai quy tắc "làm tròn 1 lần từ giá trị chính xác" (double rounding). Hãy giữ đủ chữ số trong máy tính rồi mới làm tròn ở bước cuối.</p>`
+          }
         ],
         answer: "<span class=\"math\">F<sub>R</sub> = 111 lb; &nbsp; &theta; = 202&deg;</span> (CCW từ +x)",
-        trap: "Nhầm góc 60&deg; của F<sub>2</sub> đo từ &minus;x thay vì đo từ &minus;y."
+        trap: "Nhầm góc 60&deg; của F<sub>2</sub> đo từ &minus;x thay vì đo từ &minus;y, và lỗi làm tròn kép 111,496 &rarr; 111,5 &rarr; 112 lb."
       },
       {
         id: "2-4",
@@ -245,10 +771,84 @@ window.TLU_STATICS = [
         unitSystem: "SI",
         statement: "Nếu <span class=\"math\">F<sub>1</sub> = 300 N</span> và <span class=\"math\">&theta; = 10&deg;</span>, xác định độ lớn và phương chiều (CCW từ trục <span class=\"math\">x'</span>) của véctơ lực tổng hợp của ba lực tác dụng lên dầm (<span class=\"math\">F<sub>2</sub> = 200 N</span> dọc +y, <span class=\"math\">F<sub>3</sub> = 180 N</span> tỷ lệ 5-12-13).",
         steps: [
-          { title: "Bước 1 — Tìm vị trí trục tự do x' &amp; góc của F<sub>1</sub>", html: "<p>Trục x' hợp trục đứng +y góc 60&deg; &rArr; hợp trục ngang +x góc <span class=\"math\">90&deg; &minus; 60&deg; = 30&deg;</span>. Vì <span class=\"math\"><span class=\"vec\">F</span><sub>1</sub></span> nằm dưới x' góc <span class=\"math\">&theta; = 10&deg;</span>, nên <span class=\"math\"><span class=\"vec\">F</span><sub>1</sub></span> hợp +x góc <span class=\"math\">30&deg; &minus; 10&deg; = 20&deg;</span>.</p>" },
-          { title: "Bước 2 — Chiếu lên hệ trục chuẩn Oxy", html: "<span class=\"math-block\">F<sub>Rx</sub> = 300cos20&deg; &minus; 180(<span class=\"frac\"><span class=\"num\">12</span><span class=\"den\">13</span></span>) = 281,91 &minus; 166,15 = +115,75 N</span><span class=\"math-block\">F<sub>Ry</sub> = 300sin20&deg; + 200 + 180(<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">13</span></span>) = 102,61 + 200 + 69,23 = +371,84 N</span>" },
-          { title: "Bước 3 — Tính F<sub>R</sub> và chuyển gốc đo sang trục x'", html: "<span class=\"math-block\">F<sub>R</sub> = <span class=\"sqrt\"><span class=\"sqrt-sign\">&radic;</span><span class=\"sqrt-body\">115,75<sup>2</sup> + 371,84<sup>2</sup></span></span> = 389,44 &approx; 389 N</span><span class=\"math-block\">&phi;<sub>x</sub> = arctan(<span class=\"frac\"><span class=\"num\">371,84</span><span class=\"den\">115,75</span></span>) = 72,71&deg; &rArr; &phi;<sub>x'</sub> = 72,71&deg; &minus; 30&deg; = 42,71&deg; &approx; 42,7&deg;</span>" },
-          { title: "Bước 4 — Kết luận", html: "<p>Ghi rõ hướng đo là CCW tính từ trục x'.</p>" }
+          {
+            title: "Bước 1 — Tìm góc nghiêng của trục tự do x' &amp; góc của F<sub>1</sub>",
+            html: `<div class="math-lines">
+  <div class="math-line">Trục x' hợp trục đứng +y góc 60&deg; &rArr; trục x' hợp trục ngang +x góc: 90&deg; &minus; 60&deg; = <strong>30&deg;</strong></div>
+  <div class="math-line">Lực <span class="vec">F</span><sub>1</sub> = 300 N nằm dưới x' góc &theta; = 10&deg; &rArr; hợp +x góc: 30&deg; &minus; 10&deg; = <strong>20&deg;</strong></div>
+  <div class="math-line">Lực <span class="vec">F</span><sub>2</sub> = 200 N hướng dọc +y; &nbsp; <span class="vec">F</span><sub>3</sub> = 180 N (góc II, tam giác đứng 5 &ndash; ngang 12 &ndash; huyền 13)</div>
+</div>`,
+            explainHtml: `<p>Mẹo cho bài có trục nghiêng <code>x'</code>: cứ <strong>chiếu mọi lực trên hệ trục chuẩn Oxy trước</strong> (cho nhanh và đỡ nhầm dấu), rồi ở bước cuối mới <strong>xoay mốc đo góc</strong> từ <code>+x</code> sang <code>x'</code> bằng phép trừ đơn giản <code>&phi;<sub>x'</sub> = &phi;<sub>x</sub> &minus; 30&deg;</code>.</p>`
+          },
+          {
+            title: "Bước 2 — Lập bảng chiếu 3 lực lên hệ trục chuẩn Oxy",
+            html: `<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Lực</th>
+        <th class="num-col">Độ lớn (N)</th>
+        <th>Góc / Tỷ lệ so với Oxy</th>
+        <th>Thành phần F<sub>x</sub> (N)</th>
+        <th>Thành phần F<sub>y</sub> (N)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F<sub>1</sub></strong></td>
+        <td class="num-col">300</td>
+        <td>20&deg; từ +x (góc I)</td>
+        <td>+300cos20&deg; = +281,908</td>
+        <td>+300sin20&deg; = +102,606</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>2</sub></strong></td>
+        <td class="num-col">200</td>
+        <td>Dọc trục +y</td>
+        <td>0,000</td>
+        <td>+200,000</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>3</sub></strong></td>
+        <td class="num-col">180</td>
+        <td>Tam giác 12&ndash;5&ndash;13 (góc II)</td>
+        <td>&minus;180 &times; (12/13) = &minus;166,154</td>
+        <td>+180 &times; (5/13) = +69,231</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            explainHtml: `<p>Nhớ kiểm tra <code>F<sub>3</sub></code>: tam giác tỷ lệ nằm ngang dài hơn (<code>12</code>) và đứng ngắn hơn (<code>5</code>), nên <code>|F<sub>3x</sub>| = 166,15 N</code> phải lớn hơn hẳn <code>|F<sub>3y</sub>| = 69,23 N</code>. Cả 3 lực đều hướng lên (phía trên trục <code>x</code>) nên cả 3 thành phần <code>y</code> đều dương (+).</p>`
+          },
+          {
+            title: "Bước 3 — Tổng hợp thành phần F<sub>Rx</sub> và F<sub>Ry</sub>",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>Rx</sub> = &sum;F<sub>x</sub> = +281,908 + 0 &minus; 166,154 = <strong>+115,754 N</strong> &nbsp;(sang phải)</div>
+  <div class="math-line">F<sub>Ry</sub> = &sum;F<sub>y</sub> = +102,606 + 200,000 + 69,231 = <strong>+371,837 N</strong> &nbsp;(lên trên)</div>
+</div>`,
+            explainHtml: `<p>Cả <code>F<sub>Rx</sub></code> và <code>F<sub>Ry</sub></code> đều dương (+) nên <code>F<sub>R</sub></code> nằm trọn trong <strong>góc phần tư I</strong>. Khi đó góc bấm <code>arctan</code> chính là góc đo từ <code>+x</code> mà không cần cộng/trừ 180&deg;.</p>`
+          },
+          {
+            title: "Bước 4 — Tính F<sub>R</sub> và chuyển gốc đo sang trục x' (kèm hình vẽ lại góc)",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>R</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">115,754<sup>2</sup> + 371,837<sup>2</sup></span></span> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">13 399,0 + 138 262,6</span></span> = 389,438 N &approx; <strong>389 N</strong></div>
+  <div class="math-line">Góc so với +x (góc phần tư I): &nbsp; &phi;<sub>x</sub> = arctan(<span class="frac"><span class="num">371,837</span><span class="den">115,754</span></span>) = 72,708&deg;</div>
+  <div class="math-line">Chuyển gốc đo sang trục x' (đã quay +30&deg;): &nbsp; &phi;<sub>x'</sub> = 72,708&deg; &minus; 30&deg; = 42,708&deg; &approx; <strong>42,7&deg;</strong></div>
+</div>`,
+            svgId: "step-2-4",
+            svgCaption: "Hình tách chuyển gốc đo từ trục +x sang trục nghiêng x' (30°): φx' = 72,7° − 30° = 42,7°",
+            explainHtml: `<p>Nhìn 3 cung góc phân tầng trên hình phụ: tổng góc từ <code>+x</code> lên tới <code>F<sub>R</sub></code> là <strong>&phi;<sub>x</sub> = 72,7&deg;</strong> (cung cam nét đứt). Đoạn dưới từ <code>+x</code> lên tới trục <code>x'</code> đã chiếm <strong>30&deg;</strong> (cung xanh ngọc). Vì vậy phần còn lại đo CCW từ trục <code>x'</code> lên <code>F<sub>R</sub></code> chính là hiệu: <code>&phi;<sub>x'</sub> = 72,7&deg; &minus; 30&deg; = 42,7&deg;</code> (cung đỏ).</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận &amp; Kiểm chứng chéo",
+            html: `<div class="math-lines">
+  <div class="math-line">Góc thực từ +x: 30&deg; + 42,708&deg; = 72,708&deg;</div>
+  <div class="math-line">F<sub>R</sub>&middot;cos(72,708&deg;) = 389,438 &times; 0,29723 = <strong>+115,754 N</strong> &nbsp;(= F<sub>Rx</sub>, khớp!)</div>
+  <div class="math-line">F<sub>R</sub>&middot;sin(72,708&deg;) = 389,438 &times; 0,95481 = <strong>+371,837 N</strong> &nbsp;(= F<sub>Ry</sub>, khớp!)</div>
+</div>
+<p>Đáp số (3 chữ số có nghĩa): <span class="math">F<sub>R</sub> = 389 N</span>; <span class="math">&phi;<sub>x'</sub> = 42,7&deg;</span> (CCW từ trục x').</p>`,
+            explainHtml: `<p>Đừng quên ghi rõ dòng chữ <strong>"(CCW từ trục x')"</strong> cạnh đáp số <code>42,7&deg;</code> khi đi thi để người chấm thấy rõ bạn hiểu đúng gốc đo góc của đề bài.</p>`
+          }
         ],
         answer: "<span class=\"math\">F<sub>R</sub> = 389 N; &nbsp; &phi;<sub>x'</sub> = 42,7&deg;</span> (CCW từ trục x')",
         trap: "Rất dễ quên trừ 30&deg; (góc nghiêng của trục x') nên nộp nhầm đáp số 72,7&deg;."
@@ -260,10 +860,84 @@ window.TLU_STATICS = [
         unitSystem: "SI",
         statement: "Cho <span class=\"math\">&theta; = 60&deg;</span> và <span class=\"math\">F = 20 kN</span> (góc phần tư III, hợp &minus;x góc <span class=\"math\">&theta;</span>), cùng lực <span class=\"math\">50 kN</span> (tỷ lệ 3-4-5, góc phần tư I) và <span class=\"math\">40 kN</span> (tỷ lệ 1-1-<span class=\"math\">&radic;2</span>, góc phần tư IV). Tìm độ lớn và phương theo chiều <strong>CW</strong> từ +x.",
         steps: [
-          { title: "Bước 1 — Đọc kỹ chiều đo góc", html: "<p>Đề yêu cầu đo góc theo chiều <strong>cùng chiều kim đồng hồ (CW)</strong> tính từ chiều dương trục +x.</p>" },
-          { title: "Bước 2 — Chiếu lên x và y", html: "<span class=\"math-block\">F<sub>Rx</sub> = 50(<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span>) + <span class=\"frac\"><span class=\"num\">40</span><span class=\"den\">&radic;2</span></span> &minus; 20cos60&deg; = 40 + 28,284 &minus; 10 = +58,284 kN</span><span class=\"math-block\">F<sub>Ry</sub> = 50(<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span>) &minus; <span class=\"frac\"><span class=\"num\">40</span><span class=\"den\">&radic;2</span></span> &minus; 20sin60&deg; = 30 &minus; 28,284 &minus; 17,321 = &minus;15,605 kN</span>" },
-          { title: "Bước 3 — Độ lớn &amp; góc CW", html: "<span class=\"math-block\">F<sub>R</sub> = <span class=\"sqrt\"><span class=\"sqrt-sign\">&radic;</span><span class=\"sqrt-body\">58,284<sup>2</sup> + (&minus;15,605)<sup>2</sup></span></span> = 60,337 &approx; 60,3 kN</span><span class=\"math-block\">&phi;<sub>CW</sub> = arctan(<span class=\"frac\"><span class=\"num\">15,605</span><span class=\"den\">58,284</span></span>) = 14,989&deg; &approx; 15,0&deg;</span>" },
-          { title: "Bước 4 — Kiểm tra góc phần tư", html: "<p>F<sub>Rx</sub> &gt; 0, F<sub>Ry</sub> &lt; 0 &rArr; véctơ nằm dưới trục +x (góc phần tư IV), đúng chiều CW từ +x.</p>" }
+          {
+            title: "Bước 1 — Đọc đề, xác định góc phần tư &amp; chiều đo CW",
+            html: `<div class="math-lines">
+  <div class="math-line">Lực 50 kN &nbsp;(góc phần tư I: lên-phải, tam giác ngang 4 &ndash; đứng 3 &ndash; huyền 5)</div>
+  <div class="math-line">Lực 40 kN &nbsp;(góc phần tư IV: xuống-phải, tam giác 1&ndash;1&ndash;&radic;2)</div>
+  <div class="math-line">Lực F = 20 kN &nbsp;(góc phần tư III: xuống-trái, hợp trục &minus;x góc &theta; = 60&deg;)</div>
+</div>
+<p>Chú ý yêu cầu đặc biệt: đo góc theo chiều <strong>CÙNG chiều kim đồng hồ (CW)</strong> tính từ <strong>+x</strong>.</p>`,
+            explainHtml: `<p>Mỗi bài tổng hợp lực ở Chương 2 đều có thể đổi yêu cầu chiều đo góc (CCW từ +x, CCW từ x', hay CW từ +x). Đọc kỹ dòng này ngay Bước 1 giúp tránh mất điểm oan cuối bài.</p>`
+          },
+          {
+            title: "Bước 2 — Lập bảng chiếu 3 lực lên hệ trục Oxy",
+            html: `<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Lực</th>
+        <th class="num-col">Độ lớn (kN)</th>
+        <th>Góc / Tỷ lệ</th>
+        <th>Thành phần F<sub>x</sub> (kN)</th>
+        <th>Thành phần F<sub>y</sub> (kN)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Lực 50 kN</strong></td>
+        <td class="num-col">50</td>
+        <td>Tam giác 4&ndash;3&ndash;5 (góc I)</td>
+        <td>+50 &times; (4/5) = +40,000</td>
+        <td>+50 &times; (3/5) = +30,000</td>
+      </tr>
+      <tr>
+        <td><strong>Lực 40 kN</strong></td>
+        <td class="num-col">40</td>
+        <td>Tam giác 1&ndash;1&ndash;&radic;2 (góc IV)</td>
+        <td>+40/&radic;2 = +28,284</td>
+        <td>&minus;40/&radic;2 = &minus;28,284</td>
+      </tr>
+      <tr>
+        <td><strong>F = 20 kN</strong></td>
+        <td class="num-col">20</td>
+        <td>60&deg; từ &minus;x (góc III)</td>
+        <td>&minus;20cos60&deg; = &minus;10,000</td>
+        <td>&minus;20sin60&deg; = &minus;17,321</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            explainHtml: `<p>Với lực <code>F = 20 kN</code>, góc <code>60&deg;</code> đo từ trục ngang <strong>&minus;x</strong> (khác bài 2-2 và 2-3 đo từ <code>&minus;y</code>), nên chiếu lên <code>x</code> dùng <code>cos60&deg; = 0,5</code> và lên <code>y</code> dùng <code>sin60&deg; = 0,86603</code>.</p>`
+          },
+          {
+            title: "Bước 3 — Tổng hợp thành phần F<sub>Rx</sub> và F<sub>Ry</sub>",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>Rx</sub> = &sum;F<sub>x</sub> = +40,000 + 28,2843 &minus; 10,000 = <strong>+58,284 kN</strong> &nbsp;(sang phải)</div>
+  <div class="math-line">F<sub>Ry</sub> = &sum;F<sub>y</sub> = +30,000 &minus; 28,2843 &minus; 17,3205 = <strong>&minus;15,605 kN</strong> &nbsp;(xuống dưới)</div>
+</div>`,
+            explainHtml: `<p>Dấu <code>(+, &minus;)</code> cho biết hợp lực nằm ngay bên dưới trục <code>+x</code>, trong <strong>góc phần tư IV</strong>. Hơn nữa <code>F<sub>Rx</sub></code> lớn gấp gần 4 lần <code>|F<sub>Ry</sub>|</code> nên góc nghiêng sẽ rất nhỏ (khoảng 15&deg;).</p>`
+          },
+          {
+            title: "Bước 4 — Tính độ lớn F<sub>R</sub> &amp; góc CW từ +x (kèm hình vẽ lại góc)",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>R</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">58,284<sup>2</sup> + (&minus;15,605)<sup>2</sup></span></span> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">3397,06 + 243,51</span></span> = 60,337 kN &approx; <strong>60,3 kN</strong></div>
+  <div class="math-line">Góc nhọn dưới trục +x (chiều CW): &nbsp; &phi;<sub>CW</sub> = arctan(<span class="frac"><span class="num">15,605</span><span class="den">58,284</span></span>) = 14,989&deg; &approx; <strong>15,0&deg;</strong></div>
+  <div class="math-line">(Đối chiếu nếu hỏi CCW từ +x: &nbsp; &theta;<sub>CCW</sub> = 360&deg; &minus; 14,989&deg; = 345,01&deg; &approx; 345&deg;)</div>
+</div>`,
+            svgId: "step-2-5",
+            svgCaption: "Hình tách góc phần tư IV: góc CW φ = 15,0° đối chiếu góc CCW 345°",
+            explainHtml: `<p>Nhìn hình phụ: từ <code>+x</code> quay <strong>xuống dưới (CW)</strong> một góc nhỏ <code>15,0&deg;</code> (cung đỏ) là chạm ngay véctơ <code>F<sub>R</sub></code>. Trong khi đó nếu đi ngược chiều kim đồng hồ (cung cam nét đứt) ta phải vòng gần trọn một vòng <code>345&deg;</code> mới tới cùng vị trí. Vì đề bài yêu cầu CW nên đáp số chuẩn là <strong>15,0&deg; (ghi rõ 3 CS có số 0 cuối)</strong>.</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận &amp; Kiểm chứng chéo ngược",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>R</sub>&middot;cos(&minus;14,989&deg;) = 60,337 &times; 0,96598 = <strong>+58,284 kN</strong> &nbsp;(= F<sub>Rx</sub>, khớp!)</div>
+  <div class="math-line">F<sub>R</sub>&middot;sin(&minus;14,989&deg;) = 60,337 &times; (&minus;0,25863) = <strong>&minus;15,605 kN</strong> &nbsp;(= F<sub>Ry</sub>, khớp!)</div>
+</div>
+<p>Đáp số (3 chữ số có nghĩa): <span class="math">F<sub>R</sub> = 60,3 kN</span>; <span class="math">&phi; = 15,0&deg;</span> (CW từ +x).</p>`,
+            explainHtml: `<p>Góc <code>14,989&deg;</code> làm tròn 3 chữ số có nghĩa phải viết là <strong>15,0&deg;</strong> (không viết cộc là 15&deg;).</p>`
+          }
         ],
         answer: "<span class=\"math\">F<sub>R</sub> = 60,3 kN; &nbsp; &phi; = 15,0&deg;</span> (CW từ +x)",
         trap: "Nếu đáp bằng góc CCW sẽ là 345&deg; — phải trả lời đúng góc CW theo yêu cầu đề là 15,0&deg;."
@@ -275,12 +949,94 @@ window.TLU_STATICS = [
         unitSystem: "SI",
         statement: "Xác định độ lớn và phương chiều của véctơ mômen tổng hợp các lực lấy đối với điểm <span class=\"math\">P(4, 3) m</span>: lực <span class=\"math\">260 N</span> (đứng 12, ngang 5, huyền 13) đặt tại <span class=\"math\">B(6, 0) m</span> và lực <span class=\"math\">400 N</span> (hợp ngang 30&deg; lên-phải) đặt tại <span class=\"math\">A(2, &minus;5) m</span>.",
         steps: [
-          { title: "Bước 1 — Đọc tọa độ đặt lực &amp; tách thành phần", html: "<span class=\"math-block\">B(6, 0): &nbsp; F<sub>Bx</sub> = +260(<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">13</span></span>) = +100 N, &nbsp; F<sub>By</sub> = +260(<span class=\"frac\"><span class=\"num\">12</span><span class=\"den\">13</span></span>) = +240 N</span><span class=\"math-block\">A(2, &minus;5): &nbsp; F<sub>Ax</sub> = +400cos30&deg; = +346,41 N, &nbsp; F<sub>Ay</sub> = +400sin30&deg; = +200 N</span>" },
-          { title: "Bước 2 — Tính véctơ vị trí từ tâm P(4, 3)", html: "<p>Từ P đến B: <span class=\"math\">&Delta;x<sub>B</sub> = 2 m, &Delta;y<sub>B</sub> = &minus;3 m</span>. Từ P đến A: <span class=\"math\">&Delta;x<sub>A</sub> = &minus;2 m, &Delta;y<sub>A</sub> = &minus;8 m</span>.</p>" },
-          { title: "Bước 3 — Áp dụng Varignon (CCW dương)", html: "<span class=\"math-block\">M<sub>P</sub>(B) = (2)(240) &minus; (&minus;3)(100) = 480 + 300 = +780 N&middot;m</span><span class=\"math-block\">M<sub>P</sub>(A) = (&minus;2)(200) &minus; (&minus;8)(346,41) = &minus;400 + 2771,28 = +2371,28 N&middot;m</span><span class=\"math-block\">M<sub>P</sub> = 780 + 2371,28 = +3151,28 N&middot;m &approx; 3,15 kN&middot;m</span>" },
-          { title: "Bước 4 — Kết luận chiều véctơ mômen", html: "<p>Dấu dương &rArr; quay <strong>ngược chiều kim đồng hồ (CCW)</strong>, véctơ hướng theo +z.</p>" }
+          {
+            title: "Bước 1 — Đọc tọa độ điểm đặt lực &amp; tách thành phần (F<sub>x</sub>, F<sub>y</sub>)",
+            html: `<div class="math-lines">
+  <div class="math-line">Tại B(6; 0) m &mdash; lực 260 N (tam giác đứng 12, ngang 5, huyền 13, hướng lên-phải):</div>
+  <div class="math-line">&nbsp;&nbsp;F<sub>Bx</sub> = +260 &times; (<span class="frac"><span class="num">5</span><span class="den">13</span></span>) = +100,00 N; &nbsp; F<sub>By</sub> = +260 &times; (<span class="frac"><span class="num">12</span><span class="den">13</span></span>) = +240,00 N</div>
+  <div class="math-line">Tại A(2; &minus;5) m &mdash; lực 400 N (hợp phương ngang 30&deg;, hướng lên-phải):</div>
+  <div class="math-line">&nbsp;&nbsp;F<sub>Ax</sub> = +400cos30&deg; = +346,410 N; &nbsp; F<sub>Ay</sub> = +400sin30&deg; = +200,00 N</div>
+</div>`,
+            explainHtml: `<p>Dùng <strong>Định lý Varignon</strong> giúp thay việc tìm khoảng cách xiên vuông góc phức tạp bằng cách tách mỗi lực thành 2 thành phần ngang/đứng đơn giản (<code>F<sub>x</sub>, F<sub>y</sub></code>) rồi cộng đại số mômen của từng thành phần.</p>`
+          },
+          {
+            title: "Bước 2 — Tính véctơ vị trí tương đối (&Delta;x, &Delta;y) từ tâm P(4, 3)",
+            html: `<div class="math-lines">
+  <div class="math-line">Quy ước tâm lấy mômen tại P(4; 3) m, <strong>&olarr; CCW dương (+)</strong>, công thức: M<sub>P</sub> = &Delta;x&middot;F<sub>y</sub> &minus; &Delta;y&middot;F<sub>x</sub></div>
+  <div class="math-line">Từ P đến B(6; 0): &nbsp; &Delta;x<sub>B</sub> = 6 &minus; 4 = <strong>+2 m</strong>; &nbsp; &Delta;y<sub>B</sub> = 0 &minus; 3 = <strong>&minus;3 m</strong></div>
+  <div class="math-line">Từ P đến A(2; &minus;5): &nbsp; &Delta;x<sub>A</sub> = 2 &minus; 4 = <strong>&minus;2 m</strong>; &nbsp; &Delta;y<sub>A</sub> = &minus;5 &minus; 3 = <strong>&minus;8 m</strong></div>
+</div>`,
+            explainHtml: `<p>Nhớ nguyên tắc vàng: <strong>lấy tọa độ điểm đặt lực TRỪ tọa độ tâm lấy mômen</strong> (<code>điểm &minus; tâm</code>). Kiểm tra trực quan: <code>B</code> nằm <em>phải</em> <code>P</code> 2 m (<code>+2</code>) và <em>dưới</em> <code>P</code> 3 m (<code>&minus;3</code>); <code>A</code> nằm <em>trái</em> <code>P</code> 2 m (<code>&minus;2</code>) và <em>dưới</em> <code>P</code> 8 m (<code>&minus;8</code>).</p>`
+          },
+          {
+            title: "Bước 3 — Lập bảng kê Thành phần lực – Tay đòn – Mômen (kèm hình tách)",
+            html: `<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Thành phần</th>
+        <th class="num-col">(&Delta;x; &Delta;y) (m)</th>
+        <th class="num-col">Giá trị (N)</th>
+        <th>Cánh tay đòn &amp; chiều quay quanh P</th>
+        <th class="num-col">M<sub>P</sub> (N&middot;m)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F<sub>By</sub></strong></td>
+        <td class="num-col">(+2; &minus;3)</td>
+        <td class="num-col">+240,00</td>
+        <td>d = 2 m, đẩy lên bên phải P &rArr; CCW (+)</td>
+        <td class="num-col">+480,00</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>Bx</sub></strong></td>
+        <td class="num-col">(+2; &minus;3)</td>
+        <td class="num-col">+100,00</td>
+        <td>d = 3 m, đẩy sang phải bên dưới P &rArr; CCW (+)</td>
+        <td class="num-col">+300,00</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>Ay</sub></strong></td>
+        <td class="num-col">(&minus;2; &minus;8)</td>
+        <td class="num-col">+200,00</td>
+        <td>d = 2 m, đẩy lên bên trái P &rArr; CW (&minus;)</td>
+        <td class="num-col">&minus;400,00</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>Ax</sub></strong></td>
+        <td class="num-col">(&minus;2; &minus;8)</td>
+        <td class="num-col">+346,41</td>
+        <td>d = 8 m, đẩy sang phải bên dưới P &rArr; CCW (+)</td>
+        <td class="num-col">+2771,28</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            svgId: "step-2-6",
+            svgCaption: "Hình tách tâm P(4, 3), tọa độ tương đối (Δx, Δy) và chiều quay từng thành phần",
+            explainHtml: `<p>Đối chiếu cả 2 cách: dùng trực giác cánh tay đòn quanh <code>P</code> trên hình phụ (tưởng tượng đóng đinh tại <code>P</code> rồi xem từng mũi tên làm tấm phẳng quay CCW hay CW) hoàn toàn trùng dấu với công thức đại số <code>&Delta;x&middot;F<sub>y</sub> &minus; &Delta;y&middot;F<sub>x</sub></code>.</p>`
+          },
+          {
+            title: "Bước 4 — Cộng tổng mômen M<sub>P</sub> từng dòng",
+            html: `<div class="math-lines">
+  <div class="math-line">M<sub>P</sub>(B) = &Delta;x<sub>B</sub>&middot;F<sub>By</sub> &minus; &Delta;y<sub>B</sub>&middot;F<sub>Bx</sub> = (+2)(240,00) &minus; (&minus;3)(100,00) = 480,00 + 300,00 = <strong>+780,00 N&middot;m</strong></div>
+  <div class="math-line">M<sub>P</sub>(A) = &Delta;x<sub>A</sub>&middot;F<sub>Ay</sub> &minus; &Delta;y<sub>A</sub>&middot;F<sub>Ax</sub> = (&minus;2)(200,00) &minus; (&minus;8)(346,410) = &minus;400,00 + 2771,28 = <strong>+2371,28 N&middot;m</strong></div>
+  <div class="math-line">M<sub>P</sub> = M<sub>P</sub>(B) + M<sub>P</sub>(A) = 780,00 + 2371,28 = <strong>+3151,28 N&middot;m</strong> &approx; <strong>3,15 kN&middot;m</strong></div>
+</div>`,
+            explainHtml: `<p>Đặc biệt để ý hai dấu trừ ở <code>&minus;(&minus;3)(100) = +300</code> và <code>&minus;(&minus;8)(346,41) = +2771,28</code>. Kết quả cuối mang <strong>dấu dương (+)</strong> nên chiều quay tổng hợp là <strong>ngược chiều kim đồng hồ (CCW)</strong>, véctơ mômen hướng ra ngoài mặt giấy theo trục <code>+z</code>.</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận (3 CS) &amp; Kiểm chứng chéo bằng trượt lực A, B",
+            html: `<div class="math-lines">
+  <div class="math-line">Kiểm chứng: trượt lực 260 N lên trên dọc phương? Không cần — đổi thứ tự cộng:</div>
+  <div class="math-line">(+480,00 &minus; 400,00) + (+300,00 + 2771,28) = +80,00 + 3071,28 = <strong>+3151,28 N&middot;m</strong> &nbsp;(khớp!)</div>
+</div>
+<p>Đáp số (3 chữ số có nghĩa): <span class="math">M<sub>P</sub> = 3,15 kN&middot;m</span> (tức <span class="math">3150 N&middot;m</span>), chiều <strong>CCW</strong> (+z).</p>`,
+            explainHtml: `<p>Thống nhất chuẩn 3 chữ số có nghĩa: <code>3151,28 N&middot;m</code> làm tròn 3 chữ số có nghĩa là <strong>3150 N&middot;m = 3,15 kN&middot;m</strong>.</p>`
+          }
         ],
-        answer: "<span class=\"math\">M<sub>P</sub> = 3,15 kN&middot;m</span> (hoặc <span class=\"math\">3151 N&middot;m</span>), chiều CCW",
+        answer: "<span class=\"math\">M<sub>P</sub> = 3,15 kN&middot;m</span> (hoặc <span class=\"math\">3150 N&middot;m</span>), chiều CCW (+z)",
         trap: "Tam giác 5-12-13 có cạnh đứng 12, ngang 5 — tránh gán ngược thành F<sub>Bx</sub> = 240."
       },
       {
@@ -290,12 +1046,108 @@ window.TLU_STATICS = [
         unitSystem: "SI",
         statement: "Biết mômen tổng hợp của các lực đối với điểm A là <span class=\"math\">4800 N&middot;m</span> theo chiều <strong>CW</strong>. Xác định độ lớn <span class=\"math\">F<sub>3</sub></span> (tại (5, &minus;4) tỷ lệ đứng 4, ngang 3), lấy <span class=\"math\">F<sub>1</sub> = 300 N</span> tại (2, 0), <span class=\"math\">F<sub>2</sub> = 400 N</span> tại (5, 0).",
         steps: [
-          { title: "Bước 1 — Đặt gốc tọa độ tại A(0, 0) &amp; quy ước dấu", html: "<p>Quy ước CCW là dương (+) &rArr; <span class=\"math\">M<sub>A</sub> = &minus;4800 N&middot;m</span>.</p>" },
-          { title: "Bước 2 — Mômen của F<sub>1</sub> và F<sub>2</sub> quanh A", html: "<p>Thành phần ngang của F<sub>1</sub>, F<sub>2</sub> đi qua A nên mômen bằng 0:</p><span class=\"math-block\">M<sub>A</sub>(F<sub>1</sub>) = 2 &times; (&minus;300cos30&deg;) = &minus;519,62 N&middot;m</span><span class=\"math-block\">M<sub>A</sub>(F<sub>2</sub>) = 5 &times; (+400sin60&deg;) = +1732,05 N&middot;m</span>" },
-          { title: "Bước 3 — Mômen của F<sub>3</sub> tại (5, &minus;4) &amp; giải F<sub>3</sub>", html: "<span class=\"math-block\">M<sub>A</sub>(F<sub>3</sub>) = 5(&minus;<span class=\"frac\"><span class=\"num\">4</span><span class=\"den\">5</span></span>F<sub>3</sub>) &minus; (&minus;4)(+<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">5</span></span>F<sub>3</sub>) = &minus;4F<sub>3</sub> + 2,4F<sub>3</sub> = &minus;1,6F<sub>3</sub></span><span class=\"math-block\">&minus;519,615 + 1732,051 &minus; 1,6F<sub>3</sub> = &minus;4800 &rArr; 1,6F<sub>3</sub> = 6012,44 &rArr; F<sub>3</sub> = 3757,77 &approx; 3758 N</span>" },
-          { title: "Bước 4 — Kiểm chứng lại tổng mômen", html: "<p><span class=\"math\">&minus;519,615 + 1732,051 &minus; 1,6(3757,772) = &minus;4800,0 N&middot;m</span> (khớp tuyệt đối).</p>" }
+          {
+            title: "Bước 1 — Đặt gốc tọa độ tại A(0, 0) &amp; tách thành phần 3 lực",
+            html: `<div class="math-lines">
+  <div class="math-line">F<sub>1</sub> = 300 N tại (2; 0) m, hướng xuống-phải 30&deg; so với đứng: &nbsp; F<sub>1x</sub> = +150,00 N; &nbsp; F<sub>1y</sub> = &minus;300cos30&deg; = &minus;259,808 N</div>
+  <div class="math-line">F<sub>2</sub> = 400 N tại (5; 0) m, hướng lên-phải 60&deg; so với +x: &nbsp; F<sub>2x</sub> = +200,00 N; &nbsp; F<sub>2y</sub> = +400sin60&deg; = +346,410 N</div>
+  <div class="math-line">F<sub>3</sub> (ẩn) tại (5; &minus;4) m, tam giác đứng 4 &ndash; ngang 3 &ndash; huyền 5: &nbsp; F<sub>3x</sub> = +0,6F<sub>3</sub>; &nbsp; F<sub>3y</sub> = &minus;0,8F<sub>3</sub></div>
+</div>`,
+            explainHtml: `<p>Đặt gốc <code>A(0, 0)</code> ngay tại tâm lấy mômen giúp <code>&Delta;x, &Delta;y</code> chính bằng tọa độ <code>(x, y)</code> của từng điểm đặt lực — đỡ một phép trừ và tránh nhầm dấu.</p>`
+          },
+          {
+            title: "Bước 2 — Quy ước dấu tổng mômen M<sub>A</sub>",
+            html: `<div class="math-lines">
+  <div class="math-line">Quy ước <strong>&olarr; CCW dương (+)</strong>, &orarr; CW âm (&minus;)</div>
+  <div class="math-line">Đề cho tổng mômen là 4800 N&middot;m theo chiều <strong>CW</strong> &rArr; <strong>M<sub>A</sub> = &minus;4800 N&middot;m</strong></div>
+</div>`,
+            explainHtml: `<p>Lỗi sai kinh điển ở bài này là quên dấu trừ ở vế phải (viết <code>+4800</code> thay vì <code>&minus;4800</code>). Luôn dịch chữ <strong>CW</strong> thành <strong>&minus;</strong> ngay trước khi lập phương trình.</p>`
+          },
+          {
+            title: "Bước 3 — Lập bảng kê cả 6 thành phần lực quanh A (kèm hình tách)",
+            html: `<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Thành phần</th>
+        <th class="num-col">(&Delta;x; &Delta;y) (m)</th>
+        <th class="num-col">Giá trị (N)</th>
+        <th>Cánh tay đòn &amp; chiều quay quanh A</th>
+        <th class="num-col">M<sub>A</sub> (N&middot;m)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F<sub>1x</sub></strong></td>
+        <td class="num-col">(+2; 0)</td>
+        <td class="num-col">+150,00</td>
+        <td>d = 0 (đường tác dụng đi qua A)</td>
+        <td class="num-col">0</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>1y</sub></strong></td>
+        <td class="num-col">(+2; 0)</td>
+        <td class="num-col">&minus;259,808</td>
+        <td>d = 2 m, kéo xuống bên phải A &rArr; CW (&minus;)</td>
+        <td class="num-col">&minus;519,615</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>2x</sub></strong></td>
+        <td class="num-col">(+5; 0)</td>
+        <td class="num-col">+200,00</td>
+        <td>d = 0 (đường tác dụng đi qua A)</td>
+        <td class="num-col">0</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>2y</sub></strong></td>
+        <td class="num-col">(+5; 0)</td>
+        <td class="num-col">+346,410</td>
+        <td>d = 5 m, đẩy lên bên phải A &rArr; CCW (+)</td>
+        <td class="num-col">+1732,051</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>3x</sub></strong></td>
+        <td class="num-col">(+5; &minus;4)</td>
+        <td class="num-col">+0,6F<sub>3</sub></td>
+        <td>d = 4 m, kéo sang phải phía dưới A &rArr; CCW (+)</td>
+        <td class="num-col">+2,4F<sub>3</sub></td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>3y</sub></strong></td>
+        <td class="num-col">(+5; &minus;4)</td>
+        <td class="num-col">&minus;0,8F<sub>3</sub></td>
+        <td>d = 5 m, kéo xuống bên phải A &rArr; CW (&minus;)</td>
+        <td class="num-col">&minus;4,0F<sub>3</sub></td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            svgId: "step-2-7",
+            svgCaption: "Hình tách tâm A(0, 0) và 2 thành phần F3x (+), F3y (−) ngược dấu tại (5, −4)",
+            explainHtml: `<p>Nhìn hình phụ sẽ hết nhầm ngay lập tức: tại góc dưới bên phải <code>(5, &minus;4)</code>, thành phần ngang <code>F<sub>3x</sub></code> kéo sang phải ở phía dưới <code>A</code> nên bẻ khung quay <strong>ngược chiều kim đồng hồ (+)</strong> cho <code>+2,4F<sub>3</sub></code>; còn <code>F<sub>3y</sub></code> kéo xuống bên phải <code>A</code> nên bẻ khung quay <strong>cùng chiều kim đồng hồ (&minus;)</strong> cho <code>&minus;4,0F<sub>3</sub></code>. Hai mômen ngược dấu nhau!</p>`
+          },
+          {
+            title: "Bước 4 — Thiết lập phương trình &sum;M<sub>A</sub> = &minus;4800 và giải tìm F<sub>3</sub>",
+            html: `<div class="math-lines">
+  <div class="math-line">M<sub>A</sub>(F<sub>3</sub>) = &minus;4,0F<sub>3</sub> + 2,4F<sub>3</sub> = &minus;1,6F<sub>3</sub></div>
+  <div class="math-line">Phương trình: &nbsp; &minus;519,615 + 1732,051 &minus; 1,6F<sub>3</sub> = &minus;4800</div>
+  <div class="math-line">&rArr; +1212,436 &minus; 1,6F<sub>3</sub> = &minus;4800</div>
+  <div class="math-line">&rArr; 1,6F<sub>3</sub> = 4800 + 1212,436 = 6012,436</div>
+  <div class="math-line">&rArr; F<sub>3</sub> = <span class="frac"><span class="num">6012,436</span><span class="den">1,6</span></span> = 3757,77 N &approx; <strong>3,76 kN</strong></div>
+</div>`,
+            explainHtml: `<p>Kiểm tra vật lý: riêng <code>F<sub>1</sub></code> và <code>F<sub>2</sub></code> đã tạo mômen dương <code>+1212,4 N&middot;m (CCW)</code>. Để kéo tổng mômen lật sang âm <code>&minus;4800 N&middot;m (CW)</code>, lực <code>F<sub>3</sub></code> phải gánh một lượng mômen CW tổng cộng <code>6012,4 N&middot;m</code> — hoàn toàn hợp lý!</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận (3 CS) &amp; Kiểm chứng chéo ngược",
+            html: `<div class="math-lines">
+  <div class="math-line">Thế ngược F<sub>3</sub> = 3757,772 N: &nbsp; &minus;519,615 + 1732,051 + 2,4(3757,772) &minus; 4,0(3757,772)</div>
+  <div class="math-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= +1212,436 &minus; 6012,436 = <strong>&minus;4800,00 N&middot;m</strong> &nbsp;(4800 N&middot;m CW, khớp tuyệt đối!)</div>
+</div>
+<p>Đáp số (3 chữ số có nghĩa): <span class="math">F<sub>3</sub> = 3,76 kN</span> (hoặc <span class="math">3760 N</span>).</p>`,
+            explainHtml: `<p>Thống nhất làm tròn 3 chữ số có nghĩa: <code>3757,77 N</code> &rarr; <strong>3,76 kN = 3760 N</strong>.</p>`
+          }
         ],
-        answer: "<span class=\"math\">F<sub>3</sub> = 3,76 kN</span> (3758 N)",
+        answer: "<span class=\"math\">F<sub>3</sub> = 3,76 kN</span> (hoặc <span class=\"math\">3760 N</span>)",
         trap: "F<sub>3x</sub> gây mômen CCW (+) còn F<sub>3y</sub> gây mômen CW (&minus;), rất dễ cộng nhầm hai mômen cùng dấu."
       },
       {
@@ -305,10 +1157,83 @@ window.TLU_STATICS = [
         unitSystem: "SI",
         statement: "Xác định độ lớn và chiều của mômen ngẫu tạo bởi hai lực <span class=\"math\">5 kN</span> ngược chiều đặt tại <span class=\"math\">A(&minus;0,5; 4) m</span> và <span class=\"math\">B(2; 1) m</span> (hợp phương đứng 30&deg;).",
         steps: [
-          { title: "Bước 1 — Tách thành phần lực tại B(2, 1)", html: "<span class=\"math-block\">F<sub>Bx</sub> = +5sin30&deg; = +2,50 kN; &nbsp; F<sub>By</sub> = +5cos30&deg; = +4,3301 kN</span>" },
-          { title: "Bước 2 — Lấy mômen lực tại B quanh A(&minus;0,5; 4)", html: "<p><span class=\"math\">&Delta;x = 2 &minus; (&minus;0,5) = +2,5 m; &nbsp; &Delta;y = 1 &minus; 4 = &minus;3,0 m</span>.</p>" },
-          { title: "Bước 3 — Tính mômen ngẫu lực", html: "<span class=\"math-block\">M<sub>C</sub> = (2,5)(4,3301) &minus; (&minus;3,0)(2,50) = 10,8253 + 7,5000 = +18,325 kN&middot;m</span>" },
-          { title: "Bước 4 — Kiểm chứng quanh gốc O(0, 0)", html: "<p>Tổng mômen hai lực quanh O vẫn bằng <span class=\"math\">+18,325 kN&middot;m</span> (CCW).</p>" }
+          {
+            title: "Bước 1 — Đọc tọa độ &amp; tách thành phần cặp lực 5 kN",
+            html: `<div class="math-lines">
+  <div class="math-line">Tại B(2; 1) m (lên-phải, 30&deg; từ phương đứng): &nbsp; F<sub>Bx</sub> = +5sin30&deg; = +2,500 kN; &nbsp; F<sub>By</sub> = +5cos30&deg; = +4,3301 kN</div>
+  <div class="math-line">Tại A(&minus;0,5; 4) m (xuống-trái, ngược chiều <span class="vec">F</span><sub>B</sub>): &nbsp; F<sub>Ax</sub> = &minus;2,500 kN; &nbsp; F<sub>Ay</sub> = &minus;4,3301 kN</div>
+</div>`,
+            explainHtml: `<p>Vì hai lực có <strong>cùng độ lớn 5 kN, song song và ngược chiều</strong>, chúng tạo thành một <strong>ngẫu lực</strong>. Nhờ tính chất véctơ tự do, ta có thể chọn tâm lấy mômen ngay tại <strong>điểm A</strong> để lực tại A có cánh tay đòn <code>d = 0</code> (biến mất khỏi phép tính!).</p>`
+          },
+          {
+            title: "Bước 2 — Tính véctơ vị trí từ tâm A(&minus;0,5; 4) đến B(2; 1)",
+            html: `<div class="math-lines">
+  <div class="math-line">&Delta;x = x<sub>B</sub> &minus; x<sub>A</sub> = 2 &minus; (&minus;0,5) = <strong>+2,5 m</strong> &nbsp;(B nằm phải A 2,5 m)</div>
+  <div class="math-line">&Delta;y = y<sub>B</sub> &minus; y<sub>A</sub> = 1 &minus; 4 = <strong>&minus;3,0 m</strong> &nbsp;(B nằm dưới A 3,0 m)</div>
+</div>`,
+            explainHtml: `<p>Điểm bẫy rất nhiều bạn mắc là nhìn nhầm hoành độ <code>0,5 m</code> của <code>A</code> cùng phía với <code>B</code> nên trừ ra <code>1,5 m</code>. Thực chất <code>A</code> ở <strong>bên trái trục y</strong> (<code>&minus;0,5</code>), <code>B</code> ở <strong>bên phải trục y</strong> (<code>+2</code>), nên khoảng cách ngang là <code>0,5 + 2 = 2,5 m</code>.</p>`
+          },
+          {
+            title: "Bước 3 — Lập bảng kê lực quanh tâm A (kèm hình tách)",
+            html: `<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Thành phần</th>
+        <th class="num-col">(&Delta;x; &Delta;y) (m)</th>
+        <th class="num-col">Giá trị (kN)</th>
+        <th>Cánh tay đòn &amp; chiều quay quanh A</th>
+        <th class="num-col">M<sub>A</sub> (kN&middot;m)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F<sub>A</sub> (cả 2 tp)</strong></td>
+        <td class="num-col">(0; 0)</td>
+        <td class="num-col">(&minus;2,50; &minus;4,33)</td>
+        <td>d = 0 (đặt ngay tại tâm A)</td>
+        <td class="num-col">0</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>By</sub></strong></td>
+        <td class="num-col">(+2,5; &minus;3,0)</td>
+        <td class="num-col">+4,3301</td>
+        <td>d = 2,5 m, đẩy lên bên phải A &rArr; CCW (+)</td>
+        <td class="num-col">+10,8253</td>
+      </tr>
+      <tr>
+        <td><strong>F<sub>Bx</sub></strong></td>
+        <td class="num-col">(+2,5; &minus;3,0)</td>
+        <td class="num-col">+2,5000</td>
+        <td>d = 3,0 m, đẩy sang phải dưới A &rArr; CCW (+)</td>
+        <td class="num-col">+7,5000</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            svgId: "step-2-8",
+            svgCaption: "Hình tách ngẫu lực 5 kN quanh tâm A(−0,5; 4) với Δx = +2,5 m, Δy = −3,0 m",
+            explainHtml: `<p>Cả hai thành phần <code>F<sub>By</sub></code> và <code>F<sub>Bx</sub></code> tại <code>B</code> đều xoay <strong>ngược chiều kim đồng hồ (CCW, dấu +)</strong> quanh điểm <code>A</code>. Nên hai số hạng mômen cộng dồn cùng dấu dương với nhau.</p>`
+          },
+          {
+            title: "Bước 4 — Tính mômen ngẫu lực M<sub>C</sub> từng dòng",
+            html: `<div class="math-lines">
+  <div class="math-line">M<sub>C</sub> = &Delta;x&middot;F<sub>By</sub> &minus; &Delta;y&middot;F<sub>Bx</sub></div>
+  <div class="math-line">&nbsp;&nbsp;&nbsp;= (+2,5)(+4,3301) &minus; (&minus;3,0)(+2,5000)</div>
+  <div class="math-line">&nbsp;&nbsp;&nbsp;= +10,8253 + 7,5000 = <strong>+18,3253 kN&middot;m</strong> &approx; <strong>18,3 kN&middot;m</strong></div>
+</div>`,
+            explainHtml: `<p>Dấu dương (+) khẳng định mômen ngẫu lực có chiều <strong>CCW</strong> (ngược chiều kim đồng hồ, véctơ hướng theo <code>+z</code>).</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận &amp; Kiểm chứng chéo quanh gốc O(0, 0)",
+            html: `<div class="math-lines">
+  <div class="math-line">M<sub>O</sub>(A) = (&minus;0,5)(&minus;4,3301) &minus; (4)(&minus;2,5000) = +2,1651 + 10,0000 = +12,1651 kN&middot;m</div>
+  <div class="math-line">M<sub>O</sub>(B) = (2)(+4,3301) &minus; (1)(+2,5000) = +8,6603 &minus; 2,5000 = +6,1603 kN&middot;m</div>
+  <div class="math-line">M<sub>O</sub> = 12,1651 + 6,1603 = <strong>+18,3253 kN&middot;m</strong> &nbsp;(trùng khít M<sub>A</sub>!)</div>
+</div>
+<p>Đáp số (3 chữ số có nghĩa): <span class="math">M<sub>C</sub> = 18,3 kN&middot;m</span>, chiều <strong>CCW</strong>.</p>`,
+            explainHtml: `<p>Dù lấy mômen quanh <code>A</code> hay gốc tọa độ <code>O(0, 0)</code> đều ra đúng <code>+18,3253 kN&middot;m</code> — minh chứng sống động rằng mômen ngẫu lực không phụ thuộc tâm lấy mômen.</p>`
+          }
         ],
         answer: "<span class=\"math\">M<sub>C</sub> = 18,3 kN&middot;m</span> (CCW)",
         trap: "Dễ nhìn nhầm hoành độ 0,5 m của A nằm cùng phía với B; thực chất A nằm bên trái trục y (&Delta;x = 2,5 m)."
@@ -320,12 +1245,85 @@ window.TLU_STATICS = [
         unitSystem: "US",
         statement: "Cho hai ngẫu tác dụng lên dầm (cặp 200 lb nằm ngang cách nhau đứng 1,5 ft, lệch ngang 2 ft; cặp F nghiêng 30&deg; cách nhau đứng 1,25 ft). Tìm F để mômen ngẫu tổng hợp là <span class=\"math\">450 lb&middot;ft</span> (CCW) và cho biết vị trí tác dụng.",
         steps: [
-          { title: "Bước 1 — Phân tích cánh tay đòn từng ngẫu", html: "<p>Với cặp 200 lb nằm ngang, khoảng cách vuông góc là khoảng cách <strong>đứng</strong> 1,5 ft (2 ft là gây nhiễu). Với cặp F, chỉ thành phần ngang <span class=\"math\">Fcos30&deg;</span> tạo ngẫu (tay đòn 1,25 ft).</p>" },
-          { title: "Bước 2 — Thiết lập biểu thức mômen (CCW dương)", html: "<span class=\"math-block\">M<sub>1</sub> = +200 &times; 1,5 = +300 lb&middot;ft; &nbsp;&nbsp; M<sub>2</sub> = +1,25&middot;F&middot;cos30&deg;</span>" },
-          { title: "Bước 3 — Giải tìm F", html: "<span class=\"math-block\">300 + 1,25&middot;F&middot;cos30&deg; = 450 &rArr; F = <span class=\"frac\"><span class=\"num\">150</span><span class=\"den\">1,25cos30&deg;</span></span> = 80<span class=\"sqrt\"><span class=\"sqrt-sign\">&radic;</span><span class=\"sqrt-body\">3</span></span> = 138,56 &approx; 139 lb</span>" },
-          { title: "Bước 4 — Trả lời vị trí tác dụng", html: "<p>Vì mômen ngẫu lực là <strong>véctơ tự do</strong>, ngẫu tổng hợp tác dụng tại <strong>bất kỳ điểm nào trên dầm</strong>.</p>" }
+          {
+            title: "Bước 1 — Đọc đề, nhận diện dữ kiện thực &amp; dữ kiện gây nhiễu",
+            html: `<div class="math-lines">
+  <div class="math-line">Ngẫu 1: cặp 200 lb nằm ngang (trên hướng trái &larr;, dưới hướng phải &rarr;), lệch đứng 1,5 ft, lệch ngang 2 ft</div>
+  <div class="math-line">Ngẫu 2: cặp F nghiêng 30&deg; so với phương ngang, hai điểm đặt cùng đường thẳng đứng cách nhau 1,25 ft</div>
+  <div class="math-line">Yêu cầu: M<sub>R</sub> = <strong>+450 lb&middot;ft (CCW)</strong>; nêu rõ vị trí tác dụng</div>
+</div>`,
+            explainHtml: `<p>Với hai lực nằm ngang, khoảng cách vuông góc (cánh tay đòn) luôn đo theo <strong>phương thẳng đứng</strong>; khoảng cách <code>2 ft</code> nằm song song với đường tác dụng lực nên <strong>hoàn toàn là dữ kiện gây nhiễu</strong>.</p>`
+          },
+          {
+            title: "Bước 2 — Tách thành phần cặp lực F &amp; quy ước dấu",
+            html: `<div class="math-lines">
+  <div class="math-line">Quy ước <strong>&olarr; CCW dương (+)</strong> &rArr; M<sub>R</sub> = +450 lb&middot;ft</div>
+  <div class="math-line">Thành phần ngang cặp F: &nbsp; F<sub>x</sub> = F&middot;cos30&deg; &nbsp;(ngược chiều nhau, cách đứng d<sub>2</sub> = 1,25 ft)</div>
+  <div class="math-line">Thành phần đứng cặp F: &nbsp; F<sub>y</sub> = F&middot;sin30&deg; &nbsp;(nằm trên cùng 1 đường thẳng đứng &rArr; d = 0)</div>
+</div>`,
+            explainHtml: `<p>Nhớ mẹo: hai lực song song cùng nằm trên <strong>cùng một đường thẳng</strong> thì cánh tay đòn giữa chúng bằng <strong>0</strong>, nên cặp <code>F&middot;sin30&deg;</code> tự triệt tiêu hoàn toàn mômen.</p>`
+          },
+          {
+            title: "Bước 3 — Lập bảng kê từng ngẫu lực (kèm hình tách cánh tay đòn)",
+            html: `<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Cặp lực / Thành phần</th>
+        <th>Độ lớn mỗi lực</th>
+        <th class="num-col">Tay đòn vuông góc d (ft)</th>
+        <th>Chiều quay</th>
+        <th class="num-col">Mômen (lb&middot;ft)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Ngẫu 1 (200 lb)</strong></td>
+        <td>200 lb (ngang)</td>
+        <td class="num-col">1,5 (bỏ 2 ft)</td>
+        <td>CCW (+)</td>
+        <td class="num-col">+300,00</td>
+      </tr>
+      <tr>
+        <td><strong>Ngẫu 2 — F&middot;sin30&deg;</strong></td>
+        <td>F&middot;sin30&deg; (đứng)</td>
+        <td class="num-col">0 (cùng đường)</td>
+        <td>không quay</td>
+        <td class="num-col">0</td>
+      </tr>
+      <tr>
+        <td><strong>Ngẫu 2 — F&middot;cos30&deg;</strong></td>
+        <td>F&middot;cos30&deg; (ngang)</td>
+        <td class="num-col">1,25</td>
+        <td>CCW (+)</td>
+        <td class="num-col">+1,25&middot;F&middot;cos30&deg;</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            svgId: "step-2-9",
+            svgCaption: "Hình tách cánh tay đòn thực d1 = 1,5 ft (bỏ 2 ft nhiễu) và d2 = 1,25 ft (bỏ Fsin30°)",
+            explainHtml: `<p>Nhìn hình phụ chia đôi rất rõ: nửa trên thấy ngay hai lực <code>200 lb</code> cách nhau theo phương đứng <code>d<sub>1</sub> = 1,5 ft</code>; nửa dưới thấy cặp đứng <code>Fsin30&deg;</code> nét đứt đối đầu nhau trên cùng trục đứng (<code>d = 0</code>), chỉ còn cặp đỏ <code>Fcos30&deg;</code> tạo ngẫu <code>CCW (+)</code>.</p>`
+          },
+          {
+            title: "Bước 4 — Lập phương trình tổng ngẫu &amp; giải tìm F",
+            html: `<div class="math-lines">
+  <div class="math-line">M<sub>R</sub> = M<sub>1</sub> + M<sub>2</sub> = 450 &rArr; 300 + 1,25&middot;F&middot;cos30&deg; = 450</div>
+  <div class="math-line">&rArr; 1,25&middot;F&middot;cos30&deg; = 450 &minus; 300 = 150 lb&middot;ft</div>
+  <div class="math-line">&rArr; F = <span class="frac"><span class="num">150</span><span class="den">1,25 &middot; cos30&deg;</span></span> = <span class="frac"><span class="num">120</span><span class="den">&radic;3/2</span></span> = 80<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">3</span></span> = 138,564 lb &approx; <strong>139 lb</strong></div>
+</div>`,
+            explainHtml: `<p>Mẹo kiểm tra nhanh: phần mômen còn thiếu mà ngẫu 2 phải đóng góp là <code>150 lb&middot;ft</code> với cánh tay đòn <code>1,25 ft</code>, nên thành phần ngang cần có là <code>150 / 1,25 = 120 lb</code>. Vì <code>F</code> nằm nghiêng <code>30&deg;</code> nên độ lớn toàn phần <code>F = 120 / cos30&deg; = 139 lb</code> luôn phải lớn hơn <code>120 lb</code>.</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận vị trí tác dụng &amp; Kiểm chứng chéo",
+            html: `<div class="math-lines">
+  <div class="math-line">Thử lại: &nbsp; 200(1,5) + 1,25(138,564)cos30&deg; = 300,000 + 150,000 = <strong>+450,000 lb&middot;ft</strong> &nbsp;(CCW, khớp!)</div>
+</div>
+<p>Vị trí tác dụng: Vì mômen ngẫu là <strong>véctơ tự do</strong>, ngẫu tổng hợp <code>450 lb&middot;ft (CCW)</code> có thể tác dụng tại <strong>bất kỳ điểm nào trên dầm</strong>.</p>`,
+            explainHtml: `<p>Rất nhiều bạn bỏ sót câu hỏi thứ hai <em>"tác dụng ở vị trí nào?"</em> hoặc đi tính tọa độ trọng tâm vô nghĩa — câu trả lời đúng tuyệt đối của lý thuyết là <strong>bất kỳ điểm nào trên dầm</strong>.</p>`
+          }
         ],
-        answer: "<span class=\"math\">F = 139 lb</span>; tác dụng tại bất kỳ điểm nào trên dầm",
+        answer: "<span class=\"math\">F = 139 lb</span>; tác dụng tại bất kỳ điểm nào trên dầm (véctơ tự do)",
         trap: "Dữ kiện 2 ft nằm song song với phương lực 200 lb nên không phải cánh tay đòn."
       },
       {
@@ -335,10 +1333,90 @@ window.TLU_STATICS = [
         unitSystem: "SI",
         statement: "Xác định tổng mômen ngẫu lực tác dụng trên dầm theo 2 cách: (a) tính tổng mômen đối với điểm O, và (b) tính tổng mômen đối với điểm A.",
         steps: [
-          { title: "Bước 1 — Xác định tọa độ &amp; hợp lực tại B, A", html: "<p>Chọn gốc O(0, 0): <span class=\"math\">A(&minus;1,8; &minus;0,3) m</span>, <span class=\"math\">B(&minus;3,3; 0) m</span>. Hợp lực tại B: <span class=\"math\">R<sub>Bx</sub> = &minus;8sin45&deg; + 2sin30&deg; = &minus;4,6569 kN</span>; <span class=\"math\">R<sub>By</sub> = 8cos45&deg; + 2cos30&deg; = +7,3889 kN</span>. Tại A có <span class=\"math\"><span class=\"vec\">R</span><sub>A</sub> = &minus;<span class=\"vec\">R</span><sub>B</sub></span>.</p>" },
-          { title: "Bước 2 — Cách (a): Tính quanh O(0, 0)", html: "<span class=\"math-block\">M<sub>O</sub> = (&minus;3,3)(7,3889) + [(&minus;1,8)(&minus;7,3889) &minus; (&minus;0,3)(4,6569)] = &minus;24,3834 + 14,6971 = &minus;9,6863 kN&middot;m</span>" },
-          { title: "Bước 3 — Cách (b): Tính quanh A(&minus;1,8; &minus;0,3)", html: "<p>Lực tại A có mômen bằng 0; chỉ còn lực tại B với <span class=\"math\">&Delta;x = &minus;1,5 m, &Delta;y = +0,3 m</span>:</p><span class=\"math-block\">M<sub>A</sub> = (&minus;1,5)(7,3889) &minus; (0,3)(&minus;4,6569) = &minus;11,0834 + 1,3971 = &minus;9,6863 kN&middot;m</span>" },
-          { title: "Bước 4 — Kết luận", html: "<p>Hai cách ra kết quả giống hệt nhau: <span class=\"math\">9,69 kN&middot;m</span> chiều cùng chiều kim đồng hồ (CW).</p>" }
+          {
+            title: "Bước 1 — Xác định tọa độ &amp; cộng hợp lực tại B và A",
+            html: `<div class="math-lines">
+  <div class="math-line">Chọn gốc tại O(0; 0) m &rArr; A(&minus;1,8; &minus;0,3) m và B(&minus;(1,8 + 1,5); 0) = <strong>B(&minus;3,3; 0) m</strong></div>
+  <div class="math-line">Tại B: lực 8 kN (45&deg; từ +y sang trái) = (&minus;5,6569; +5,6569) kN; lực 2 kN (30&deg; từ +y sang phải) = (+1,0000; +1,7321) kN</div>
+  <div class="math-line">Hợp lực tại B: &nbsp; R<sub>Bx</sub> = &minus;5,6569 + 1,0000 = <strong>&minus;4,6569 kN</strong>; &nbsp; R<sub>By</sub> = +5,6569 + 1,7321 = <strong>+7,3889 kN</strong></div>
+  <div class="math-line">Tại A có cặp đối xứng ngược chiều: &nbsp; <span class="vec">R</span><sub>A</sub> = &minus;<span class="vec">R</span><sub>B</sub> = (<strong>+4,6569; &minus;7,3889</strong>) kN</div>
+</div>`,
+            explainHtml: `<p>Thay vì tính mômen riêng lẻ cho 4 mũi tên (dễ nhầm dấu!), ta <strong>gộp 2 lực tại B thành 1 hợp lực R<sub>B</sub></strong> và <strong>gộp 2 lực tại A thành R<sub>A</sub> = &minus;R<sub>B</sub></strong>. Từ 4 lực giảm còn đúng 1 cặp ngẫu lực duy nhất!</p>`
+          },
+          {
+            title: "Bước 2 — Quy ước dấu &amp; xác định (&Delta;x, &Delta;y) cho 2 tâm O và A",
+            html: `<div class="math-lines">
+  <div class="math-line">Quy ước <strong>&olarr; CCW dương (+)</strong>, &orarr; CW âm (&minus;)</div>
+  <div class="math-line">Cách (a) quanh O(0; 0): &nbsp; (&Delta;x<sub>B</sub>; &Delta;y<sub>B</sub>) = (&minus;3,3; 0) m; &nbsp; (&Delta;x<sub>A</sub>; &Delta;y<sub>A</sub>) = (&minus;1,8; &minus;0,3) m</div>
+  <div class="math-line">Cách (b) quanh A(&minus;1,8; &minus;0,3): &nbsp; (&Delta;x<sub>B/A</sub>; &Delta;y<sub>B/A</sub>) = (&minus;3,3 &minus; (&minus;1,8); 0 &minus; (&minus;0,3)) = (<strong>&minus;1,5; +0,3</strong>) m</div>
+</div>`,
+            explainHtml: `<p>Hoành độ của điểm <code>B</code> tính từ ngàm <code>O</code> là <code>&minus;(1,8 + 1,5) = &minus;3,3 m</code> (chứ không phải <code>&minus;1,5 m</code>). Chú ý hiệu số tọa độ từ <code>A</code> đến <code>B</code> mới là <code>&minus;1,5 m</code>.</p>`
+          },
+          {
+            title: "Bước 3 — Bảng đối chiếu mômen theo Cách (a) và Cách (b) (kèm hình)",
+            html: `<div class="force-table-wrap">
+  <table class="force-table">
+    <thead>
+      <tr>
+        <th>Tâm &amp; Lực</th>
+        <th class="num-col">(&Delta;x; &Delta;y) (m)</th>
+        <th class="num-col">(R<sub>x</sub>; R<sub>y</sub>) (kN)</th>
+        <th>Phép tính &Delta;x&middot;R<sub>y</sub> &minus; &Delta;y&middot;R<sub>x</sub></th>
+        <th class="num-col">Mômen (kN&middot;m)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>(a) R<sub>B</sub> quanh O</strong></td>
+        <td class="num-col">(&minus;3,3; 0)</td>
+        <td class="num-col">(&minus;4,657; +7,389)</td>
+        <td>(&minus;3,3)(7,3889) &minus; (0)(&minus;4,6569)</td>
+        <td class="num-col">&minus;24,3834</td>
+      </tr>
+      <tr>
+        <td><strong>(a) R<sub>A</sub> quanh O</strong></td>
+        <td class="num-col">(&minus;1,8; &minus;0,3)</td>
+        <td class="num-col">(+4,657; &minus;7,389)</td>
+        <td>(&minus;1,8)(&minus;7,3889) &minus; (&minus;0,3)(4,6569)</td>
+        <td class="num-col">+14,6971</td>
+      </tr>
+      <tr>
+        <td><strong>(b) R<sub>A</sub> quanh A</strong></td>
+        <td class="num-col">(0; 0)</td>
+        <td class="num-col">(+4,657; &minus;7,389)</td>
+        <td>đi qua tâm A (d = 0)</td>
+        <td class="num-col">0</td>
+      </tr>
+      <tr>
+        <td><strong>(b) R<sub>B</sub> quanh A</strong></td>
+        <td class="num-col">(&minus;1,5; +0,3)</td>
+        <td class="num-col">(&minus;4,657; +7,389)</td>
+        <td>(&minus;1,5)(7,3889) &minus; (0,3)(&minus;4,6569)</td>
+        <td class="num-col">&minus;9,6863</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`,
+            svgId: "step-2-10",
+            svgCaption: "Hình đối chiếu 2 tâm O(0, 0) và A(−1,8; −0,3) chứng minh MO = MA = −9,69 kN·m",
+            explainHtml: `<p>Nhìn bảng so sánh bạn sẽ hiểu ngay vì sao dân kỹ thuật luôn chọn tâm đặt ngay tại <strong>1 trong 2 điểm đặt lực (A hoặc B)</strong>: thay vì tính 2 dòng dài như Cách (a) quanh <code>O</code>, Cách (b) quanh <code>A</code> chỉ còn đúng 1 dòng duy nhất mà vẫn ra cùng kết quả!</p>`
+          },
+          {
+            title: "Bước 4 — Tính chi tiết tổng mômen theo 2 cách",
+            html: `<div class="math-lines">
+  <div class="math-line"><strong>Cách (a) quanh O:</strong> &nbsp; M<sub>O</sub> = &minus;24,3834 + (+13,3000 + 1,3971) = &minus;24,3834 + 14,6971 = <strong>&minus;9,6863 kN&middot;m</strong></div>
+  <div class="math-line"><strong>Cách (b) quanh A:</strong> &nbsp; M<sub>A</sub> = 0 + (&minus;11,0834 + 1,3971) = <strong>&minus;9,6863 kN&middot;m</strong></div>
+</div>`,
+            explainHtml: `<p>Số hạng <code>+1,3971</code> xuất hiện giống hệt nhau ở cả hai cách vì độ chênh lệch chiều cao giữa <code>B</code> và <code>A</code> đúng bằng <code>0,3 m</code>. Dấu âm (&minus;) ở kết quả nghĩa là chiều quay <strong>cùng chiều kim đồng hồ (CW)</strong>.</p>`
+          },
+          {
+            title: "Bước 5 — Kết luận &amp; Kiểm chứng tính bất biến",
+            html: `<div class="math-lines">
+  <div class="math-line">Độ lệch giữa hai cách: &nbsp; |M<sub>O</sub> &minus; M<sub>A</sub>| = |&minus;9,6863 &minus; (&minus;9,6863)| = <strong>0,0000 kN&middot;m</strong></div>
+</div>
+<p>Cả hai cách đều cho kết quả giống hệt nhau: <span class="math">M<sub>C</sub> = 9,69 kN&middot;m</span>, chiều <strong>CW</strong> — minh chứng tính chất véctơ tự do của ngẫu lực.</p>`,
+            explainHtml: `<p>Lưu ý nhỏ khi gặp bài toán tương tự trên giấy thi: hai cách luôn cho kết quả bằng nhau đến chữ số cuối cùng; nếu lệch dù chỉ <code>0,1</code> là chắc chắn bạn đã nhầm dấu tọa độ <code>&Delta;x</code> hoặc <code>&Delta;y</code> ở một trong hai điểm.</p>`
+          }
         ],
         answer: "<span class=\"math\">M<sub>O</sub> = M<sub>A</sub> = 9,69 kN&middot;m</span> (CW)",
         trap: "Hoành độ của B tính từ O là 1,8 + 1,5 = 3,3 m (nhiều bạn cộng thiếu lấy 1,5 m)."
