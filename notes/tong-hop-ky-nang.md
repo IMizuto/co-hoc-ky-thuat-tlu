@@ -100,7 +100,7 @@ Hơn 35% bài tập PDF của TLU trích từ sách Hibbeler dùng hệ Anh (`lb
    - Chiếu lên phương đứng `Oy`:
      `∑F_y = 0 ⇔ B_y + N_A·cos(30°) - 360 = 0 ⇒ B_y = 360 - 105,11·cos(30°) = 268,97 lb ≈ 269 lb`
 4. **Kiểm chứng & Kết luận:**
-   - Kiểm tra `∑M_A = 0`: `+800 + 150(0) - 360(12) + B_y(12) - B_x(3) = 800 - 4320 + 3227,64 - 292,35 ≈ 0` (đạt).
+   - Kiểm tra `∑M_A = 0`: `+800 + 150(0) - 360(12) + B_y(12) + B_x(3) = 800 - 4320 + 3227,64 + 292,35 = -0,01 ≈ 0` *(đạt; vì `B_x` sang phải nằm dưới `A` đoạn `3 ft` tạo mômen CCW dương `+`)*.
    - **Đáp số:** `N_A = 105 lb` (hướng lên-phải, vuông góc mặt dốc); `B_x = 97,4 lb` (sang phải); `B_y = 269 lb` (hướng lên).
 
 ---

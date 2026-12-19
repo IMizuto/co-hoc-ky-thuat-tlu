@@ -49,20 +49,31 @@ def main() -> None:
     assert len(sup_ids) == 20, f"Expected 20 supports, got {len(sup_ids)}"
     assert quiz_cnt == 10, f"Expected 10 quiz questions, got {quiz_cnt}"
 
-    # Verify formulas.js integrity via Node
+    # Verify formulas.js integrity via Node (dynamic step count match per problem)
     import subprocess
     all_pids = statics_ids + kin_ids
     node_script = r"""
     const fs = require('fs');
     global.window = {};
+    eval(fs.readFileSync('D:\\CoHocKyThuat_TLU\\web\\data\\chapters-statics.js', 'utf8'));
+    eval(fs.readFileSync('D:\\CoHocKyThuat_TLU\\web\\data\\chapters-kinematics.js', 'utf8'));
     eval(fs.readFileSync('D:\\CoHocKyThuat_TLU\\web\\data\\formulas.js', 'utf8'));
     const fMap = window.TLU_FORMULA_MAP;
     const sMap = window.TLU_STEP_FORMULAS;
     if (window.TLU_FORMULAS.length !== 29) throw new Error('Expected 29 formulas, got ' + window.TLU_FORMULAS.length);
+    const allChapters = [...window.TLU_STATICS, ...window.TLU_KINEMATICS];
+    const probMap = {};
+    for (const ch of allChapters) {
+      for (const prob of ch.problems) {
+        probMap[prob.id] = prob;
+      }
+    }
     const pids = %s;
     for (const pid of pids) {
-      if (!Array.isArray(sMap[pid]) || sMap[pid].length !== 4) {
-        throw new Error('Missing or invalid step formulas for ' + pid);
+      const prob = probMap[pid];
+      if (!prob) throw new Error('Missing problem object for ' + pid);
+      if (!Array.isArray(sMap[pid]) || sMap[pid].length !== prob.steps.length) {
+        throw new Error('Step formula count mismatch for ' + pid + ': got ' + (sMap[pid] && sMap[pid].length) + ', expected ' + prob.steps.length);
       }
       for (const arr of sMap[pid]) {
         for (const fid of arr) {

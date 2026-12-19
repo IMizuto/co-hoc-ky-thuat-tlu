@@ -1,0 +1,31 @@
+# Đặc tả Đợt Cải tiến: Chuẩn hóa Lời giải Chi tiết (5 Bước × 2 Lớp)
+
+## 1. Chuẩn trình bày mới (Áp dụng đồng nhất Web & Sổ tay Markdown)
+Mỗi bài tập được trình bày theo **5 bước chuẩn TLU × 2 lớp**:
+1. **Bước 1 — Đọc đề, Đồng bộ đơn vị & Phân tích tải trọng ngoài:** Tóm tắt dữ kiện, đổi `kg → W = m·g` (hoặc giữ nguyên `lb, ft`), tách lực xiên/tam giác tỷ lệ ra `(F_x, F_y)`.
+2. **Bước 2 — Giải phóng liên kết & Vẽ Sơ đồ vật thể tự do (FBD):** Liệt kê từng liên kết theo Bảng 3-1/3-2, nêu rõ số ẩn và chiều giả định.
+3. **Bước 3 — Chọn hệ trục, Quy ước dấu & Bảng kê Lực – Cánh tay đòn – Mômen:** Chốt `+x` phải, `+y` lên, `↺ CCW` dương `+`; chọn tâm lấy mômen tối ưu; lập bảng kê `(F_x, F_y)`, cánh tay đòn `d` và chiều quay `(+/−)` (kể cả lực có `d = 0`).
+4. **Bước 4 — Lập đủ hệ PT `∑M = 0`, `∑F_x = 0`, `∑F_y = 0` & Giải từng dòng:** Viết phương trình tổng quát trước, thế số từng hạng tử, biến đổi đại số từng dòng (không nhảy bước).
+5. **Bước 5 — Kết luận chiều thực & Kiểm chứng chéo:** Đáp số 3 chữ số có nghĩa kèm đơn vị + chiều thực (giải thích dấu âm `−`), thế ngược vào phương trình độc lập ra `= 0`.
+
+**Cấu trúc 2 lớp trong mỗi bước:**
+- **Lớp 1 — Bài làm tự luận chuẩn:** Gọn sạch, đúng chuẩn trình bày giấy thi TLU.
+- **Lớp 2 — Hộp "Giải thích Vì sao" (mặc định mở + nút bật/tắt gọn):** Giải thích bản chất vật lý, lý do chọn ẩn, cánh tay đòn `d` và dấu CW/CCW.
+
+## 2. Lộ trình 4 Đợt & Tiêu chí nghiệm thu (Converge)
+
+### Đợt 1 — Nền tảng & Mẫu chuẩn Chương 3
+- [x] **Bước 1.1:** Khởi tạo đặc tả `02-chuan-hoa-loi-giai-chi-tiet.md`; nâng cấp khung Web 5 bước × 2 lớp (hộp Giải thích Vì sao + nút bật/tắt + `.force-table` + sửa nút Thu gọn bài mẫu); sửa sai dấu `∑M_A` Bài `3-8`; bỏ ký tự tổ hợp Unicode (`\u0307`, `\u0308`) ở Ch. 5–6; cập nhật `AGENTS.md`, `check_markdown.py`, `check_web.py`.
+- [x] **Bước 1.2:** Đại tu chi tiết 10 bài Chương 3 (`3-1` → `3-10`) trên Web đủ 5 bước × 2 lớp + bảng kê lực/mômen + cập nhật `formulas.js`.
+- [x] **Bước 1.3:** Nâng cấp sơ đồ SVG 10 bài Chương 3 (hiển thị kích thước, cánh tay đòn, thành phần `F_x/F_y`, chiều quay mômen trên lớp FBD / Gợi ý; ẩn nút lớp không khả dụng).
+- [x] **Bước 1.4:** Đồng bộ `notes/chuong-03.md` đủ Đề bài + 5 bước 2 lớp + Bảng kê lực/mômen + Đáp số + Bẫy; dừng để người dùng duyệt mẫu Chương 3.
+
+### Đợt 2 — Nhân rộng Chương 1 & Chương 2 (15 bài + 10 hình SVG phụ)
+- [ ] Hỗ trợ trường `svgId` trong bước giải (`web/app.js` + `renderStepSvg` trong `web/svg-diagrams.js`) và chuẩn hóa 5 bước × 2 lớp cho Ch. 1 (`1-1` → `1-5`) và Ch. 2 (`2-1` → `2-10`) trên Web & Markdown; thống nhất làm tròn 3 CS có nghĩa (`2-6`, `2-7`).
+- [ ] Vẽ **10 hình SVG phụ đặt ngay trong bước giải** cho Chương 2: nhóm `2-1` → `2-5` vẽ riêng hệ trục, `(F_Rx, F_Ry)`, véctơ `F_R`, cung góc nhọn `α` và cung góc kết quả `θ` (CCW từ `+x` / trục `x'` / CW) kèm giải thích *vì sao `+180°`, `−30°`, hay lấy CW*; nhóm `2-6` → `2-10` vẽ riêng tâm mômen, `(Δx, Δy)` và mũi tên `CCW (+)/CW (−)`.
+
+### Đợt 3 — Nhân rộng Chương 5 & Chương 6 (17 bài)
+- [ ] Chuẩn hóa 5 bước × 2 lớp cho Ch. 5 (`C5-1` → `C5-9`) và Ch. 6 (`6-1` → `6-8`) trên Web & Markdown; chuẩn hóa `<sub>` cho 10 câu Quiz trong `guides.js` và dọn `\"` thừa.
+
+### Đợt 4 — Hoàn thiện SVG Toàn cục
+- [ ] Sửa lỗi SVG Bài `2-3`, Bài `2-9`, chỉnh nhãn sát mép; vẽ đủ 11 loại liên kết 2D/3D còn thiếu & ẩn nhãn số ẩn khi bật chế độ Flashcard.

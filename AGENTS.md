@@ -19,7 +19,7 @@
 - Không tự ý `git push`; chỉ làm việc cục bộ theo từng Đợt đã duyệt.
 
 ## 4. Cấu trúc thư mục
-- `docs/specs/` — Đặc tả tiến độ theo từng Đợt (`01-co-hoc-ky-thuat-tlu.md`).
+- `docs/specs/` — Đặc tả tiến độ theo từng Đợt (`01-co-hoc-ky-thuat-tlu.md`, `02-chuan-hoa-loi-giai-chi-tiet.md`).
 - `notes/` — Bộ Sổ tay Markdown chi tiết theo chương và tổng hợp kỹ năng giải toán.
 - `scripts/` — Script Python kiểm chứng số học 100% đáp số.
-- `web/` — Ứng dụng web ôn tập tương tác offline (Vanilla HTML/CSS/JS + KaTeX + SVG).
+- `web/` — Ứng dụng web ôn tập tương tác offline (Vanilla HTML/CSS/JS + Toán học HTML-CSS thuần + SVG).

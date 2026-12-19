@@ -10,8 +10,9 @@
     view: "guide",
     searchQuery: "",
     activeProblemByChapter: {},
-    layers: {}, // problemId -> { showFbd, showAxes, showHints }
-    revealedSteps: {}, // problemId -> number of revealed steps (1..4)
+    layers: {}, // stateKey -> { showFbd, showAxes, showHints }
+    revealedSteps: {}, // stateKey -> number of revealed steps (1..5)
+    showExplain: {}, // stateKey -> boolean (default true)
     doneIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")),
     supportFilter: "ALL",
     supportFlashcardMode: false,
@@ -55,11 +56,15 @@
     return state.layers[id];
   }
 
-  function getRevealedCount(id) {
-    if (state.revealedSteps[id] === undefined) {
-      state.revealedSteps[id] = 1;
+  function getRevealedCount(key, defaultVal = 1) {
+    if (state.revealedSteps[key] === undefined) {
+      state.revealedSteps[key] = defaultVal;
     }
-    return state.revealedSteps[id];
+    return state.revealedSteps[key];
+  }
+
+  function isExplainVisible(key) {
+    return state.showExplain[key] !== false;
   }
 
   function findProblemById(problemId) {
@@ -156,16 +161,43 @@
   let convState = { group: "moment", from: "lbft", to: "Nm", value: "450" };
 
   /* === RENDERERS === */
-  function renderProblemCard(p, chId) {
-    const layers = getLayerState(p.id);
-    const revealed = getRevealedCount(p.id);
+  function renderProblemCard(p, chId, opts = {}) {
+    const stateKey = opts.stateKey || p.id;
+    const defaultRev = opts.defaultRevealed || 1;
+    const layers = getLayerState(stateKey);
+    const revealed = getRevealedCount(stateKey, defaultRev);
+    const showExplain = isExplainVisible(stateKey);
+    const hasExplain = p.steps.some((st) => Boolean(st.explainHtml));
     const isDone = state.doneIds.has(p.id);
     const svgHtml = window.TLU_SVG.renderProblemSvg(p.id, layers);
+    const supported = window.TLU_SVG.getSupportedLayers
+      ? window.TLU_SVG.getSupportedLayers(p.id)
+      : { fbd: true, axes: true, hints: true };
+    const layerBtnsHtml = [
+      supported.fbd
+        ? `<button class="layer-btn ${layers.showFbd ? "active" : ""}" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showFbd">Lớp FBD / Véctơ</button>`
+        : "",
+      supported.axes
+        ? `<button class="layer-btn ${layers.showAxes ? "active" : ""}" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showAxes">Hệ trục &amp; Tâm mômen / Tâm I</button>`
+        : "",
+      supported.hints
+        ? `<button class="layer-btn ${layers.showHints ? "active-amber" : ""}" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showHints">Cánh tay đòn &amp; Gợi ý</button>`
+        : ""
+    ]
+      .filter(Boolean)
+      .join("");
 
     const stepsHtml = p.steps
       .map((st, idx) => {
         if (idx < revealed) {
           const fIds = (stepFormulas[p.id] && stepFormulas[p.id][idx]) || [];
+          const explainHtml =
+            hasExplain && st.explainHtml && showExplain
+              ? `<div class="explain-box">
+                   <div class="explain-title">Giải thích Vì sao (Hiểu bản chất)</div>
+                   <div class="explain-body">${st.explainHtml}</div>
+                 </div>`
+              : "";
           const chipsHtml = fIds.length
             ? `<div class="step-formulas">
                  <span class="step-formulas-label">Công thức áp dụng:</span>
@@ -185,13 +217,14 @@
             <div class="step-item">
               <div class="step-title">${st.title}</div>
               <div class="step-content">${st.html}</div>
+              ${explainHtml}
               ${chipsHtml}
             </div>`;
         }
         return `
           <div class="step-item locked">
             <span><strong>${st.title}</strong> (đang ẩn để bạn tự nháp trước)</span>
-            <button class="btn btn-sm" data-action="reveal-step" data-id="${p.id}" data-step="${idx + 1}">Mở bước này</button>
+            <button class="btn btn-sm" data-action="reveal-step" data-id="${p.id}" data-key="${stateKey}" data-step="${idx + 1}">Mở bước này</button>
           </div>`;
       })
       .join("");
@@ -199,7 +232,7 @@
     const showResult = revealed >= p.steps.length;
 
     return `
-      <article class="problem-card" id="prob-${p.id}">
+      <article class="problem-card" id="prob-${stateKey}">
         <div class="problem-head">
           <div class="problem-title-wrap">
             <span class="problem-id">${p.id}</span>
@@ -217,17 +250,7 @@
         <div class="diagram-box">
           <div class="diagram-toolbar">
             <span class="diagram-label">Sơ đồ Kỹ thuật Tương tác</span>
-            <div class="layer-toggles">
-              <button class="layer-btn ${layers.showFbd ? "active" : ""}" data-action="toggle-layer" data-id="${p.id}" data-layer="showFbd">
-                Lớp FBD / Véctơ
-              </button>
-              <button class="layer-btn ${layers.showAxes ? "active" : ""}" data-action="toggle-layer" data-id="${p.id}" data-layer="showAxes">
-                Hệ trục Tự do / Tâm I
-              </button>
-              <button class="layer-btn ${layers.showHints ? "active-amber" : ""}" data-action="toggle-layer" data-id="${p.id}" data-layer="showHints">
-                Gợi ý Góc &amp; Tỷ lệ
-              </button>
-            </div>
+            ${layerBtnsHtml ? `<div class="layer-toggles">${layerBtnsHtml}</div>` : ""}
           </div>
           <div class="diagram-canvas">${svgHtml}</div>
         </div>
@@ -235,11 +258,16 @@
         <div class="steps-toolbar">
           <strong>Hướng dẫn Trình bày Tự luận (${revealed}/${p.steps.length} bước)</strong>
           <div class="steps-actions">
-            ${revealed < p.steps.length
-              ? `<button class="btn btn-primary btn-sm" data-action="reveal-next" data-id="${p.id}">Hiện bước tiếp theo</button>`
+            ${hasExplain
+              ? `<button class="btn btn-sm ${showExplain ? "btn-explain-on" : ""}" data-action="toggle-explain" data-id="${p.id}" data-key="${stateKey}">
+                   ${showExplain ? "Ẩn giải thích Vì sao" : "Hiện giải thích Vì sao"}
+                 </button>`
               : ""}
-            <button class="btn btn-sm" data-action="reveal-all" data-id="${p.id}">Mở tất cả</button>
-            <button class="btn btn-sm" data-action="collapse-steps" data-id="${p.id}">Thu gọn</button>
+            ${revealed < p.steps.length
+              ? `<button class="btn btn-primary btn-sm" data-action="reveal-next" data-id="${p.id}" data-key="${stateKey}">Hiện bước tiếp theo</button>`
+              : ""}
+            <button class="btn btn-sm" data-action="reveal-all" data-id="${p.id}" data-key="${stateKey}">Mở tất cả</button>
+            <button class="btn btn-sm" data-action="collapse-steps" data-id="${p.id}" data-key="${stateKey}">Thu gọn</button>
           </div>
         </div>
 
@@ -322,8 +350,10 @@
       .map((pid) => {
         const found = findProblemById(pid);
         if (!found) return "";
-        state.revealedSteps[pid] = found.problem.steps.length;
-        return renderProblemCard(found.problem, found.chapter.id);
+        return renderProblemCard(found.problem, found.chapter.id, {
+          stateKey: "sample-" + pid,
+          defaultRevealed: found.problem.steps.length
+        });
       })
       .join("");
 
@@ -355,7 +385,7 @@
 
       <section class="card">
         <h2>Hai Bài Mẫu Tự luận 10/10 Điểm (Bài 3-8 Tĩnh học &amp; Bài 6-7 Coriolis)</h2>
-        <p>Đã mở sẵn cả 4 bước và sơ đồ SVG tương tác để bạn xem cách trình bày mẫu.</p>
+        <p>Đã mở sẵn đầy đủ các bước và sơ đồ SVG tương tác để bạn xem cách trình bày mẫu.</p>
       </section>
       ${samplesHtml}
     `;
@@ -753,6 +783,7 @@
     if (!actBtn) return;
     const action = actBtn.dataset.action;
     const id = actBtn.dataset.id;
+    const stateKey = actBtn.dataset.key || id;
 
     if (action === "toggle-theory") {
       const chId = actBtn.dataset.ch;
@@ -762,23 +793,26 @@
       state.activeProblemByChapter[actBtn.dataset.ch] = actBtn.dataset.pid;
       render();
     } else if (action === "toggle-layer") {
-      const l = getLayerState(id);
+      const l = getLayerState(stateKey);
       const key = actBtn.dataset.layer;
       l[key] = !l[key];
       render();
+    } else if (action === "toggle-explain") {
+      state.showExplain[stateKey] = !isExplainVisible(stateKey);
+      render();
     } else if (action === "reveal-step") {
-      state.revealedSteps[id] = Number(actBtn.dataset.step);
+      state.revealedSteps[stateKey] = Number(actBtn.dataset.step);
       render();
     } else if (action === "reveal-next") {
-      const cur = getRevealedCount(id);
-      state.revealedSteps[id] = cur + 1;
+      const cur = getRevealedCount(stateKey);
+      state.revealedSteps[stateKey] = cur + 1;
       render();
     } else if (action === "reveal-all") {
       const found = findProblemById(id);
-      state.revealedSteps[id] = found ? found.problem.steps.length : 4;
+      state.revealedSteps[stateKey] = found ? found.problem.steps.length : 5;
       render();
     } else if (action === "collapse-steps") {
-      state.revealedSteps[id] = 1;
+      state.revealedSteps[stateKey] = 1;
       render();
     } else if (action === "toggle-done") {
       if (state.doneIds.has(id)) state.doneIds.delete(id);

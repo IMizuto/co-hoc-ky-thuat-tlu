@@ -65,6 +65,33 @@
             <text x="${cx - 24}" y="${cy - 22}" font-size="11.5" font-weight="700" fill="#92400E">${label}</text>`;
   };
 
+  const dimLine = (x1, y1, x2, y2, label, lx, ly, color = "#627D98") => {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = (-dy / len) * 5;
+    const ny = (dx / len) * 5;
+    const tx = lx !== undefined ? lx : (x1 + x2) / 2;
+    const ty = ly !== undefined ? ly : (y1 + y2) / 2 - 4;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <line x1="${x1 - nx}" y1="${y1 - ny}" x2="${x1 + nx}" y2="${y1 + ny}" stroke="${color}" stroke-width="1.3"/>
+            <line x1="${x2 - nx}" y1="${y2 - ny}" x2="${x2 + nx}" y2="${y2 + ny}" stroke="${color}" stroke-width="1.3"/>
+            ${label ? `<text x="${tx}" y="${ty}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${color}">${label}</text>` : ""}`;
+  };
+
+  const pivotRing = (cx, cy, label, lx, ly) => `
+    <circle cx="${cx}" cy="${cy}" r="12" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="3 2"/>
+    <circle cx="${cx}" cy="${cy}" r="3.2" fill="#0F766E"/>
+    ${label ? `<text x="${lx !== undefined ? lx : cx}" y="${ly !== undefined ? ly : cy + 28}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">${label}</text>` : ""}
+  `;
+
+  const axesMini = (ox, oy, labelX = "x", labelY = "y") => `
+    <line x1="${ox - 32}" y1="${oy}" x2="${ox + 58}" y2="${oy}" stroke="#627D98" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arr-dark)"/>
+    <line x1="${ox}" y1="${oy + 30}" x2="${ox}" y2="${oy - 48}" stroke="#627D98" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arr-dark)"/>
+    <text x="${ox + 63}" y="${oy + 4}" font-size="11" font-weight="700" fill="#486581">${labelX}</text>
+    <text x="${ox + 5}" y="${oy - 47}" font-size="11" font-weight="700" fill="#486581">${labelY}</text>
+  `;
+
   function drawDiagram(id, opts) {
     const fbd = Boolean(opts.showFbd);
     const axes = Boolean(opts.showAxes);
@@ -253,131 +280,317 @@
       /* === CHƯƠNG 3 === */
       case "3-1":
         body = `
-          <line x1="120" y1="45" x2="210" y2="145" stroke="#334E68" stroke-width="2.5"/>
-          <line x1="210" y1="145" x2="340" y2="210" stroke="#334E68" stroke-width="2.5"/>
-          <line x1="340" y1="210" x2="455" y2="140" stroke="#334E68" stroke-width="2.5"/>
-          <circle cx="210" cy="145" r="5" fill="#102A43"/><text x="220" y="142" font-size="12" font-weight="700">B</text>
-          <circle cx="340" cy="210" r="5" fill="#102A43"/><text x="345" y="226" font-size="12" font-weight="700">C</text>
-          <polygon points="190,235 230,235 218,200 202,200" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
-          <line x1="210" y1="145" x2="210" y2="200" stroke="#334E68" stroke-width="2"/>
-          ${vec(340, 210, 340, 275, "blue", "F", 348, 268)}
-          ${fbd ? vec(210, 145, 165, 95, "red", "TBA=68,0N", 92, 92) + vec(210, 145, 285, 182, "red", "TBC=39,2N", 268, 168) + vec(340, 210, 410, 167, "teal", "TCD=39,2N", 398, 152) : ""}
-          ${axes ? axesBase(210, 145) : ""}
+          <line x1="120" y1="52" x2="210" y2="145" stroke="#334E68" stroke-width="2.5"/>
+          <line x1="210" y1="145" x2="355" y2="210" stroke="#334E68" stroke-width="2.5"/>
+          <line x1="355" y1="210" x2="465" y2="142" stroke="#334E68" stroke-width="2.5"/>
+          <circle cx="210" cy="145" r="5" fill="#102A43"/><text x="217" y="138" font-size="12" font-weight="700">B</text>
+          <circle cx="355" cy="210" r="5" fill="#102A43"/><text x="342" y="226" font-size="12" font-weight="700">C</text>
+          <polygon points="190,242 230,242 218,208 202,208" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+          <text x="210" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">4 kg</text>
+          <line x1="210" y1="145" x2="210" y2="208" stroke="#334E68" stroke-width="2"/>
+          ${vec(355, 210, 355, 272, "blue", "F = 39,2 N", 363, 266)}
+          ${fbd
+            ? vec(210, 145, 162, 95, "red", "TBA = 68,0 N", 72, 92)
+              + vec(210, 145, 286, 179, "red", "TBC = 39,2 N", 282, 162)
+              + vec(355, 210, 422, 168, "teal", "TCD = 39,2 N", 424, 186)
+              + vec(210, 145, 210, 198, "amber", "W = 39,24 N", 122, 192)
+            : ""}
+          ${axes
+            ? axesMini(210, 145)
+              + `<rect x="305" y="18" width="235" height="28" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+                 <text x="422" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">1) Giải nút B (2 ẩn) \u2192 2) Nút C</text>`
+            : ""}
+          ${hints
+            ? `<line x1="145" y1="145" x2="270" y2="145" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 2"/>
+               <line x1="295" y1="210" x2="425" y2="210" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 2"/>
+               <path d="M 183 145 A 27 27 0 0 1 191 126" fill="none" stroke="#D97706" stroke-width="1.4"/>
+               <text x="163" y="131" font-size="11" font-weight="700" fill="#B45309">60\u00B0</text>
+               <text x="242" y="160" font-size="11" font-weight="700" fill="#B45309">30\u00B0</text>
+               <text x="312" y="204" font-size="11" font-weight="700" fill="#B45309">30\u00B0</text>
+               <text x="386" y="204" font-size="11" font-weight="700" fill="#B45309">30\u00B0</text>
+               <text x="210" y="276" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">Góc giữa BA và BC = 180\u00B0 \u2212 60\u00B0 \u2212 30\u00B0 = 90\u00B0</text>`
+            : ""}
         `;
         break;
       case "3-2":
         body = `
-          <line x1="120" y1="90" x2="210" y2="90" stroke="#334E68" stroke-width="2.2"/>
-          <line x1="210" y1="90" x2="320" y2="35" stroke="#334E68" stroke-width="2.2"/>
-          <line x1="210" y1="90" x2="265" y2="175" stroke="#334E68" stroke-width="2.2"/>
-          <line x1="265" y1="175" x2="385" y2="175" stroke="#334E68" stroke-width="2.2"/>
-          <rect x="252" y="215" width="26" height="65" fill="#475569"/>
-          <line x1="265" y1="175" x2="265" y2="215" stroke="#334E68" stroke-width="2"/>
-          <circle cx="265" cy="175" r="4.5" fill="#102A43"/><text x="273" y="168" font-size="12" font-weight="700">A</text>
-          <circle cx="210" cy="90" r="4.5" fill="#102A43"/><text x="200" y="78" font-size="12" font-weight="700">B</text>
-          ${fbd ? vec(265, 175, 226, 114, "red", "TAB=340N", 145, 130) + vec(265, 175, 340, 175, "red", "TAE=170N", 330, 165) + vec(210, 90, 290, 50, "teal", "TBD=491N", 294, 52) + vec(210, 90, 130, 90, "teal", "TBC=562N", 80, 78) : ""}
-          ${axes ? axesBase(265, 175) : ""}
+          <line x1="100" y1="95" x2="210" y2="95" stroke="#334E68" stroke-width="2.4"/>
+          <line x1="210" y1="95" x2="340" y2="38" stroke="#334E68" stroke-width="2.4"/>
+          <line x1="210" y1="95" x2="270" y2="178" stroke="#334E68" stroke-width="2.4"/>
+          <line x1="270" y1="178" x2="405" y2="178" stroke="#334E68" stroke-width="2.4"/>
+          <rect x="255" y="220" width="30" height="54" rx="3" fill="#475569"/>
+          <text x="270" y="252" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">30kg</text>
+          <line x1="270" y1="178" x2="270" y2="220" stroke="#334E68" stroke-width="2"/>
+          <circle cx="270" cy="178" r="4.5" fill="#102A43"/><text x="277" y="169" font-size="12" font-weight="700">A</text>
+          <circle cx="210" cy="95" r="4.5" fill="#102A43"/><text x="198" y="83" font-size="12" font-weight="700">B</text>
+          <text x="86" y="99" font-size="11" font-weight="700" fill="#486581">C</text>
+          <text x="346" y="42" font-size="11" font-weight="700" fill="#486581">D</text>
+          <text x="411" y="182" font-size="11" font-weight="700" fill="#486581">E</text>
+          <text x="252" y="212" font-size="10.5" font-weight="700" fill="#486581">F</text>
+          ${fbd
+            ? vec(270, 178, 228, 120, "red", "TAB = 340 N", 136, 134)
+              + vec(270, 178, 355, 178, "red", "TAE = 170 N", 342, 166)
+              + vec(270, 178, 270, 218, "amber", "TAF = 294 N", 280, 210)
+              + vec(210, 95, 294, 58, "teal", "TBD = 491 N", 198, 36)
+              + vec(210, 95, 128, 95, "teal", "TBC = 562 N", 64, 80)
+            : ""}
+          ${axes
+            ? axesMini(270, 178)
+              + `<rect x="20" y="18" width="195" height="28" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+                 <text x="117" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">Giải nút A trước (2 ẩn)</text>`
+            : ""}
+          ${hints
+            ? `<line x1="205" y1="178" x2="270" y2="178" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 2"/>
+               <path d="M 244 178 A 26 26 0 0 1 255 157" fill="none" stroke="#D97706" stroke-width="1.4"/>
+               <text x="220" y="167" font-size="11" font-weight="700" fill="#B45309">60\u00B0</text>
+               ${slopeTri(266, 70, 32, -18, "4", "3", "5")}
+               <text x="270" y="291" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">W = 30 \u00D7 9,81 = 294,3 N \u21D2 T_AF = 294 N</text>`
+            : ""}
         `;
         break;
       case "3-3":
         body = `
-          <circle cx="150" cy="60" r="16" fill="#CBD5E1" stroke="#334E68" stroke-width="2"/>
-          <line x1="134" y1="60" x2="134" y2="230" stroke="#334E68" stroke-width="2.2"/>
-          <line x1="162" y1="50" x2="270" y2="194" stroke="#334E68" stroke-width="2.2"/>
-          <line x1="270" y1="194" x2="410" y2="115" stroke="#334E68" stroke-width="2.2"/>
-          <rect x="258" y="220" width="24" height="60" fill="#D97706"/>
-          <line x1="270" y1="194" x2="270" y2="220" stroke="#334E68" stroke-width="2"/>
-          <circle cx="270" cy="194" r="4.5" fill="#102A43"/><text x="278" y="208" font-size="12" font-weight="700">A</text>
-          ${vec(134, 160, 134, 235, "blue", "P = 349 lb", 62, 225)}
-          ${fbd ? vec(270, 194, 215, 121, "red", "TAB = P", 160, 130) + vec(270, 194, 345, 151, "teal", "TAC=242 lb", 340, 138) + vec(270, 194, 270, 260, "amber", "400 lb", 280, 252) : ""}
-          ${hints ? slopeTri(200, 101, 24, 32, "3", "4", "5") : ""}
+          <circle cx="155" cy="68" r="16" fill="#CBD5E1" stroke="#334E68" stroke-width="2"/>
+          <text x="155" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#102A43">B</text>
+          <line x1="139" y1="68" x2="139" y2="230" stroke="#334E68" stroke-width="2.2"/>
+          <line x1="168" y1="58" x2="280" y2="194" stroke="#334E68" stroke-width="2.2"/>
+          <line x1="280" y1="194" x2="430" y2="112" stroke="#334E68" stroke-width="2.2"/>
+          <rect x="267" y="224" width="26" height="54" rx="2" fill="#D97706"/>
+          <line x1="280" y1="194" x2="280" y2="224" stroke="#334E68" stroke-width="2"/>
+          <circle cx="280" cy="194" r="4.5" fill="#102A43"/><text x="289" y="210" font-size="12" font-weight="700">A</text>
+          <text x="435" y="114" font-size="11.5" font-weight="700" fill="#486581">C</text>
+          ${vec(139, 148, 139, 232, "blue", "P = 349 lb", 58, 224)}
+          ${fbd
+            ? vec(280, 194, 226, 128, "red", "TAB = P", 162, 136)
+              + vec(280, 194, 362, 149, "teal", "TAC = 242 lb", 358, 136)
+              + vec(280, 194, 280, 268, "amber", "400 lb", 290, 262)
+            : ""}
+          ${axes
+            ? axesMini(280, 194)
+              + `<rect x="330" y="18" width="210" height="28" rx="6" fill="#F0FDFA" stroke="#99F6E4"/>
+                 <text x="435" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">Nút A (2 ẩn: P, TAC)</text>`
+            : ""}
+          ${hints
+            ? slopeTri(205, 102, 24, 30, "3", "4", "5")
+              + `<line x1="280" y1="194" x2="365" y2="194" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 2"/>
+                 <path d="M 322 194 A 42 42 0 0 0 316 174" fill="none" stroke="#D97706" stroke-width="1.4"/>
+                 <text x="328" y="185" font-size="11" font-weight="700" fill="#B45309">30\u00B0</text>
+                 <text x="275" y="34" font-size="11" font-weight="700" fill="#92400E">Puli nhẵn \u21D2 TAB = P</text>`
+            : ""}
         `;
         break;
       case "3-4":
         body = `
-          <rect x="90" y="135" width="380" height="22" fill="#E2E8F0" stroke="#334E68" stroke-width="1.8"/>
-          ${pinIcon(95, 157, "A")}
-          ${rollerIcon(340, 157, "B")}
-          ${vec(170, 65, 215, 135, "blue", "500 lb", 132, 65)}
-          ${coupleArc(450, 146, true, "600 lb\u00B7ft CW")}
-          ${fbd ? vec(95, 157, 30, 157, "red", "Ax=300", 25, 145) + vec(95, 157, 95, 85, "red", "Ay=140", 52, 82) + vec(340, 157, 340, 82, "teal", "By=260", 348, 86) : ""}
-          ${hints ? slopeTri(185, 88, 18, 24, "3", "4", "5") + `<text x="150" y="182" font-size="11" fill="#486581">5ft | 5ft | 5ft</text>` : ""}
+          <rect x="95" y="135" width="380" height="22" fill="#E2E8F0" stroke="#334E68" stroke-width="1.8"/>
+          ${pinIcon(100, 157, "A")}
+          ${rollerIcon(350, 157, "B")}
+          ${vec(178, 66, 225, 135, "blue", "500 lb", 125, 72)}
+          ${coupleArc(455, 146, true, "600 lb\u00B7ft CW")}
+          ${fbd
+            ? vec(100, 157, 36, 157, "red", "Ax=300 lb", 16, 144)
+              + vec(100, 157, 100, 82, "red", "Ay=140 lb", 30, 82)
+              + vec(350, 157, 350, 82, "teal", "By=260 lb", 358, 86)
+            : ""}
+          ${axes
+            ? axesMini(100, 157)
+              + pivotRing(100, 157, "Tâm \u2211MA", 100, 206)
+              + `<text x="50" y="30" font-size="11" font-weight="700" fill="#0F766E">\u21BA CCW (+)</text>`
+            : ""}
+          ${hints
+            ? slopeTri(182, 86, 18, 24, "3", "4", "5")
+              + vec(225, 135, 295, 135, "amber", "Fx=+300 (d=0)", 230, 124, true)
+              + vec(225, 135, 225, 206, "amber", "Fy=\u2212400 (CW \u2212)", 150, 218, true)
+              + dimLine(100, 240, 225, 240, "5 ft", 162, 236)
+              + dimLine(225, 240, 350, 240, "5 ft", 287, 236)
+              + dimLine(350, 240, 475, 240, "5 ft (dư)", 412, 236)
+              + dimLine(100, 268, 350, 268, "Tay đòn dB = 10 ft (CCW +)", 225, 264, "#0F766E")
+            : ""}
         `;
         break;
       case "3-5":
         body = `
-          <rect x="90" y="150" width="380" height="20" fill="#E2E8F0" stroke="#334E68" stroke-width="1.8"/>
-          <rect x="268" y="112" width="24" height="38" fill="#CBD5E1" stroke="#334E68" stroke-width="1.5"/>
-          ${pinIcon(95, 170, "A")}
+          <rect x="95" y="150" width="375" height="20" fill="#E2E8F0" stroke="#334E68" stroke-width="1.8"/>
+          <rect x="270" y="110" width="24" height="40" fill="#CBD5E1" stroke="#334E68" stroke-width="1.5"/>
+          ${pinIcon(100, 170, "A")}
           ${rollerIcon(465, 170, "B")}
-          ${vec(280, 50, 280, 112, "blue", "500 N", 288, 66)}
-          ${vec(280, 125, 365, 125, "blue", "400 N", 355, 114)}
-          ${fbd ? vec(95, 170, 30, 170, "red", "Ax=400N", 25, 158) + vec(95, 170, 95, 95, "red", "Ay=200N", 52, 92) + vec(465, 170, 465, 90, "teal", "By=300N", 472, 96) : ""}
-          ${hints ? `<text x="290" y="144" font-size="11" fill="#D97706">h = 0,5 m</text><text x="180" y="195" font-size="11" fill="#486581">2 m</text><text x="365" y="195" font-size="11" fill="#486581">2 m</text>` : ""}
+          ${vec(282, 46, 282, 110, "blue", "500 N", 290, 62)}
+          ${vec(282, 122, 368, 122, "blue", "400 N", 342, 110)}
+          ${fbd
+            ? vec(100, 170, 36, 170, "red", "Ax=400 N", 16, 158)
+              + vec(100, 170, 100, 96, "red", "Ay=200 N", 30, 96)
+              + vec(465, 170, 465, 92, "teal", "By=300 N", 472, 98)
+            : ""}
+          ${axes
+            ? axesMini(100, 170)
+              + pivotRing(100, 170, "Tâm \u2211MA", 100, 220)
+              + `<text x="48" y="30" font-size="11" font-weight="700" fill="#0F766E">\u21BA CCW (+)</text>`
+            : ""}
+          ${hints
+            ? dimLine(252, 122, 252, 160, "h=0,5 m", 218, 144, "#D97706")
+              + `<text x="306" y="143" font-size="10.2" font-weight="700" fill="#92400E">M(400N) = \u2212200 N\u00B7m</text>`
+              + dimLine(100, 238, 282, 238, "2 m (CW \u2212)", 191, 234)
+              + dimLine(282, 238, 465, 238, "2 m", 374, 234)
+              + dimLine(100, 268, 465, 268, "Tay đòn dB = 4 m (CCW +)", 282, 264, "#0F766E")
+            : ""}
         `;
         break;
       case "3-6":
         body = `
-          <polygon points="115,245 205,95 435,95 435,112 218,112 135,245" fill="#CBD5E1" stroke="#334E68" stroke-width="1.8"/>
-          <line x1="90" y1="245" x2="170" y2="245" stroke="#102A43" stroke-width="3"/>
-          <text x="102" y="264" font-size="12" font-weight="700">Ngàm A</text>
-          ${vec(280, 38, 280, 95, "blue", "200N", 268, 30)}
-          ${vec(355, 38, 355, 95, "blue", "200N", 343, 30)}
-          ${vec(430, 38, 430, 95, "blue", "200N", 418, 30)}
-          ${vec(435, 103, 505, 143, "blue", "400 N (30\u00B0)", 485, 162)}
-          ${fbd ? vec(125, 245, 55, 245, "red", "Ax=346N", 40, 232) + vec(125, 245, 125, 165, "red", "Ay=800N", 65, 175) + coupleArc(125, 245, false, "MA = 3,90 kN\u00B7m") : ""}
-          ${hints ? `<text x="155" y="232" font-size="11" fill="#D97706">60\u00B0 | L=3m</text>` : ""}
+          <polygon points="118,224 202,94 426,94 426,110 214,110 136,224" fill="#CBD5E1" stroke="#334E68" stroke-width="1.8"/>
+          <line x1="92" y1="224" x2="170" y2="224" stroke="#102A43" stroke-width="3.2"/>
+          <text x="80" y="242" text-anchor="middle" font-size="11.5" font-weight="700">Ngàm A</text>
+          ${vec(276, 38, 276, 94, "blue", "200N", 262, 30)}
+          ${vec(348, 38, 348, 94, "blue", "200N", 334, 30)}
+          ${vec(420, 38, 420, 94, "blue", "200N", 406, 30)}
+          ${vec(426, 102, 494, 140, "blue", "400 N", 488, 126)}
+          ${fbd
+            ? vec(128, 224, 58, 224, "red", "Ax=346 N", 16, 212)
+              + vec(128, 224, 128, 146, "red", "Ay=800 N", 52, 152)
+              + coupleArc(128, 224, false, "")
+              + `<text x="10" y="184" font-size="10.5" font-weight="700" fill="#92400E">MA = 3,90 kN\u00B7m</text>`
+            : ""}
+          ${axes
+            ? axesMini(128, 224)
+              + pivotRing(128, 224, "Tâm \u2211MA", 128, 260)
+              + `<text x="36" y="30" font-size="11" font-weight="700" fill="#0F766E">\u21BA CCW (+)</text>`
+            : ""}
+          ${hints
+            ? vec(426, 102, 502, 102, "amber", "F4x=+346 (CW \u2212)", 452, 86, true)
+              + vec(426, 102, 426, 166, "amber", "F4y=\u2212200", 358, 168, true)
+              + dimLine(518, 102, 518, 224, "h=2,60m", 516, 186, "#D97706")
+              + `<text x="172" y="212" font-size="10.5" font-weight="700" fill="#B45309">60\u00B0 | L=3m</text>
+                 <text x="458" y="138" font-size="10.5" font-weight="700" fill="#B45309">30\u00B0</text>`
+              + dimLine(128, 274, 208, 274, "1,5", 168, 270)
+              + dimLine(208, 274, 276, 274, "2,5", 242, 270)
+              + dimLine(276, 274, 348, 274, "3,5", 312, 270)
+              + dimLine(348, 274, 420, 274, "4,5 m", 384, 270)
+            : ""}
         `;
         break;
       case "3-7":
         body = `
-          <rect x="90" y="185" width="380" height="22" fill="#E2E8F0" stroke="#334E68" stroke-width="1.8"/>
-          ${pinIcon(95, 207, "A")}
-          <circle cx="215" cy="55" r="14" fill="#CBD5E1" stroke="#334E68" stroke-width="2"/><text x="234" y="58" font-size="12" font-weight="700">C</text>
-          <line x1="204" y1="55" x2="204" y2="185" stroke="#1D4ED8" stroke-width="2"/>
-          <line x1="224" y1="65" x2="465" y2="185" stroke="#1D4ED8" stroke-width="2"/>
-          <text x="192" y="176" font-size="11.5" font-weight="700">D</text><text x="468" y="178" font-size="11.5" font-weight="700">B</text>
-          ${vec(340, 207, 340, 272, "blue", "300 lb", 348, 262)}
-          ${coupleArc(465, 196, true, "600 lb\u00B7ft CW")}
-          ${fbd ? vec(204, 185, 204, 115, "red", "T=268", 162, 122) + vec(465, 185, 400, 152, "red", "T=268", 385, 140) + vec(95, 196, 160, 196, "teal", "Ax=214", 125, 178) + vec(95, 207, 95, 268, "teal", "Ay=129", 52, 262) : ""}
+          <rect x="95" y="176" width="370" height="22" fill="#E2E8F0" stroke="#334E68" stroke-width="1.8"/>
+          ${pinIcon(100, 198, "A")}
+          <circle cx="222" cy="54" r="14" fill="#CBD5E1" stroke="#334E68" stroke-width="2"/><text x="241" y="57" font-size="12" font-weight="700">C</text>
+          <line x1="210" y1="54" x2="210" y2="176" stroke="#1D4ED8" stroke-width="2.1"/>
+          <line x1="232" y1="64" x2="460" y2="176" stroke="#1D4ED8" stroke-width="2.1"/>
+          <text x="197" y="168" font-size="11.5" font-weight="700">D</text><text x="470" y="210" font-size="11.5" font-weight="700">B</text>
+          ${vec(340, 198, 340, 250, "blue", "300 lb", 348, 240)}
+          ${coupleArc(460, 187, true, "")}
+          <text x="476" y="160" font-size="10.2" font-weight="700" fill="#92400E">600 lb\u00B7ft CW</text>
+          ${fbd
+            ? vec(210, 176, 210, 108, "red", "T = 268 lb", 218, 120)
+              + vec(460, 176, 396, 144, "red", "T = 268 lb", 380, 132)
+              + vec(100, 187, 162, 187, "teal", "Ax=214", 122, 168)
+              + vec(100, 198, 100, 254, "teal", "Ay=129 (xuống)", 110, 254)
+            : ""}
+          ${axes
+            ? axesMini(100, 187)
+              + pivotRing(100, 187, "Tâm \u2211MA", 150, 226)
+              + `<text x="36" y="30" font-size="11" font-weight="700" fill="#0F766E">\u21BA CCW (+)</text>`
+            : ""}
+          ${hints
+            ? slopeTri(304, 100, 32, 16, "4", "3", "5")
+              + vec(460, 176, 386, 176, "amber", "TBx=\u22120,8T (d=0)", 352, 214, true)
+              + vec(460, 176, 460, 126, "amber", "TBy=+0,6T", 466, 132, true)
+              + dimLine(184, 54, 184, 176, "6 ft", 168, 116, "#627D98")
+              + dimLine(100, 272, 210, 272, "4 ft", 155, 268)
+              + dimLine(210, 272, 340, 272, "4 ft", 275, 268)
+              + dimLine(340, 272, 460, 272, "4 ft", 400, 268)
+              + `<text x="315" y="290" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">Puli nhẵn: cùng lực căng T tại cả D và B</text>`
+            : ""}
         `;
         break;
       case "3-8":
         body = `
-          <line x1="55" y1="115" x2="175" y2="185" stroke="#627D98" stroke-width="3"/>
-          <text x="125" y="176" font-size="11.5" font-weight="700" fill="#486581">Dốc 30\u00B0</text>
-          <path d="M 110 135 L 405 135 L 405 220" fill="none" stroke="#334E68" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="110" cy="135" r="8" fill="#E2E8F0" stroke="#102A43" stroke-width="2"/><text x="90" y="122" font-size="12" font-weight="700">A</text>
+          <line x1="65" y1="112" x2="180" y2="178" stroke="#627D98" stroke-width="3"/>
+          <text x="80" y="168" font-size="11" font-weight="700" fill="#486581">Dốc 30\u00B0</text>
+          <path d="M 120 135 L 405 135 L 405 220" fill="none" stroke="#334E68" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="120" cy="135" r="8" fill="#E2E8F0" stroke="#102A43" stroke-width="2"/><text x="98" y="122" font-size="12" font-weight="700">A</text>
+          <text x="415" y="130" font-size="11.5" font-weight="700" fill="#102A43">C</text>
           ${pinIcon(405, 222, "B")}
-          ${coupleArc(300, 135, false, "800 lb\u00B7ft CCW")}
-          ${vec(440, 60, 405, 135, "blue", "390 lb", 446, 75)}
-          ${fbd ? vec(110, 135, 150, 66, "red", "NA = 105 lb", 156, 72) + vec(405, 222, 470, 222, "teal", "Bx=97,4", 460, 212) + vec(405, 222, 405, 152, "teal", "By=269", 412, 168) : ""}
-          ${hints ? slopeTri(418, 108, 15, -36, "5", "12", "13") : ""}
+          ${coupleArc(292, 135, false, "800 lb\u00B7ft CCW")}
+          ${vec(438, 60, 405, 135, "blue", "390 lb", 446, 58)}
+          ${fbd
+            ? vec(120, 135, 158, 69, "red", "NA = 105 lb", 164, 68)
+              + vec(405, 222, 474, 222, "teal", "Bx=97,4", 440, 208)
+              + vec(405, 222, 405, 154, "teal", "By=269", 416, 154)
+            : ""}
+          ${axes
+            ? axesMini(405, 222)
+              + pivotRing(405, 222, "Tâm \u2211MB", 405, 270)
+              + `<text x="36" y="30" font-size="11" font-weight="700" fill="#0F766E">\u21BA CCW (+)</text>`
+            : ""}
+          ${hints
+            ? slopeTri(422, 96, 15, -36, "5", "12", "13")
+              + vec(120, 135, 180, 135, "amber", "NAx (CW \u2212)", 150, 124, true)
+              + vec(120, 135, 120, 68, "amber", "NAy (CW \u2212)", 50, 72, true)
+              + `<text x="126" y="88" font-size="10.5" font-weight="700" fill="#B45309">30\u00B0</text>`
+              + vec(405, 135, 344, 135, "amber", "Fx=\u2212150 (CCW +)", 280, 156, true)
+              + vec(405, 135, 405, 194, "amber", "Fy=\u2212360 (d=0)", 294, 196, true)
+              + dimLine(120, 260, 405, 260, "12 ft", 262, 256, "#0F766E")
+              + dimLine(518, 135, 518, 222, "3 ft", 538, 182, "#0F766E")
+            : ""}
         `;
         break;
       case "3-9":
         body = `
           <line x1="120" y1="30" x2="120" y2="275" stroke="#627D98" stroke-width="4"/>
-          <line x1="120" y1="245" x2="365" y2="105" stroke="#334E68" stroke-width="8" stroke-linecap="round"/>
-          <line x1="120" y1="45" x2="365" y2="105" stroke="#1D4ED8" stroke-width="2"/>
-          <circle cx="120" cy="245" r="5" fill="#102A43"/><text x="128" y="258" font-size="12" font-weight="700">A</text>
-          <circle cx="268" cy="160" r="4" fill="#102A43"/><text x="274" y="154" font-size="12" font-weight="700">D</text>
-          <circle cx="365" cy="105" r="4" fill="#102A43"/><text x="374" y="106" font-size="12" font-weight="700">B</text>
-          ${vec(268, 160, 268, 240, "blue", "F1 = 800 N", 210, 232)}
-          ${vec(365, 105, 365, 185, "blue", "F2 = 350 N", 372, 178)}
-          ${fbd ? vec(365, 105, 285, 85, "red", "TCB = 782 N", 242, 72) + vec(120, 245, 195, 245, "teal", "Ax=625N", 168, 264) + vec(120, 245, 120, 170, "teal", "Ay=681N", 58, 175) : ""}
-          ${hints ? slopeTri(220, 69, 32, 24, "4", "3", "5") : ""}
+          <line x1="120" y1="226" x2="365" y2="96" stroke="#334E68" stroke-width="8" stroke-linecap="round"/>
+          <line x1="120" y1="38" x2="365" y2="96" stroke="#1D4ED8" stroke-width="2.1"/>
+          <circle cx="120" cy="226" r="5" fill="#102A43"/><text x="102" y="232" font-size="12" font-weight="700">A</text>
+          <circle cx="267" cy="148" r="4" fill="#102A43"/><text x="272" y="140" font-size="12" font-weight="700">D</text>
+          <circle cx="365" cy="96" r="4.5" fill="#102A43"/><text x="373" y="96" font-size="12" font-weight="700">B</text>
+          <text x="102" y="42" font-size="11.5" font-weight="700" fill="#486581">C</text>
+          ${vec(267, 148, 267, 214, "blue", "800 N", 220, 212)}
+          ${vec(365, 96, 365, 168, "blue", "350 N", 373, 166)}
+          ${fbd
+            ? vec(365, 96, 286, 77, "red", "TCB = 782 N", 242, 64)
+              + vec(120, 226, 195, 226, "teal", "Ax=625 N", 142, 245)
+              + vec(120, 226, 120, 152, "teal", "Ay=681 N", 52, 160)
+            : ""}
+          ${axes
+            ? axesMini(120, 226)
+              + pivotRing(120, 226, "Tâm \u2211MA", 68, 246)
+              + `<text x="36" y="30" font-size="11" font-weight="700" fill="#0F766E">\u21BA CCW (+)</text>`
+            : ""}
+          ${hints
+            ? slopeTri(198, 56, 32, 24, "4", "3", "5")
+              + vec(365, 96, 298, 96, "amber", "Tx=\u22120,8T (+)", 220, 108, true)
+              + vec(365, 96, 365, 42, "amber", "Ty=+0,6T (+)", 372, 52, true)
+              + dimLine(120, 268, 267, 268, "xD = 1,30 m", 193, 264)
+              + dimLine(120, 290, 365, 290, "xB = 2,17 m", 242, 286, "#0F766E")
+              + dimLine(448, 96, 448, 226, "yB = 1,25 m", 494, 166, "#0F766E")
+              + `<text x="166" y="216" font-size="11" font-weight="700" fill="#B45309">30\u00B0</text>`
+            : ""}
         `;
         break;
       case "3-10":
         body = `
-          <polyline points="120,85 280,85 375,245" fill="none" stroke="#334E68" stroke-width="10" stroke-linejoin="round"/>
-          ${rollerIcon(120, 88, "A")}
-          ${pinIcon(375, 245, "B")}
-          ${vec(200, 25, 200, 82, "blue", "10 kN", 208, 42)}
-          ${vec(395, 145, 342, 182, "blue", "6 kN (\u22A5 thanh)", 400, 148)}
-          ${fbd ? vec(120, 85, 120, 25, "red", "NA = 8,00 kN", 46, 36) + vec(375, 245, 445, 245, "teal", "Bx=5,20", 436, 235) + vec(375, 245, 375, 180, "teal", "By=5,00", 384, 192) : ""}
-          ${hints ? `<text x="318" y="232" font-size="11.5" font-weight="700" fill="#D97706">60\u00B0 | d=0,4m</text>` : ""}
+          <polyline points="120,92 276,92 366,242" fill="none" stroke="#334E68" stroke-width="9" stroke-linejoin="round"/>
+          ${rollerIcon(120, 95, "A")}
+          ${pinIcon(366, 242, "B")}
+          ${vec(198, 30, 198, 88, "blue", "10 kN", 206, 48)}
+          ${vec(390, 148, 336, 184, "blue", "6 kN (\u22A5 thanh)", 394, 146)}
+          ${fbd
+            ? vec(120, 92, 120, 30, "red", "NA = 8,00 kN", 20, 42)
+              + vec(366, 242, 434, 242, "teal", "Bx=5,20 kN", 436, 234)
+              + vec(366, 242, 366, 178, "teal", "By=5,00 kN", 378, 174)
+            : ""}
+          ${axes
+            ? axesMini(366, 242)
+              + pivotRing(366, 242, "Tâm \u2211MB", 366, 286)
+              + `<text x="470" y="30" font-size="11" font-weight="700" fill="#0F766E">\u21BA CCW (+)</text>`
+            : ""}
+          ${hints
+            ? `<path d="M 329 188 L 322 193 L 327 200" fill="none" stroke="#D97706" stroke-width="1.6"/>
+               ${dimLine(326, 182, 358, 236, "d=0,4m (CCW +)", 280, 212, "#D97706")}
+               ${vec(336, 184, 286, 184, "amber", "F6x=\u22125,20", 232, 180, true)}
+               ${vec(336, 184, 336, 224, "amber", "F6y=\u22123,00", 268, 228, true)}
+               ${dimLine(198, 252, 366, 252, "d10 = 1,2 m (CCW +)", 282, 248)}
+               ${dimLine(120, 278, 366, 278, "dA = 1,8 m (CW \u2212)", 243, 274, "#0F766E")}
+               <text x="314" y="138" font-size="11" font-weight="700" fill="#B45309">60\u00B0</text>`
+            : ""}
         `;
         break;
 
@@ -563,8 +776,22 @@
     return `<svg width="150" height="84" viewBox="0 0 130 86" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
   }
 
+  const layerSupportCache = {};
+  function getSupportedLayers(id) {
+    if (!layerSupportCache[id]) {
+      const base = drawDiagram(id, { showFbd: false, showAxes: false, showHints: false });
+      layerSupportCache[id] = {
+        fbd: drawDiagram(id, { showFbd: true, showAxes: false, showHints: false }) !== base,
+        axes: drawDiagram(id, { showFbd: false, showAxes: true, showHints: false }) !== base,
+        hints: drawDiagram(id, { showFbd: false, showAxes: false, showHints: true }) !== base
+      };
+    }
+    return layerSupportCache[id];
+  }
+
   window.TLU_SVG = {
     renderProblemSvg: drawDiagram,
-    renderSupportSvg: renderSupportSvg
+    renderSupportSvg: renderSupportSvg,
+    getSupportedLayers: getSupportedLayers
   };
 })();

@@ -170,7 +170,7 @@ Khi điểm `M` trượt trên một vật (hệ quy chiếu di động, ví d�
 3. **Cân bằng từng thành phần:**
    - Chiếu lên `Ox`: `-α_AB + 16√3 = 0 ⇒ α_AB = 16√3 = 27,71 rad/s² ≈ 27,7 rad/s²` (**CCW**).
    - Chiếu lên `Oy`: `a_Ay = -√3·(16√3) - 16 = -48 - 16 = -64,0 m/s²` (**`64,0 m/s²` hướng xuống**).
-4. **Kiểm chứng chéo (Đạo hàm ràng buộc hình học):** `x_B² + y_A² = L² ⇒ ẋ_B² + x_B·ẍ_B + ẏ_A² + y_A·ÿ_A = 0 ⇒ 4² + 0 + (-4√3)² + 1·ÿ_A = 0 ⇒ ÿ_A = -64,0 m/s²`.
+4. **Kiểm chứng chéo (Đạo hàm ràng buộc hình học):** `x_B² + y_A² = L² ⇒ v_Bx² + x_B·a_Bx + v_Ay² + y_A·a_Ay = 0 ⇒ 4² + 0 + (-4√3)² + 1·a_Ay = 0 ⇒ a_Ay = -64,0 m/s²`.
 
 ---
 

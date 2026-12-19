@@ -27,11 +27,11 @@
 ### 1.2. Chuyển động cong trong Hệ tọa độ Đề-các `(x, y, z)`
 - **Véctơ vị trí, vận tốc, gia tốc:**
   - **r** = `x·i + y·j + z·k`
-  - **v** = `ẋ·i + ẏ·j + ż·k`
-  - **a** = `ẍ·i + ÿ·j + z̈·k`
+  - **v** = `(dx/dt)·i + (dy/dt)·j + (dz/dt)·k`
+  - **a** = `(d²x/dt²)·i + (d²y/dt²)·j + (d²z/dt²)·k`
 - **Khi quỹ đạo cho dạng hàm `y = f(x)` hoặc `F(x,y) = 0`:** Dùng quy tắc đạo hàm hàm hợp (Chain Rule) theo thời gian `t`:
-  - `d[f(x)]/dt = f'(x)·ẋ`
-  - `d[g(y)]/dt = g'(y)·ẏ`
+  - `d[f(x)]/dt = f'(x)·(dx/dt)`
+  - `d[g(y)]/dt = g'(y)·(dy/dt)`
 - **Chuyển động ném xiên (Bỏ qua sức cản không khí):**
   - Phương ngang (`a_x = 0`): `x = x₀ + (v₀·cos(θ))·t`
   - Phương đứng (`a_y = -g`, với `g = 9,81 m/s²` hoặc `32,2 ft/s²`):
@@ -45,7 +45,7 @@ Khi chất điểm đi trên đường cong có bán kính cong `ρ` tại đi�
   2. **Trục pháp tuyến `+n`:** Vuông góc với `+t` và **luôn hướng vào phần lõm của đường cong (về tâm cong `O'`)**.
 - **Công thức thành phần:**
   - **v** = `v · u_t`, **a** = `a_t · u_t + a_n · u_n`
-  - `a_t = v̇ = dv/dt` *(tốc độ tăng độ lớn vận tốc)*
+  - `a_t = dv/dt` *(tốc độ tăng độ lớn vận tốc)*
   - `a_n = v² / ρ ≥ 0`
   - `a = √(a_t² + a_n²)`
 - Nếu biết góc `θ` giữa **a** và trục `+t`: `a_t = a·cos(θ)`, `a_n = a·sin(θ) ⇒ ρ = v² / a_n`.
@@ -116,15 +116,15 @@ Khi chất điểm đi trên đường cong có bán kính cong `ρ` tại đi�
 ### Bài C5-5
 **Đề bài:** Tên lửa từ độ cao `40 m` đi vào quỹ đạo parabol `(y - 40)² = 160x (m)`. Thành phần vận tốc đứng không đổi `v_y = 180 m/s`. Xác định độ lớn vận tốc và gia tốc tên lửa khi đạt độ cao `y = 80 m`.
 
-1. **Nhận dạng:** Cho phương trình quỹ đạo liên hệ `(x, y)` và `v_y = ẏ = 180 m/s = hằng số ⇒ a_y = ÿ = 0`. Dùng đạo hàm hai vế phương trình quỹ đạo theo `t`.
+1. **Nhận dạng:** Cho phương trình quỹ đạo liên hệ `(x, y)` và `v_y = dy/dt = 180 m/s = hằng số ⇒ a_y = d²y/dt² = 0`. Dùng đạo hàm hai vế phương trình quỹ đạo theo `t`.
 2. **Đạo hàm bậc 1 (Tìm `v_x`):**
-   - `d[(y - 40)²]/dt = d(160x)/dt ⇒ 2(y - 40)·ẏ = 160·ẋ ⇒ v_x = (y - 40)·v_y / 80`
+   - `d[(y - 40)²]/dt = d(160x)/dt ⇒ 2(y - 40)·v_y = 160·v_x ⇒ v_x = (y - 40)·v_y / 80`
    - Tại `y = 80 m`:
      `v_x = (80 - 40) × 180 / 80 = 90,0 m/s`
      `v = √(v_x² + v_y²) = √(90² + 180²) = 90√5 = 201,25 m/s ≈ 201 m/s`
 3. **Đạo hàm bậc 2 (Tìm `a_x`):**
-   - Đạo hàm tiếp `v_x = (1/80)(y - 40)·v_y` theo `t` (chú ý `a_y = v̇_y = 0`):
-     `a_x = (1/80)·[ẏ·v_y + (y - 40)·a_y] = v_y² / 80 = 180² / 80 = 405 m/s²`
+   - Đạo hàm tiếp `v_x = (1/80)(y - 40)·v_y` theo `t` (chú ý `a_y = dv_y/dt = 0`):
+     `a_x = (1/80)·[v_y·v_y + (y - 40)·a_y] = v_y² / 80 = 180² / 80 = 405 m/s²`
    - Vì `a_y = 0`: `a = √(a_x² + a_y²) = 405 m/s²`
 4. **Đáp số:** `v = 201 m/s`; `a = 405 m/s²`.
 
@@ -154,11 +154,11 @@ Khi chất điểm đi trên đường cong có bán kính cong `ρ` tại đi�
    - Trục `+n` vuông góc với `+t`, hướng sang phải vào tâm cong của cung tròn quỹ đạo.
    - Trên hình vẽ, **a** = `70 ft/s²` nằm giữa `+t` và `+n`, tạo với `+t` góc `60°`.
 2. **Chiếu `a` lên `(t, n)`:**
-   - Tốc độ tăng của vận tốc (gia tốc tiếp tuyến): `a_t = v̇ = 70·cos(60°) = 35,0 ft/s²`
+   - Tốc độ tăng của vận tốc (gia tốc tiếp tuyến): `a_t = dv/dt = 70·cos(60°) = 35,0 ft/s²`
    - Gia tốc pháp tuyến: `a_n = 70·sin(60°) = 60,622 ft/s²`
 3. **Tính bán kính cong `ρ`:**
    - `a_n = v² / ρ ⇒ ρ = v² / a_n = 400² / 60,622 = 2639,3 ft ≈ 2640 ft`
-4. **Đáp số:** `v̇ = 35,0 ft/s²`; `ρ = 2640 ft`.
+4. **Đáp số:** `a_t = dv/dt = 35,0 ft/s²`; `ρ = 2640 ft`.
 
 ---
 
@@ -170,10 +170,10 @@ Khi chất điểm đi trên đường cong có bán kính cong `ρ` tại đi�
    - `+n` hướng vuông góc vào tâm đường ray cong.
    - Véctơ **a** = `14 m/s²` hướng về phía trước-trong, hợp với `+t` góc `75°`.
 2. **Tính toán:**
-   - `a_t = v̇ = 14·cos(75°) = 3,6235 m/s² ≈ 3,62 m/s²`
+   - `a_t = dv/dt = 14·cos(75°) = 3,6235 m/s² ≈ 3,62 m/s²`
    - `a_n = 14·sin(75°) = 13,5230 m/s²`
    - `ρ = v² / a_n = 20² / 13,5230 = 29,579 m ≈ 29,6 m`
-3. **Đáp số:** `v̇ = 3,62 m/s²`; `ρ = 29,6 m`.
+3. **Đáp số:** `a_t = dv/dt = 3,62 m/s²`; `ρ = 29,6 m`.
 
 ---
 

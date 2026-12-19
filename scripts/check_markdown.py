@@ -27,6 +27,9 @@ FORBIDDEN_TOKENS = [
     r"\theta",
     r"\omega",
     r"\rho",
+    "\u0307",
+    "\u0308",
+    "\u20d7",
 ]
 
 
@@ -65,21 +68,62 @@ def check_file(path: str) -> list[str]:
     return errors
 
 
+def check_standard_chapter(path: str, expected_count: int) -> list[str]:
+    import re
+
+    errors: list[str] = []
+    name = os.path.basename(path)
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+
+    probs = re.split(r"(?m)^### Bài ", text)[1:]
+    if len(probs) != expected_count:
+        errors.append(f"{name}: số bài {len(probs)} != {expected_count}")
+        return errors
+
+    for pr in probs:
+        head = pr.splitlines()[0].strip()
+        if "**Đề bài:**" not in pr:
+            errors.append(f"{name} ({head}): thiếu **Đề bài:**")
+        for step_num in range(1, 6):
+            if f"Bước {step_num}" not in pr:
+                errors.append(f"{name} ({head}): thiếu Bước {step_num}")
+        if "| :---" not in pr:
+            errors.append(f"{name} ({head}): thiếu bảng phân tích lực")
+        explain_cnt = pr.count("**Giải thích Vì sao:**")
+        if explain_cnt < 5:
+            errors.append(f"{name} ({head}): chỉ có {explain_cnt}/5 mục **Giải thích Vì sao:**")
+        if "**Đáp số:**" not in pr:
+            errors.append(f"{name} ({head}): thiếu **Đáp số:**")
+        if "**Bẫy cần tránh:**" not in pr:
+            errors.append(f"{name} ({head}): thiếu **Bẫy cần tránh:**")
+
+    return errors
+
+
 def main() -> None:
     md_files = sorted(
         glob.glob(os.path.join(ROOT, "**", "*.md"), recursive=True)
     )
-    assert len(md_files) == 8, f"Expected 8 md files, got {len(md_files)}: {md_files}"
+    assert len(md_files) >= 9, f"Expected >= 9 md files, got {len(md_files)}: {md_files}"
 
     all_errors: list[str] = []
     for path in md_files:
         all_errors.extend(check_file(path))
+
+    standard_chapters = [
+        (os.path.join(ROOT, "notes", "chuong-03.md"), 10),
+    ]
+    for chap_path, exp_cnt in standard_chapters:
+        all_errors.extend(check_standard_chapter(chap_path, exp_cnt))
 
     if all_errors:
         for err in all_errors:
             print("ERROR:", err)
         raise SystemExit(1)
 
+    for chap_path, exp_cnt in standard_chapters:
+        print(f"STANDARD_CHAPTER_OK: {os.path.basename(chap_path)} ({exp_cnt}/{exp_cnt})")
     print(f"Checked {len(md_files)} markdown files:")
     for path in md_files:
         print(f"  OK: {path}")
