@@ -185,8 +185,8 @@
         body = `
           <line x1="110" y1="150" x2="450" y2="150" stroke="#CBD5E1" stroke-dasharray="4 3"/>
           <line x1="280" y1="30" x2="280" y2="275" stroke="#CBD5E1" stroke-dasharray="4 3"/>
-          <line x1="280" y1="70" x2="440" y2="162" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="5 3"/>
-          <text x="444" y="168" font-size="12" font-weight="700" fill="#1D4ED8">trục u (30\u00B0 ngang)</text>
+          <line x1="280" y1="70" x2="425" y2="154" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <text x="415" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">trục u (30\u00B0 ngang)</text>
           <line x1="280" y1="70" x2="140" y2="210" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="5 3"/>
           <text x="80" y="220" font-size="12" font-weight="700" fill="#0F766E">trục v (45\u00B0 đứng)</text>
           ${vec(280, 70, 280, 240, "red", "F = 600 N", 290, 232)}
@@ -224,17 +224,21 @@
           ${vec(270, 145, 190, 65, "blue", "F1 = 60 lb", 130, 62)}
           ${vec(270, 145, 165, 205, "blue", "F2 = 70 lb", 100, 215)}
           ${vec(270, 145, 270, 255, "blue", "F3 = 50 lb", 278, 252)}
-          ${hints ? slopeTri(220, 95, -22, 0, "1", "1", "\u221A2") + `<text x="242" y="190" font-size="11" fill="#334E68">60\u00B0</text>` : ""}
+          ${hints ? `<polygon points="234,109 208,109 208,83" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+                     <text x="221" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">1</text>
+                     <text x="199" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">1</text>
+                     <text x="228" y="88" font-size="10.5" font-weight="700" fill="#92400E">\u221A2</text>
+                     <text x="242" y="190" font-size="11" fill="#334E68">60\u00B0</text>` : ""}
           ${fbd ? vec(270, 145, 155, 192, "red", "FR = 111 lb (202\u00B0)", 88, 178) : ""}
         `;
         break;
       case "2-4":
         body = `
           ${axes ? axesBase(250, 175) : `<line x1="90" y1="175" x2="440" y2="175" stroke="#CBD5E1"/><line x1="250" y1="25" x2="250" y2="260" stroke="#CBD5E1"/>`}
-          <line x1="250" y1="175" x2="420" y2="77" stroke="#0F766E" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-teal)"/>
-          <text x="424" y="76" font-size="12" font-weight="700" fill="#0F766E">trục x' (30\u00B0 với +x)</text>
+          <line x1="250" y1="175" x2="410" y2="83" stroke="#0F766E" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-teal)"/>
+          <text x="418" y="76" font-size="11.5" font-weight="700" fill="#0F766E">trục x' (30\u00B0)</text>
           ${vec(250, 175, 405, 118, "blue", "F1 = 300 N", 408, 124)}
-          ${vec(250, 175, 250, 50, "blue", "F2 = 200 N", 258, 55)}
+          ${vec(250, 175, 250, 50, "blue", "F2 = 200 N", 168, 56)}
           ${vec(250, 175, 115, 119, "blue", "F3 = 180 N", 55, 114)}
           ${hints ? slopeTri(185, 148, -36, -15, "12", "5", "13") + `<text x="262" y="122" font-size="11" fill="#0F766E">60\u00B0</text><text x="342" y="124" font-size="11" fill="#D97706">\u03B8=10\u00B0</text>` : ""}
           ${fbd ? vec(250, 175, 295, 48, "red", "FR = 389 N (\u03C6x' = 42,7\u00B0)", 305, 44) : ""}
@@ -292,12 +296,17 @@
       case "2-9":
         body = `
           <rect x="75" y="115" width="320" height="70" fill="#E2E8F0" stroke="#334E68" stroke-width="1.8"/>
-          ${vec(330, 115, 250, 115, "blue", "200 lb", 275, 102)}
+          ${vec(330, 115, 250, 115, "blue", "200 lb", 274, 102)}
           ${vec(160, 185, 240, 185, "blue", "200 lb", 190, 204)}
-          ${vec(395, 115, 455, 80, "red", "-F (30\u00B0)", 458, 78)}
-          ${vec(395, 185, 455, 150, "red", "F = 139 lb", 458, 155)}
-          ${hints ? `<text x="112" y="154" font-size="11.5" fill="#486581">d1 = 1,5 ft</text><text x="340" y="154" font-size="11.5" fill="#486581">d2 = 1,25 ft</text>` : ""}
-          ${fbd ? coupleArc(280, 150, false, "M_R = 450 lb\u00B7ft CCW") : ""}
+          <line x1="335" y1="115" x2="395" y2="115" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="395" y1="185" x2="455" y2="185" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+          ${vec(395, 115, 335, 80, "red", "\u2212F = 139 lb", 268, 72)}
+          ${vec(395, 185, 455, 220, "red", "F = 139 lb", 442, 242)}
+          ${hints ? `<text x="344" y="109" font-size="10.5" font-weight="700" fill="#92400E">30\u00B0</text>
+                     <text x="430" y="198" font-size="10.5" font-weight="700" fill="#92400E">30\u00B0</text>
+                     <text x="98" y="154" font-size="11.2" fill="#486581">d1 = 1,5 ft</text>
+                     <text x="322" y="154" font-size="11.2" fill="#486581">d2 = 1,25 ft</text>` : ""}
+          ${fbd ? coupleArc(236, 150, false, "MR = 450 lb\u00B7ft CCW") : ""}
         `;
         break;
       case "2-10":
@@ -382,7 +391,7 @@
                <path d="M 244 178 A 26 26 0 0 1 255 157" fill="none" stroke="#D97706" stroke-width="1.4"/>
                <text x="220" y="167" font-size="11" font-weight="700" fill="#B45309">60\u00B0</text>
                ${slopeTri(266, 70, 32, -18, "4", "3", "5")}
-               <text x="270" y="291" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">W = 30 \u00D7 9,81 = 294,3 N \u21D2 T_AF = 294 N</text>`
+               <text x="270" y="291" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">W = 30 \u00D7 9,81 = 294,3 N \u21D2 TAF = 294 N</text>`
             : ""}
         `;
         break;
@@ -493,9 +502,9 @@
               + `<text x="36" y="30" font-size="11" font-weight="700" fill="#0F766E">\u21BA CCW (+)</text>`
             : ""}
           ${hints
-            ? vec(426, 102, 502, 102, "amber", "F4x=+346 (CW \u2212)", 452, 86, true)
+            ? vec(426, 102, 502, 102, "amber", "F4x=+346 (CW \u2212)", 424, 82, true)
               + vec(426, 102, 426, 166, "amber", "F4y=\u2212200", 358, 168, true)
-              + dimLine(518, 102, 518, 224, "h=2,60m", 516, 186, "#D97706")
+              + dimLine(514, 102, 514, 224, "h=2,60m", 514, 186, "#D97706")
               + `<text x="172" y="212" font-size="10.5" font-weight="700" fill="#B45309">60\u00B0 | L=3m</text>
                  <text x="458" y="138" font-size="10.5" font-weight="700" fill="#B45309">30\u00B0</text>`
               + dimLine(128, 274, 208, 274, "1,5", 168, 270)
@@ -670,7 +679,7 @@
           <rect x="420" y="45" width="24" height="200" fill="#CBD5E1" stroke="#334E68" stroke-width="1.5"/>
           <circle cx="110" cy="215" r="5" fill="#102A43"/><text x="72" y="218" font-size="11.5">C(0,3)</text>
           <path d="M 110 215 Q 260 65 420 118" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="5 3"/>
-          <circle cx="420" cy="118" r="5" fill="#0F766E"/><text x="348" y="110" font-size="12" font-weight="700" fill="#0F766E">h = 12,9 ft</text>
+          <circle cx="420" cy="118" r="5" fill="#0F766E"/><text x="452" y="122" font-size="12" font-weight="700" fill="#0F766E">h = 12,9 ft</text>
           ${vec(110, 215, 190, 148, "blue", "vC=48 ft/s (40\u00B0)", 135, 138)}
           ${hints ? `<text x="245" y="264" font-size="11.5" font-weight="700" fill="#D97706">x = 15 ft | Dùng g = 32,2 ft/s\u00B2</text>` : ""}
         `;
@@ -749,7 +758,7 @@
                     <circle cx="328" cy="125" r="5.5" fill="#0F766E"/>
                     <text x="336" y="122" font-size="12.5" font-weight="700" fill="#0F766E">Tâm I (\u221A3, 1)</text>` : ""}
           ${fbd ? vec(120, 125, 120, 215, "red", id === "6-4" ? "vA=6,93" : "aA=64,0", 56, 200) : ""}
-          ${hints ? `<text x="255" y="236" font-size="11.5" font-weight="700" fill="#D97706">30\u00B0 | L = 2 m</text>` : ""}
+          ${hints ? `<text x="208" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#D97706">L = 2 m</text><text x="268" y="239" font-size="11" font-weight="700" fill="#D97706">30\u00B0</text>` : ""}
         `;
         break;
       case "6-5":
@@ -789,8 +798,8 @@
           <circle cx="260" cy="150" r="5" fill="#102A43"/><text x="242" y="145" font-size="12" font-weight="700">O</text>
           <circle cx="345" cy="150" r="8" fill="#DC2626"/><text x="342" y="175" font-size="12" font-weight="700" fill="#DC2626">P (r=0,4m)</text>
           ${coupleArc(260, 150, true, "\u03C9 = 5 CW")}
-          ${vec(337, 150, 275, 150, "blue", "vr = 2 m/s (vào O)", 272, 134)}
-          ${fbd ? vec(345, 150, 345, 55, "amber", "aC = +20,0 j (xoay CW 90\u00B0)", 352, 76) + vec(345, 150, 345, 225, "teal", "ve = -2,00 j", 352, 222) : ""}
+          ${vec(337, 150, 275, 150, "blue", "vr = 2 m/s (vào O)", 218, 192)}
+          ${fbd ? vec(345, 150, 345, 55, "amber", "aC = +20,0 j", 354, 68) + `<text x="354" y="84" font-size="10.5" font-weight="700" fill="#92400E">(xoay CW 90\u00B0)</text>` + vec(345, 150, 345, 225, "teal", "ve = -2,00 j", 354, 222) : ""}
           ${axes ? `<text x="382" y="154" font-size="12" font-weight="700" fill="#486581">+er (i)</text>` : ""}
         `;
         break;
@@ -801,17 +810,126 @@
     return `<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ kỹ thuật bài ${id}">${DEFS}${body}</svg>`;
   }
 
-  function renderSupportSvg(type) {
-    const map = {
-      cable: `<line x1="20" y1="65" x2="70" y2="25" stroke="#334E68" stroke-width="2.5"/><line x1="70" y1="25" x2="105" y2="12" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 2"/><text x="95" y="45" font-size="11" font-weight="700" fill="#1D4ED8">T (1 ẩn)</text>`,
-      link: `<line x1="25" y1="65" x2="95" y2="25" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round"/><circle cx="25" cy="65" r="4" fill="#FFF" stroke="#102A43" stroke-width="1.5"/><circle cx="95" cy="25" r="4" fill="#FFF" stroke="#102A43" stroke-width="1.5"/><text x="72" y="65" font-size="11" font-weight="700" fill="#1D4ED8">F (1 ẩn)</text>`,
-      roller: `<circle cx="60" cy="52" r="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/><line x1="25" y1="66" x2="95" y2="66" stroke="#334E68" stroke-width="2.5"/><text x="60" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">N \u22A5 mặt (1 ẩn)</text>`,
-      pin: `<polygon points="60,28 45,58 75,58" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/><line x1="35" y1="58" x2="85" y2="58" stroke="#334E68" stroke-width="2.5"/><circle cx="60" cy="28" r="4" fill="#FFF" stroke="#102A43" stroke-width="1.5"/><text x="60" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">Fx, Fy (2 ẩn)</text>`,
-      fixed2d: `<rect x="25" y="18" width="14" height="54" fill="#94A3B8"/><rect x="39" y="37" width="60" height="16" fill="#CBD5E1" stroke="#334E68" stroke-width="1.5"/><text x="68" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#D97706">Fx, Fy, M (3 ẩn)</text>`,
-      fixed3d: `<rect x="22" y="16" width="18" height="58" fill="#64748B"/><rect x="40" y="36" width="62" height="18" fill="#CBD5E1" stroke="#102A43" stroke-width="1.5"/><text x="68" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">3 F + 3 M (6 ẩn)</text>`
+  function renderSupportSvg(type, hideAnswer = false) {
+    const h = Boolean(hideAnswer);
+    const arrowDefs = `<defs>
+      <marker id="sa-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#1D4ED8"/></marker>
+      <marker id="sa-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#DC2626"/></marker>
+      <marker id="sa-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="#D97706"/></marker>
+    </defs>`;
+    const rArr = (x1, y1, x2, y2, m = "sa-r", c = "#DC2626") =>
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.8" marker-end="url(#${m})"/>`;
+    const mArc = (cx, cy, r = 10, c = "#D97706") =>
+      `<path d="M ${cx + r} ${cy - 3} A ${r} ${r} 0 1 0 ${cx - r + 1} ${cy + 5}" fill="none" stroke="${c}" stroke-width="1.7" marker-end="url(#sa-a)"/>`;
+    const lbl = (x, y, txt, c = "#1D4ED8", anchor = "middle") =>
+      `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="9.5" font-weight="700" fill="${c}">${txt}</text>`;
+    const hatch = (x1, y, x2) => {
+      let s = `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#334E68" stroke-width="2"/>`;
+      for (let x = x1 + 4; x < x2; x += 8) s += `<line x1="${x}" y1="${y}" x2="${x - 5}" y2="${y + 6}" stroke="#64748B" stroke-width="1.1"/>`;
+      return s;
     };
-    const inner = map[type] || `<rect x="28" y="24" width="64" height="40" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/><text x="60" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">${type.toUpperCase()}</text>`;
-    return `<svg width="150" height="84" viewBox="0 0 130 86" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+    const hatchV = (x, y1, y2) => {
+      let s = `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#334E68" stroke-width="2"/>`;
+      for (let y = y1 + 4; y < y2; y += 8) s += `<line x1="${x}" y1="${y}" x2="${x - 6}" y2="${y + 5}" stroke="#64748B" stroke-width="1.1"/>`;
+      return s;
+    };
+
+    const map = {
+      cable: () =>
+        `<rect x="14" y="18" width="12" height="46" fill="#94A3B8"/>${hatchV(26, 18, 64)}`
+        + `<line x1="26" y1="30" x2="72" y2="52" stroke="#1D4ED8" stroke-width="2.4"/>`
+        + `<circle cx="72" cy="52" r="5" fill="#DBEAFE" stroke="#102A43" stroke-width="1.6"/>`
+        + (h ? "" : rArr(72, 52, 38, 36, "sa-r") + lbl(72, 76, "T (1 ẩn)", "#1D4ED8")),
+      link: () =>
+        `<rect x="18" y="60" width="24" height="6" fill="#94A3B8"/>`
+        + `<line x1="30" y1="60" x2="88" y2="26" stroke="#1D4ED8" stroke-width="5.5" stroke-linecap="round"/>`
+        + `<circle cx="30" cy="60" r="4" fill="#FFF" stroke="#102A43" stroke-width="1.5"/>`
+        + `<circle cx="88" cy="26" r="4" fill="#FFF" stroke="#102A43" stroke-width="1.5"/>`
+        + (h ? "" : rArr(88, 26, 112, 12, "sa-r") + lbl(76, 76, "F dọc thanh (1 ẩn)", "#1D4ED8")),
+      roller: () =>
+        `${hatch(26, 62, 104)}`
+        + `<polygon points="65,30 50,48 80,48" fill="#E2E8F0" stroke="#334E68" stroke-width="1.6"/>`
+        + `<circle cx="57" cy="55" r="5.5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>`
+        + `<circle cx="73" cy="55" r="5.5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>`
+        + `<circle cx="65" cy="30" r="3.2" fill="#FFF" stroke="#102A43" stroke-width="1.5"/>`
+        + (h ? "" : rArr(65, 30, 65, 11, "sa-r") + lbl(65, 80, "N \u22A5 mặt (1 ẩn)", "#1D4ED8")),
+      slot: () =>
+        `<path d="M 28 60 L 82 22 L 92 36 L 38 74 Z" fill="#E2E8F0" stroke="#334E68" stroke-width="1.6"/>`
+        + `<line x1="36" y1="64" x2="84" y2="30" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>`
+        + `<circle cx="60" cy="47" r="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>`
+        + (h ? "" : rArr(60, 47, 42, 22, "sa-r") + lbl(88, 76, "N \u22A5 rãnh (1 ẩn)", "#1D4ED8")),
+      rocker: () =>
+        `${hatch(28, 62, 102)}`
+        + `<path d="M 48 48 A 18 18 0 0 0 82 48 L 65 28 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>`
+        + `<circle cx="65" cy="28" r="3.2" fill="#FFF" stroke="#102A43" stroke-width="1.5"/>`
+        + (h ? "" : rArr(65, 28, 65, 10, "sa-r") + lbl(65, 80, "N \u22A5 mặt (1 ẩn)", "#1D4ED8")),
+      smooth: () =>
+        `${hatch(24, 60, 106)}`
+        + `<rect x="44" y="28" width="42" height="32" rx="4" fill="#CBD5E1" stroke="#334E68" stroke-width="1.8"/>`
+        + `<circle cx="65" cy="57" r="2.2" fill="#DC2626"/>`
+        + (h ? "" : rArr(65, 57, 65, 12, "sa-r") + lbl(65, 80, "N \u22A5 sàn (1 ẩn)", "#1D4ED8")),
+      collar: () =>
+        `<line x1="22" y1="62" x2="108" y2="24" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>`
+        + `<rect x="52" y="34" width="24" height="18" rx="3" transform="rotate(-24 64 43)" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>`
+        + `<circle cx="64" cy="43" r="3.2" fill="#FFF" stroke="#102A43" stroke-width="1.5"/>`
+        + (h ? "" : rArr(64, 43, 50, 14, "sa-r") + lbl(72, 78, "N \u22A5 thanh (1 ẩn)", "#1D4ED8")),
+      pin: () =>
+        `${hatch(32, 60, 98)}`
+        + `<polygon points="65,28 48,60 82,60" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>`
+        + `<circle cx="65" cy="28" r="3.8" fill="#FFF" stroke="#102A43" stroke-width="1.5"/>`
+        + (h ? "" : rArr(65, 28, 92, 28, "sa-r") + rArr(65, 28, 65, 8, "sa-r") + lbl(65, 80, "Fx, Fy (2 ẩn)", "#1D4ED8")),
+      fixedcollar: () =>
+        `<line x1="22" y1="62" x2="108" y2="24" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>`
+        + `<rect x="52" y="33" width="24" height="20" rx="2" transform="rotate(-24 64 43)" fill="#FDE68A" stroke="#D97706" stroke-width="1.8"/>`
+        + `<line x1="64" y1="43" x2="88" y2="62" stroke="#102A43" stroke-width="3.5" stroke-linecap="round"/>`
+        + (h ? "" : rArr(64, 43, 52, 16, "sa-r") + mArc(64, 43, 14) + lbl(64, 80, "N, M (2 ẩn)", "#D97706")),
+      fixed2d: () =>
+        `<rect x="18" y="16" width="14" height="50" fill="#94A3B8"/>${hatchV(32, 16, 66)}`
+        + `<rect x="32" y="33" width="60" height="16" fill="#CBD5E1" stroke="#334E68" stroke-width="1.6"/>`
+        + (h ? "" : rArr(32, 41, 58, 41, "sa-b", "#1D4ED8") + rArr(32, 41, 32, 14, "sa-r") + mArc(46, 41, 13) + lbl(70, 78, "Fx, Fy, M (3 ẩn)", "#D97706")),
+      ball: () =>
+        `<ellipse cx="65" cy="54" rx="24" ry="8" fill="#CBD5E1" stroke="#334E68" stroke-width="1.5"/>`
+        + `<path d="M 46 52 A 19 19 0 0 1 84 52" fill="#E2E8F0" stroke="#334E68" stroke-width="1.6"/>`
+        + `<circle cx="65" cy="40" r="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>`
+        + `<line x1="65" y1="30" x2="65" y2="16" stroke="#102A43" stroke-width="3.5"/>`
+        + (h ? "" : rArr(65, 40, 96, 40, "sa-r") + rArr(65, 40, 65, 10, "sa-r") + rArr(65, 40, 42, 54, "sa-b", "#1D4ED8") + lbl(65, 79, "Fx, Fy, Fz (3 ẩn)", "#1D4ED8")),
+      journal: () =>
+        `<ellipse cx="64" cy="40" rx="22" ry="18" fill="#E2E8F0" stroke="#334E68" stroke-width="1.8"/>`
+        + `<rect x="24" y="31" width="80" height="18" fill="#CBD5E1" stroke="#334E68" stroke-width="1.5"/>`
+        + `<ellipse cx="64" cy="40" rx="11" ry="9" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>`
+        + (h ? "" : rArr(64, 40, 64, 10, "sa-r") + rArr(64, 40, 94, 24, "sa-r") + mArc(64, 40, 15) + lbl(65, 79, "2 F + 2 M (4 ẩn)", "#D97706")),
+      squarejournal: () =>
+        `<ellipse cx="64" cy="40" rx="22" ry="18" fill="#E2E8F0" stroke="#334E68" stroke-width="1.8"/>`
+        + `<rect x="24" y="30" width="80" height="20" fill="#CBD5E1" stroke="#334E68" stroke-width="1.5"/>`
+        + `<rect x="53" y="29" width="22" height="22" fill="#FDE68A" stroke="#D97706" stroke-width="1.8"/>`
+        + (h ? "" : rArr(64, 40, 64, 10, "sa-r") + mArc(64, 40, 16) + lbl(65, 79, "2 F + 3 M (5 ẩn)", "#B91C1C")),
+      thrust: () =>
+        `<rect x="44" y="20" width="40" height="40" rx="4" fill="#E2E8F0" stroke="#334E68" stroke-width="1.8"/>`
+        + `<rect x="20" y="31" width="86" height="18" fill="#CBD5E1" stroke="#334E68" stroke-width="1.5"/>`
+        + `<rect x="38" y="26" width="8" height="28" fill="#1D4ED8"/>`
+        + `<rect x="82" y="26" width="8" height="28" fill="#1D4ED8"/>`
+        + (h ? "" : rArr(64, 40, 64, 10, "sa-r") + rArr(64, 40, 100, 40, "sa-r") + mArc(64, 40, 15) + lbl(65, 79, "3 F + 2 M (5 ẩn)", "#B91C1C")),
+      pin3d: () =>
+        `<path d="M 38 56 L 38 28 Q 64 16 90 28 L 90 56 Z" fill="#E2E8F0" stroke="#334E68" stroke-width="1.6"/>`
+        + `<rect x="26" y="36" width="76" height="10" rx="5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>`
+        + `<circle cx="38" cy="41" r="4" fill="#FFF" stroke="#102A43" stroke-width="1.4"/>`
+        + `<circle cx="90" cy="41" r="4" fill="#FFF" stroke="#102A43" stroke-width="1.4"/>`
+        + (h ? "" : rArr(64, 41, 64, 10, "sa-r") + rArr(64, 41, 100, 41, "sa-r") + mArc(64, 41, 14) + lbl(65, 79, "3 F + 2 M (5 ẩn)", "#B91C1C")),
+      hinge3d: () =>
+        `<rect x="30" y="24" width="26" height="34" fill="#CBD5E1" stroke="#334E68" stroke-width="1.6"/>`
+        + `<rect x="74" y="24" width="26" height="34" fill="#E2E8F0" stroke="#334E68" stroke-width="1.6"/>`
+        + `<rect x="56" y="22" width="18" height="38" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>`
+        + `<line x1="56" y1="34" x2="74" y2="34" stroke="#1D4ED8" stroke-width="1.5"/>`
+        + `<line x1="56" y1="48" x2="74" y2="48" stroke="#1D4ED8" stroke-width="1.5"/>`
+        + (h ? "" : rArr(65, 41, 65, 10, "sa-r") + mArc(65, 41, 16) + lbl(65, 79, "3 F + 2 M (5 ẩn)", "#B91C1C")),
+      fixed3d: () =>
+        `<rect x="18" y="16" width="18" height="50" fill="#64748B"/>${hatchV(36, 16, 66)}`
+        + `<polygon points="36,30 88,24 102,34 102,52 50,58 36,48" fill="#CBD5E1" stroke="#102A43" stroke-width="1.6"/>`
+        + (h ? "" : rArr(36, 40, 62, 40, "sa-b", "#1D4ED8") + rArr(36, 40, 36, 12, "sa-r") + mArc(48, 40, 13) + lbl(68, 79, "3 F + 3 M (6 ẩn)", "#B91C1C"))
+    };
+    const fn = map[type];
+    const inner = fn ? fn() : `<rect x="28" y="24" width="64" height="40" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>`;
+    return `<svg width="150" height="84" viewBox="0 0 130 86" xmlns="http://www.w3.org/2000/svg">${arrowDefs}${inner}</svg>`;
   }
 
   function renderStepSvg(svgId) {

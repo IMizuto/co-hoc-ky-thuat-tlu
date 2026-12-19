@@ -115,6 +115,8 @@ def main() -> None:
         (os.path.join(ROOT, "notes", "chuong-01.md"), 5),
         (os.path.join(ROOT, "notes", "chuong-02.md"), 10),
         (os.path.join(ROOT, "notes", "chuong-03.md"), 10),
+        (os.path.join(ROOT, "notes", "chuong-05.md"), 9),
+        (os.path.join(ROOT, "notes", "chuong-06.md"), 8),
     ]
     for chap_path, exp_cnt in standard_chapters:
         all_errors.extend(check_standard_chapter(chap_path, exp_cnt))

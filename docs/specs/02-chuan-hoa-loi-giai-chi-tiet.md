@@ -27,7 +27,11 @@ Mỗi bài tập được trình bày theo **5 bước chuẩn TLU × 2 lớp**:
 - [x] **Bước 2.4:** Đồng bộ 10 bài Chương 2 vào `notes/chuong-02.md` + bật `check_standard_chapter` cho `chuong-02.md` + nghiệm thu toàn bộ Đợt 2.
 
 ### Đợt 3 — Nhân rộng Chương 5 & Chương 6 (17 bài)
-- [ ] Chuẩn hóa 5 bước × 2 lớp cho Ch. 5 (`C5-1` → `C5-9`) và Ch. 6 (`6-1` → `6-8`) trên Web & Markdown; chuẩn hóa `<sub>` cho 10 câu Quiz trong `guides.js` và dọn `\"` thừa.
+- [x] **Bước 3.1:** Dọn `\"` thừa trong `theoryHtml` Ch. 6; chuẩn hóa 5 bước × 2 lớp + bảng `.force-table` cho 9 bài Chương 5 (`C5-1` → `C5-9`) và 8 bài Chương 6 (`6-1` → `6-8`) trên `web/data/chapters-kinematics.js` và `web/data/formulas.js` (5 phần tử/bài).
+- [x] **Bước 3.2:** Chuẩn hóa chỉ số dưới `<sub>` và dấu `&minus;` cho 10 câu Quiz trong `web/data/guides.js` (0 gạch dưới thô).
+- [x] **Bước 3.3:** Đồng bộ 17 bài Ch. 5–6 sang `notes/chuong-05.md` và `notes/chuong-06.md` (đủ 5 bước × 2 lớp, bảng Markdown, `**Đáp số:**`, `**Bẫy cần tránh:**`); bật `check_standard_chapter` cho cả 5/5 chương (`42/42` bài) trong `scripts/check_markdown.py`.
 
 ### Đợt 4 — Hoàn thiện SVG Toàn cục
-- [ ] Sửa lỗi SVG Bài `2-3`, Bài `2-9`, chỉnh nhãn sát mép; vẽ đủ 11 loại liên kết 2D/3D còn thiếu & ẩn nhãn số ẩn khi bật chế độ Flashcard.
+- [x] **Bước 4.1:** Sửa tam giác `1-1-√2` Bài `2-3`, sửa chiều cặp ngẫu lực `−F, F` & nhãn `MR` Bài `2-9`, xóa `T_AF` ở Bài `3-2`, nắn nhãn sát mép/đè chữ ở `1-5`, `2-4`, `3-6`, `C5-6`, `6-4`, `6-8`.
+- [x] **Bước 4.2:** Vẽ đầy đủ **17 kiểu sơ đồ SVG cơ khí** cho đủ 20 loại liên kết trong `renderSupportSvg(type, hideAnswer)` (bỏ placeholder tiếng Anh), hỗ trợ ẩn sạch nhãn/mũi tên phản lực khi bật Chế độ Flashcard (`web/app.js`).
+- [x] **Bước 4.3:** Mở rộng `scripts/check_web.py` kiểm chứng cả 42 bài chuẩn 5 bước × 2 lớp, 10 câu Quiz sạch `_`, và 20 liên kết SVG Flashcard; kiểm tra trực quan toàn diện trên trình duyệt (0 lỗi JS, 16/16 HTTP 200).

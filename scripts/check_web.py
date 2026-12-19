@@ -57,6 +57,7 @@ def main() -> None:
     global.window = {};
     eval(fs.readFileSync('D:\\CoHocKyThuat_TLU\\web\\data\\chapters-statics.js', 'utf8'));
     eval(fs.readFileSync('D:\\CoHocKyThuat_TLU\\web\\data\\chapters-kinematics.js', 'utf8'));
+    eval(fs.readFileSync('D:\\CoHocKyThuat_TLU\\web\\data\\guides.js', 'utf8'));
     eval(fs.readFileSync('D:\\CoHocKyThuat_TLU\\web\\data\\formulas.js', 'utf8'));
     eval(fs.readFileSync('D:\\CoHocKyThuat_TLU\\web\\svg-diagrams.js', 'utf8'));
     const fMap = window.TLU_FORMULA_MAP;
@@ -65,10 +66,20 @@ def main() -> None:
     const allChapters = [...window.TLU_STATICS, ...window.TLU_KINEMATICS];
     const probMap = {};
     let stepSvgCount = 0;
+    let std42Count = 0;
     for (const ch of allChapters) {
       for (const prob of ch.problems) {
         probMap[prob.id] = prob;
-        for (const st of prob.steps) {
+        if (prob.steps.length !== 5) {
+          throw new Error('Expected 5 steps for ' + prob.id + ', got ' + prob.steps.length);
+        }
+        let hasForceTable = false;
+        for (let si = 0; si < prob.steps.length; si++) {
+          const st = prob.steps[si];
+          if (!st.explainHtml || !st.explainHtml.trim()) {
+            throw new Error('Missing explainHtml for ' + prob.id + ' step ' + (si + 1));
+          }
+          if (st.html && st.html.includes('force-table')) hasForceTable = true;
           if (st.svgId) {
             const svg = window.TLU_SVG.renderStepSvg(st.svgId);
             if (!svg || !svg.includes('<svg')) {
@@ -80,6 +91,36 @@ def main() -> None:
             stepSvgCount++;
           }
         }
+        if (!hasForceTable) {
+          throw new Error('Missing .force-table in ' + prob.id);
+        }
+        std42Count++;
+      }
+    }
+    const quizList = window.TLU_GUIDES.quiz || [];
+    const rawSubRe = /_[A-Za-z\u03b8]/;
+    for (let qi = 0; qi < quizList.length; qi++) {
+      const q = quizList[qi];
+      const fields = [q.q, q.explain, ...(q.options || [])];
+      for (const txt of fields) {
+        if (rawSubRe.test(txt)) {
+          throw new Error('Raw underscore subscript in quiz #' + (qi + 1) + ': ' + txt);
+        }
+      }
+    }
+    const supports = window.TLU_GUIDES.supports || [];
+    for (const sup of supports) {
+      const svgShow = window.TLU_SVG.renderSupportSvg(sup.svgType, false);
+      const svgHide = window.TLU_SVG.renderSupportSvg(sup.svgType, true);
+      if (!svgShow.includes('<svg') || svgShow.includes('>' + sup.svgType.toUpperCase() + '<')) {
+        throw new Error('Placeholder support SVG for ' + sup.id + ' (' + sup.svgType + ')');
+      }
+      if (!svgShow.includes('ẩn')) {
+        throw new Error('Shown support SVG missing "ẩn" label for ' + sup.id);
+      }
+      const hiddenText = svgHide.replace(/<[^>]+>/g, '').trim();
+      if (hiddenText.length > 0) {
+        throw new Error('Hidden support SVG leaked text for ' + sup.id + ': ' + hiddenText);
       }
     }
     const pids = %s;
@@ -97,6 +138,9 @@ def main() -> None:
     }
     console.log('FORMULAS_OK:', window.TLU_FORMULAS.length, 'mapped_problems:', pids.length);
     console.log('STEP_SVG_OK:', stepSvgCount);
+    console.log('ALL_42_STANDARD_OK:', std42Count);
+    console.log('QUIZ_HTML_OK:', quizList.length);
+    console.log('SUPPORTS_SVG_OK:', supports.length);
     """ % repr(all_pids)
     proc = subprocess.run(["node", "-e", node_script], capture_output=True, text=True, check=True)
     print(proc.stdout.strip())
