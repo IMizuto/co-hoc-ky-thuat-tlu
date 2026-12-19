@@ -1,10 +1,30 @@
 (function () {
   const STORAGE_KEY = "tlu_mech_done_v1";
+  const THEME_KEY = "tlu_mech_theme_v1";
+  const FONT_KEY = "tlu_mech_font_v1";
+  const SIDEBAR_KEY = "tlu_mech_sidebar_v1";
   const allChapters = [...(window.TLU_STATICS || []), ...(window.TLU_KINEMATICS || [])];
   const guides = window.TLU_GUIDES || {};
   const formulas = window.TLU_FORMULAS || [];
   const formulaMap = window.TLU_FORMULA_MAP || {};
   const stepFormulas = window.TLU_STEP_FORMULAS || {};
+
+  function safeGet(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function safeSet(key, val) {
+    try {
+      localStorage.setItem(key, val);
+    } catch (e) {}
+  }
+
+  const savedTheme = safeGet(THEME_KEY);
+  const savedFont = safeGet(FONT_KEY);
 
   const state = {
     view: "guide",
@@ -13,13 +33,16 @@
     layers: {}, // stateKey -> { showFbd, showAxes, showHints }
     revealedSteps: {}, // stateKey -> number of revealed steps (1..5)
     showExplain: {}, // stateKey -> boolean (default true)
-    doneIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")),
+    doneIds: new Set(JSON.parse(safeGet(STORAGE_KEY) || "[]")),
     supportFilter: "ALL",
     supportFlashcardMode: false,
     revealedSupports: new Set(),
     formulaFilter: "ALL",
     quizAnswers: {},
-    theoryOpen: {}
+    theoryOpen: {},
+    theme: savedTheme === "dark" ? "dark" : "light",
+    fontSize: savedFont === "sm" || savedFont === "lg" ? savedFont : "md",
+    sidebarCollapsed: safeGet(SIDEBAR_KEY) === "collapsed"
   };
 
   const mainEl = document.getElementById("mainContent");
@@ -28,8 +51,34 @@
   const searchEl = document.getElementById("searchInput");
   const modalEl = document.getElementById("formulaModal");
 
+  function applyPreferencesUI() {
+    const root = document.documentElement;
+    root.dataset.theme = state.theme;
+    root.dataset.fontSize = state.fontSize;
+    root.dataset.sidebar = state.sidebarCollapsed ? "collapsed" : "expanded";
+
+    const meta = document.getElementById("themeColorMeta");
+    if (meta) {
+      meta.setAttribute("content", state.theme === "dark" ? "#150E07" : "#F5EFE1");
+    }
+
+    const isDark = state.theme === "dark";
+    const tBtn = document.getElementById("themeToggle");
+    if (tBtn) {
+      tBtn.setAttribute("aria-pressed", String(isDark));
+      const lbl = tBtn.querySelector(".theme-label");
+      if (lbl) lbl.textContent = isDark ? "Sáng" : "Tối";
+    }
+    const mtBtn = document.getElementById("mobileThemeToggle");
+    if (mtBtn) mtBtn.setAttribute("aria-pressed", String(isDark));
+
+    document.querySelectorAll('[data-action="set-font"]').forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.size === state.fontSize));
+    });
+  }
+
   function saveDone() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.doneIds]));
+    safeSet(STORAGE_KEY, JSON.stringify([...state.doneIds]));
     updateProgressUI();
   }
 
@@ -163,7 +212,7 @@
   /* === RENDERERS === */
   function renderProblemCard(p, chId, opts = {}) {
     const stateKey = opts.stateKey || p.id;
-    const defaultRev = opts.defaultRevealed || 1;
+    const defaultRev = opts.defaultRevealed !== undefined ? opts.defaultRevealed : p.steps.length;
     const layers = getLayerState(stateKey);
     const revealed = getRevealedCount(stateKey, defaultRev);
     const showExplain = isExplainVisible(stateKey);
@@ -175,13 +224,13 @@
       : { fbd: true, axes: true, hints: true };
     const layerBtnsHtml = [
       supported.fbd
-        ? `<button class="layer-btn ${layers.showFbd ? "active" : ""}" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showFbd">Lớp FBD / Véctơ</button>`
+        ? `<button class="layer-btn ${layers.showFbd ? "active" : ""}" type="button" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showFbd">Lớp FBD / Véctơ</button>`
         : "",
       supported.axes
-        ? `<button class="layer-btn ${layers.showAxes ? "active" : ""}" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showAxes">Hệ trục &amp; Tâm mômen / Tâm I</button>`
+        ? `<button class="layer-btn ${layers.showAxes ? "active" : ""}" type="button" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showAxes">Hệ trục &amp; Tâm mômen / Tâm I</button>`
         : "",
       supported.hints
-        ? `<button class="layer-btn ${layers.showHints ? "active-amber" : ""}" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showHints">Cánh tay đòn &amp; Gợi ý</button>`
+        ? `<button class="layer-btn ${layers.showHints ? "active-amber" : ""}" type="button" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showHints">Cánh tay đòn &amp; Gợi ý</button>`
         : ""
     ]
       .filter(Boolean)
@@ -225,7 +274,10 @@
             : "";
           return `
             <div class="step-item">
-              <div class="step-title">${st.title}</div>
+              <div class="step-head">
+                <span class="step-num">0${idx + 1}</span>
+                <h3 class="step-title">${st.title}</h3>
+              </div>
               <div class="step-content">${st.html}</div>
               ${stepSvgHtml}
               ${explainHtml}
@@ -235,7 +287,7 @@
         return `
           <div class="step-item locked">
             <span><strong>${st.title}</strong> (đang ẩn để bạn tự nháp trước)</span>
-            <button class="btn btn-sm" data-action="reveal-step" data-id="${p.id}" data-key="${stateKey}" data-step="${idx + 1}">Mở bước này</button>
+            <button class="btn btn-sm" type="button" data-action="reveal-step" data-id="${p.id}" data-key="${stateKey}" data-step="${idx + 1}">Mở bước này</button>
           </div>`;
       })
       .join("");
@@ -251,7 +303,7 @@
             <span class="tag">${p.topic}</span>
             <span class="tag">Hệ ${p.unitSystem}</span>
           </div>
-          <button class="btn btn-teal btn-sm ${isDone ? "is-done" : ""}" data-action="toggle-done" data-id="${p.id}">
+          <button class="btn btn-teal btn-sm ${isDone ? "is-done" : ""}" type="button" data-action="toggle-done" data-id="${p.id}">
             ${isDone ? "Đã nắm bài này" : "Đánh dấu đã nắm"}
           </button>
         </div>
@@ -267,18 +319,17 @@
         </div>
 
         <div class="steps-toolbar">
-          <strong>Hướng dẫn Trình bày Tự luận (${revealed}/${p.steps.length} bước)</strong>
+          <strong class="steps-toolbar-title">Hướng dẫn Trình bày Tự luận (${revealed}/${p.steps.length} bước)</strong>
           <div class="steps-actions">
             ${hasExplain
-              ? `<button class="btn btn-sm ${showExplain ? "btn-explain-on" : ""}" data-action="toggle-explain" data-id="${p.id}" data-key="${stateKey}">
+              ? `<button class="btn btn-sm ${showExplain ? "btn-explain-on" : ""}" type="button" data-action="toggle-explain" data-id="${p.id}" data-key="${stateKey}">
                    ${showExplain ? "Ẩn giải thích Vì sao" : "Hiện giải thích Vì sao"}
                  </button>`
               : ""}
             ${revealed < p.steps.length
-              ? `<button class="btn btn-primary btn-sm" data-action="reveal-next" data-id="${p.id}" data-key="${stateKey}">Hiện bước tiếp theo</button>`
-              : ""}
-            <button class="btn btn-sm" data-action="reveal-all" data-id="${p.id}" data-key="${stateKey}">Mở tất cả</button>
-            <button class="btn btn-sm" data-action="collapse-steps" data-id="${p.id}" data-key="${stateKey}">Thu gọn</button>
+              ? `<button class="btn btn-primary btn-sm" type="button" data-action="reveal-next" data-id="${p.id}" data-key="${stateKey}">Hiện bước tiếp theo</button>
+                 <button class="btn btn-sm" type="button" data-action="reveal-all" data-id="${p.id}" data-key="${stateKey}">Mở tất cả</button>`
+              : `<button class="btn btn-sm" type="button" data-action="collapse-steps" data-id="${p.id}" data-key="${stateKey}">Tự luyện (ẩn bước)</button>`}
           </div>
         </div>
 
@@ -293,32 +344,50 @@
   }
 
   function renderChapterView(ch) {
-    const activeId = state.activeProblemByChapter[ch.id] || "ALL";
+    const activeId = state.activeProblemByChapter[ch.id] || (ch.problems[0] ? ch.problems[0].id : "ALL");
     const isTheoryOpen = Boolean(state.theoryOpen[ch.id]);
     const listToShow = activeId === "ALL" ? ch.problems : ch.problems.filter((p) => p.id === activeId);
+    const curIdx = activeId === "ALL" ? -1 : ch.problems.findIndex((p) => p.id === activeId);
+    const prevProb = curIdx > 0 ? ch.problems[curIdx - 1] : null;
+    const nextProb = curIdx >= 0 && curIdx < ch.problems.length - 1 ? ch.problems[curIdx + 1] : null;
+    const sectionLabel = ch.id === "ch5" || ch.id === "ch6" ? "Phần II · Động học" : "Phần I · Tĩnh học";
 
     const pillsHtml = `
       <div class="problem-pills">
-        <button class="pill-btn ${activeId === "ALL" ? "active" : ""}" data-action="pick-problem" data-ch="${ch.id}" data-pid="ALL">
+        <button class="pill-btn ${activeId === "ALL" ? "active" : ""}" type="button" data-action="pick-problem" data-ch="${ch.id}" data-pid="ALL">
           Tất cả (${ch.problems.length} bài)
         </button>
         ${ch.problems
           .map((p) => {
             const doneCls = state.doneIds.has(p.id) ? "done-pill" : "";
             const actCls = activeId === p.id ? "active" : "";
-            return `<button class="pill-btn ${doneCls} ${actCls}" data-action="pick-problem" data-ch="${ch.id}" data-pid="${p.id}">${p.id}</button>`;
+            return `<button class="pill-btn ${doneCls} ${actCls}" type="button" data-action="pick-problem" data-ch="${ch.id}" data-pid="${p.id}">${p.id}</button>`;
           })
           .join("")}
       </div>`;
 
+    const pagerHtml =
+      activeId !== "ALL" && curIdx >= 0
+        ? `<nav class="problem-pager" aria-label="Chuyển bài tập trong chương">
+             <button class="btn btn-sm" type="button" ${prevProb ? `data-action="pick-problem" data-ch="${ch.id}" data-pid="${prevProb.id}" data-scroll="top"` : "disabled"}>
+               &larr; ${prevProb ? `Bài ${prevProb.id}` : "Đầu chương"}
+             </button>
+             <span class="pager-info">Bài ${curIdx + 1} / ${ch.problems.length}</span>
+             <button class="btn btn-primary btn-sm" type="button" ${nextProb ? `data-action="pick-problem" data-ch="${ch.id}" data-pid="${nextProb.id}" data-scroll="top"` : "disabled"}>
+               ${nextProb ? `Bài ${nextProb.id}` : "Cuối chương"} &rarr;
+             </button>
+           </nav>`
+        : "";
+
     return `
       <div class="page-header">
-        <h1>${ch.code}: ${ch.title}</h1>
+        <p class="page-eyebrow">${sectionLabel} &middot; ${ch.code}</p>
+        <h1>${ch.title}</h1>
         <p>${ch.subtitle}</p>
       </div>
 
-      <section class="card">
-        <button class="theory-toggle" data-action="toggle-theory" data-ch="${ch.id}" aria-expanded="${isTheoryOpen}">
+      <section class="card theory-card">
+        <button class="theory-toggle" type="button" data-action="toggle-theory" data-ch="${ch.id}" aria-expanded="${isTheoryOpen}">
           <h2>Tóm tắt Lý thuyết &amp; Công thức Trọng tâm</h2>
           <span class="btn btn-sm">${isTheoryOpen ? "Thu gọn" : "Mở xem nhanh"}</span>
         </button>
@@ -327,6 +396,7 @@
 
       ${pillsHtml}
       ${listToShow.map((p) => renderProblemCard(p, ch.id)).join("")}
+      ${pagerHtml}
     `;
   }
 
@@ -334,8 +404,8 @@
     const flowHtml = (guides.thinkingFlow || [])
       .map(
         (b) => `
-        <div class="step-item">
-          <div class="step-title">${b.branch}</div>
+        <div class="guide-row">
+          <h3 class="guide-row-title">${b.branch}</h3>
           <ul>${b.items.map((it) => `<li>${it}</li>`).join("")}</ul>
         </div>`
       )
@@ -344,8 +414,8 @@
     const presHtml = (guides.presentationSteps || [])
       .map(
         (st) => `
-        <div class="step-item">
-          <div class="step-title">${st.title}</div>
+        <div class="guide-row">
+          <h3 class="guide-row-title">${st.title}</h3>
           <p>${st.desc}</p>
         </div>`
       )
@@ -370,18 +440,19 @@
 
     return `
       <div class="page-header">
+        <p class="page-eyebrow">Sổ tay Ôn tập &middot; 5 Chương (42 Bài)</p>
         <h1>Cẩm nang Tư duy, Vẽ hình, Trục tự do &amp; Trình bày Tự luận</h1>
         <p>Quy trình chuẩn hóa cho cả 5 chương Cơ học Kỹ thuật ĐH Thủy lợi (Ch. 1, 2, 3, 5, 6 &mdash; lớp không học Ch. 4).</p>
       </div>
 
       <section class="card">
         <h2>Lưu đồ Nhận dạng Bài toán trong 30 Giây</h2>
-        <div class="step-list">${flowHtml}</div>
+        <div class="guide-list">${flowHtml}</div>
       </section>
 
       <section class="card">
         <h2>Khung Trình bày Tự luận 5 Bước Chuẩn Chấm Điểm TLU</h2>
-        <div class="step-list">${presHtml}</div>
+        <div class="guide-list">${presHtml}</div>
       </section>
 
       <section class="card">
@@ -396,7 +467,7 @@
 
       <section class="card">
         <h2>Hai Bài Mẫu Tự luận 10/10 Điểm (Bài 3-8 Tĩnh học &amp; Bài 6-7 Coriolis)</h2>
-        <p>Đã mở sẵn đầy đủ các bước và sơ đồ SVG tương tác để bạn xem cách trình bày mẫu.</p>
+        <p>Đã mở sẵn đầy đủ 5 bước giải liền mạch, hộp Giải thích Vì sao và sơ đồ SVG tương tác để bạn xem cách trình bày mẫu.</p>
       </section>
       ${samplesHtml}
     `;
@@ -417,6 +488,7 @@
 
     return `
       <div class="page-header">
+        <p class="page-eyebrow">Công cụ Tính nhanh &middot; 7 Nhóm Đại lượng</p>
         <h1>Máy tính Đổi Đơn vị Kỹ thuật SI &harr; Hệ Anh (US)</h1>
         <p>Quy đổi tức thời và hiển thị bước tính trung gian + đáp số làm tròn 3 chữ số có nghĩa chuẩn TLU.</p>
       </div>
@@ -473,18 +545,19 @@
 
     return `
       <div class="page-header">
+        <p class="page-eyebrow">Công cụ Thực hành &middot; Bảng 3-1 &amp; 3-2</p>
         <h1>20 Loại Liên kết Phẳng (2D) &amp; Không gian (3D)</h1>
         <p>Đầy đủ Bảng 3-1 (10 liên kết phẳng) và Bảng 3-2 (10 liên kết không gian) kèm chế độ Flashcard tự kiểm tra số ẩn.</p>
       </div>
 
       <section class="card">
         <div class="steps-toolbar">
-          <div class="problem-pills" style="margin-bottom:0;">
-            <button class="pill-btn ${state.supportFilter === "ALL" ? "active" : ""}" data-action="filter-support" data-val="ALL">Tất cả (20)</button>
-            <button class="pill-btn ${state.supportFilter === "2D" ? "active" : ""}" data-action="filter-support" data-val="2D">Bảng 3-1: Phẳng 2D (10)</button>
-            <button class="pill-btn ${state.supportFilter === "3D" ? "active" : ""}" data-action="filter-support" data-val="3D">Bảng 3-2: Không gian 3D (10)</button>
+          <div class="problem-pills pills-compact">
+            <button class="pill-btn ${state.supportFilter === "ALL" ? "active" : ""}" type="button" data-action="filter-support" data-val="ALL">Tất cả (20)</button>
+            <button class="pill-btn ${state.supportFilter === "2D" ? "active" : ""}" type="button" data-action="filter-support" data-val="2D">Bảng 3-1: Phẳng 2D (10)</button>
+            <button class="pill-btn ${state.supportFilter === "3D" ? "active" : ""}" type="button" data-action="filter-support" data-val="3D">Bảng 3-2: Không gian 3D (10)</button>
           </div>
-          <button class="btn ${state.supportFlashcardMode ? "btn-primary" : ""}" data-action="toggle-support-flash">
+          <button class="btn ${state.supportFlashcardMode ? "btn-primary" : ""}" type="button" data-action="toggle-support-flash">
             ${state.supportFlashcardMode ? "Đang bật Chế độ Tự kiểm tra" : "Bật Chế độ Flashcard ẩn đáp án"}
           </button>
         </div>
@@ -499,15 +572,15 @@
                 <div class="support-head">
                   <div>
                     <span class="badge-group">${s.group} &middot; ${s.id}</span>
-                    <h3 style="margin:4px 0 0;">${s.name}</h3>
+                    <h3 class="support-name">${s.name}</h3>
                   </div>
                   ${hiddenAnswer ? "" : `<span class="badge-unknown">${s.unknowns} ẩn</span>`}
                 </div>
                 <div class="support-svg">${window.TLU_SVG.renderSupportSvg(s.svgType, hiddenAnswer)}</div>
                 ${hiddenAnswer
-                  ? `<button class="btn btn-sm" data-action="flip-support" data-sid="${s.id}">Lật xem số ẩn &amp; phản lực</button>`
+                  ? `<button class="btn btn-sm" type="button" data-action="flip-support" data-sid="${s.id}">Lật xem số ẩn &amp; phản lực</button>`
                   : `<div><strong>Phản lực:</strong> ${s.reaction}</div>
-                     <div style="font-size:13px;color:#486581;"><strong>Mẹo nhớ:</strong> ${s.tip}</div>`
+                     <div class="support-tip"><strong>Mẹo nhớ:</strong> ${s.tip}</div>`
                 }
               </div>`;
           })
@@ -520,21 +593,22 @@
     const traps = guides.traps || [];
     return `
       <div class="page-header">
+        <p class="page-eyebrow">Cảnh báo Phòng thi &middot; 12 Lỗi Phổ biến</p>
         <h1>12 Bẫy Mất Điểm Kinh Điển Khi Thi TLU</h1>
         <p>Rà nhanh các lỗi sinh viên hay mắc nhất và bấm mở ngay bài tập minh họa tương ứng.</p>
       </div>
-      <div class="step-list">
+      <div class="trap-list">
         ${traps
           .map(
             (t) => `
-          <div class="card" style="margin-bottom:4px;">
+          <div class="card trap-card">
             <div class="problem-head">
-              <h3 style="margin:0;color:#92400E;">Bẫy ${t.id}: ${t.title}</h3>
-              <button class="btn btn-sm btn-primary" data-action="jump-problem" data-view="${t.refView}" data-pid="${t.refProblem}">
+              <h3 class="trap-card-title">Bẫy ${t.id}: ${t.title}</h3>
+              <button class="btn btn-sm btn-primary" type="button" data-action="jump-problem" data-view="${t.refView}" data-pid="${t.refProblem}">
                 Xem Bài ${t.refProblem}
               </button>
             </div>
-            <p style="margin:6px 0 0;">${t.desc}</p>
+            <p class="trap-card-desc">${t.desc}</p>
           </div>`
           )
           .join("")}
@@ -549,12 +623,13 @@
 
     return `
       <div class="page-header">
+        <p class="page-eyebrow">Tự kiểm tra &middot; 10 Câu hỏi</p>
         <h1>Kiểm tra nhanh Tư duy &amp; Công thức (10 câu)</h1>
         <p>Điểm hiện tại: <strong>${score} / ${quiz.length}</strong> (đã trả lời ${answeredCount}/${quiz.length} câu).</p>
       </div>
 
-      <div style="margin-bottom:14px;">
-        <button class="btn" data-action="reset-quiz">Làm lại từ đầu</button>
+      <div class="section-actions-bar">
+        <button class="btn" type="button" data-action="reset-quiz">Làm lại từ đầu</button>
       </div>
 
       ${quiz
@@ -563,7 +638,7 @@
           const hasPicked = picked !== undefined;
           return `
             <div class="card">
-              <h3 style="margin-top:0;">${q.q}</h3>
+              <h3 class="section-heading-tight">${q.q}</h3>
               <div>
                 ${q.options
                   .map((opt, oi) => {
@@ -572,11 +647,11 @@
                       if (oi === q.answerIndex) cls += " correct";
                       else if (oi === picked) cls += " wrong";
                     }
-                    return `<button class="${cls}" data-action="answer-quiz" data-qi="${qi}" data-oi="${oi}" ${hasPicked ? "disabled" : ""}>${opt}</button>`;
+                    return `<button class="${cls}" type="button" data-action="answer-quiz" data-qi="${qi}" data-oi="${oi}" ${hasPicked ? "disabled" : ""}>${opt}</button>`;
                   })
                   .join("")}
               </div>
-              ${hasPicked ? `<div class="answer-box" style="margin-top:8px;"><strong>Giải thích:</strong> ${q.explain}</div>` : ""}
+              ${hasPicked ? `<div class="answer-box quiz-explain"><strong>Giải thích:</strong> ${q.explain}</div>` : ""}
             </div>`;
         })
         .join("")}
@@ -594,6 +669,7 @@
     }
     return `
       <div class="page-header">
+        <p class="page-eyebrow">Tìm kiếm &middot; 42 Bài tập</p>
         <h1>Kết quả tìm kiếm: "${query}"</h1>
         <p>Tìm thấy ${hits.length} bài tập phù hợp trong 5 chương.</p>
       </div>
@@ -637,7 +713,7 @@
         <ul class="formula-vars">${f.variables.map((v) => `<li>${v}</li>`).join("")}</ul>
 
         <div class="formula-section-title">Khi nào áp dụng?</div>
-        <p style="margin:0 0 8px;">${f.whenToUse}</p>
+        <p class="formula-when">${f.whenToUse}</p>
 
         <div class="trap-box"><strong>Mẹo nhớ nhanh:</strong> ${f.memoryTip}</div>
 
@@ -670,16 +746,17 @@
 
     return `
       <div class="page-header">
+        <p class="page-eyebrow">Tra cứu Nhanh &middot; 29 Công thức</p>
         <h1>Kho 29 Công thức Giải nhanh (Mở nổi Tra cứu)</h1>
         <p>Bấm vào từng thẻ để mở cửa sổ nổi xem ký hiệu, điều kiện áp dụng, mẹo nhớ nhanh và các bài tập liên quan.</p>
       </div>
 
       <section class="card">
-        <div class="problem-pills" style="margin-bottom:0;">
+        <div class="problem-pills pills-compact">
           ${chaptersFilter
             .map(
               (cf) =>
-                `<button class="pill-btn ${state.formulaFilter === cf ? "active" : ""}" data-action="filter-formula" data-val="${cf}">${cf === "ALL" ? `Tất cả (${formulas.length})` : cf}</button>`
+                `<button class="pill-btn ${state.formulaFilter === cf ? "active" : ""}" type="button" data-action="filter-formula" data-val="${cf}">${cf === "ALL" ? `Tất cả (${formulas.length})` : cf}</button>`
             )
             .join("")}
         </div>
@@ -692,8 +769,8 @@
           <div class="formula-card-mini">
             <div>
               <span class="badge-group">${f.chapter}</span>
-              <h3 style="margin:6px 0;">${f.name}</h3>
-              <div class="math-block" style="font-size:0.96em;">${f.formulaHtml}</div>
+              <h3 class="formula-card-title">${f.name}</h3>
+              <div class="math-block formula-card-math">${f.formulaHtml}</div>
             </div>
             <button class="btn btn-primary btn-sm" type="button" data-action="open-formula" data-fid="${f.id}">
               Mở chi tiết &amp; Mẹo nhớ
@@ -709,6 +786,18 @@
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.classList.toggle("active", !state.searchQuery && btn.dataset.view === state.view);
     });
+
+    const section =
+      state.searchQuery.trim()
+        ? "default"
+        : state.view === "ch5" || state.view === "ch6"
+          ? "kinematics"
+          : state.view === "traps"
+            ? "traps"
+            : state.view === "ch1" || state.view === "ch2" || state.view === "ch3"
+              ? "statics"
+              : "default";
+    document.documentElement.dataset.section = section;
 
     let html = "";
     if (state.searchQuery.trim()) {
@@ -803,6 +892,16 @@
     } else if (action === "pick-problem") {
       state.activeProblemByChapter[actBtn.dataset.ch] = actBtn.dataset.pid;
       render();
+      if (actBtn.dataset.scroll === "top") {
+        window.scrollTo({ top: 0 });
+      }
+    } else if (action === "set-font") {
+      const sz = actBtn.dataset.size;
+      if (sz === "sm" || sz === "md" || sz === "lg") {
+        state.fontSize = sz;
+        safeSet(FONT_KEY, sz);
+        applyPreferencesUI();
+      }
     } else if (action === "toggle-layer") {
       const l = getLayerState(stateKey);
       const key = actBtn.dataset.layer;
@@ -888,6 +987,36 @@
     backdropEl.classList.remove("open");
   });
 
+  function toggleTheme() {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    safeSet(THEME_KEY, state.theme);
+    applyPreferencesUI();
+  }
+
+  const themeToggleBtn = document.getElementById("themeToggle");
+  if (themeToggleBtn) themeToggleBtn.addEventListener("click", toggleTheme);
+
+  const mobileThemeToggleBtn = document.getElementById("mobileThemeToggle");
+  if (mobileThemeToggleBtn) mobileThemeToggleBtn.addEventListener("click", toggleTheme);
+
+  const sidebarCollapseBtn = document.getElementById("sidebarCollapseBtn");
+  if (sidebarCollapseBtn) {
+    sidebarCollapseBtn.addEventListener("click", () => {
+      state.sidebarCollapsed = true;
+      safeSet(SIDEBAR_KEY, "collapsed");
+      applyPreferencesUI();
+    });
+  }
+
+  const sidebarExpandBtn = document.getElementById("sidebarExpandBtn");
+  if (sidebarExpandBtn) {
+    sidebarExpandBtn.addEventListener("click", () => {
+      state.sidebarCollapsed = false;
+      safeSet(SIDEBAR_KEY, "expanded");
+      applyPreferencesUI();
+    });
+  }
+
   if (modalEl) {
     modalEl.addEventListener("click", (e) => {
       if (e.target === modalEl) closeFormulaModal();
@@ -900,6 +1029,7 @@
     }
   });
 
+  applyPreferencesUI();
   updateProgressUI();
   render();
 })();
