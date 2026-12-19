@@ -105,61 +105,61 @@ window.TLU_GUIDES = {
   quiz: [
     {
       q: "1. Trong bài toán ném xiên có khoảng cách cho bằng ft và vận tốc bằng ft/s (như Bài C5-6), giá trị gia tốc trọng trường g nào là đúng?",
-      options: ["g = 9,81 m/s²", "g = 32,2 ft/s²", "g = 10 ft/s²", "g = 9,81 ft/s²"],
+      options: ["g = 9,81 m/s<sup>2</sup>", "g = 32,2 ft/s<sup>2</sup>", "g = 10 ft/s<sup>2</sup>", "g = 9,81 ft/s<sup>2</sup>"],
       answerIndex: 1,
-      explain: "Hệ đơn vị Anh (US Customary: ft, lb) bắt buộc dùng g = 32,2 ft/s²."
+      explain: "Hệ đơn vị Anh (US Customary: ft, lb) bắt buộc dùng g = 32,2 ft/s<sup>2</sup>."
     },
     {
-      q: "2. Hợp lực có F_Rx = -162,8 N và F_Ry = -520,9 N nằm ở góc phần tư nào và tính góc CCW từ +x ra sao?",
-      options: ["Góc phần tư II: 180° - α", "Góc phần tư III: 180° + α", "Góc phần tư IV: 360° - α", "Góc phần tư I: α"],
+      q: "2. Hợp lực có F<sub>Rx</sub> = &minus;162,8 N và F<sub>Ry</sub> = &minus;520,9 N nằm ở góc phần tư nào và tính góc CCW từ +x ra sao?",
+      options: ["Góc phần tư II: 180&deg; &minus; &alpha;", "Góc phần tư III: 180&deg; + &alpha;", "Góc phần tư IV: 360&deg; &minus; &alpha;", "Góc phần tư I: &alpha;"],
       answerIndex: 1,
-      explain: "Cả F_Rx < 0 và F_Ry < 0 nên véctơ ở góc phần tư III; góc CCW từ +x bằng 180° + arctan(|F_Ry/F_Rx|)."
+      explain: "Cả F<sub>Rx</sub> &lt; 0 và F<sub>Ry</sub> &lt; 0 nên véctơ ở góc phần tư III; góc CCW từ +x bằng 180&deg; + arctan(|F<sub>Ry</sub>/F<sub>Rx</sub>|)."
     },
     {
       q: "3. Khi giải phóng liên kết cho 'Bản lề (khớp trụ phẳng)' trong bài toán 2D, cần đặt tối thiểu bao nhiêu ẩn phản lực?",
-      options: ["1 ẩn vuông góc mặt tựa", "2 ẩn (F_x, F_y)", "3 ẩn (F_x, F_y, M)", "5 ẩn"],
+      options: ["1 ẩn vuông góc mặt tựa", "2 ẩn (F<sub>x</sub>, F<sub>y</sub>)", "3 ẩn (F<sub>x</sub>, F<sub>y</sub>, M)", "5 ẩn"],
       answerIndex: 1,
-      explain: "Bản lề phẳng chặn tịnh tiến 2 phương x, y và cho phép quay tự do nên có 2 ẩn số (F_x, F_y)."
+      explain: "Bản lề phẳng chặn tịnh tiến 2 phương x, y và cho phép quay tự do nên có 2 ẩn số (F<sub>x</sub>, F<sub>y</sub>)."
     },
     {
       q: "4. Liên kết 'Ngõng trục một chiều' (không có trục vuông) trong không gian 3D có bao nhiêu ẩn phản lực?",
       options: ["3 ẩn", "4 ẩn", "5 ẩn", "6 ẩn"],
       answerIndex: 1,
-      explain: "Ngõng trục một chiều (Bảng 3-2) tự do trượt dọc trục y và quay quanh trục y, nên có 4 ẩn (F_x, F_z, M_x, M_z)."
+      explain: "Ngõng trục một chiều (Bảng 3-2) tự do trượt dọc trục y và quay quanh trục y, nên có 4 ẩn (F<sub>x</sub>, F<sub>z</sub>, M<sub>x</sub>, M<sub>z</sub>)."
     },
     {
-      q: "5. Trên dầm có đặt một ngẫu lực 600 lb·ft (CW). Khi viết phương trình cân bằng lực ∑F_y = 0, ngẫu lực này góp bao nhiêu?",
-      options: ["+600 lb", "-600 lb", "0 (không xuất hiện trong phương trình lực)", "600 chia cho chiều dài dầm"],
+      q: "5. Trên dầm có đặt một ngẫu lực 600 lb&middot;ft (CW). Khi viết phương trình cân bằng lực &sum;F<sub>y</sub> = 0, ngẫu lực này góp bao nhiêu?",
+      options: ["+600 lb", "&minus;600 lb", "0 (không xuất hiện trong phương trình lực)", "600 chia cho chiều dài dầm"],
       answerIndex: 2,
-      explain: "Ngẫu lực gồm 2 lực bằng nhau ngược chiều nên tổng hình chiếu lực luôn bằng 0; nó chỉ xuất hiện trong phương trình mômen ∑M = 0."
+      explain: "Ngẫu lực gồm 2 lực bằng nhau ngược chiều nên tổng hình chiếu lực luôn bằng 0; nó chỉ xuất hiện trong phương trình mômen &sum;M = 0."
     },
     {
-      q: "6. Một chất điểm có a = 2t - 6 (m/s²), v₀ = 0. Kết luận nào đúng?",
-      options: ["Áp dụng được ngay s = ½·a·t²", "Chất điểm đổi chiều chuyển động tại t = 6 s", "Tại t = 6 s, vận tốc bằng 6 m/s", "Quãng đường đi được luôn bằng vị trí s(t)"],
+      q: "6. Một chất điểm có a = 2t &minus; 6 (m/s<sup>2</sup>), v<sub>0</sub> = 0. Kết luận nào đúng?",
+      options: ["Áp dụng được ngay s = &frac12;&middot;a&middot;t<sup>2</sup>", "Chất điểm đổi chiều chuyển động tại t = 6 s", "Tại t = 6 s, vận tốc bằng 6 m/s", "Quãng đường đi được luôn bằng vị trí s(t)"],
       answerIndex: 1,
-      explain: "v(t) = t² - 6t bằng 0 tại t = 6 s và đổi dấu từ âm sang dương, nên chất điểm đổi chiều tại t = 6 s."
+      explain: "v(t) = t<sup>2</sup> &minus; 6t bằng 0 tại t = 6 s và đổi dấu từ âm sang dương, nên chất điểm đổi chiều tại t = 6 s."
     },
     {
-      q: "7. Bánh xe bán kính R lăn không trượt với vận tốc góc ω. Vận tốc v_C và gia tốc a_C tại điểm C tiếp xúc sàn bằng bao nhiêu?",
-      options: ["v_C = 0 và a_C = 0", "v_C = ωR và a_C = 0", "v_C = 0 và a_C = ω²R hướng lên", "v_C = 2ωR và a_C = ω²R hướng xuống"],
+      q: "7. Bánh xe bán kính R lăn không trượt với vận tốc góc &omega;. Vận tốc v<sub>C</sub> và gia tốc a<sub>C</sub> tại điểm C tiếp xúc sàn bằng bao nhiêu?",
+      options: ["v<sub>C</sub> = 0 và a<sub>C</sub> = 0", "v<sub>C</sub> = &omega;R và a<sub>C</sub> = 0", "v<sub>C</sub> = 0 và a<sub>C</sub> = &omega;<sup>2</sup>R hướng lên", "v<sub>C</sub> = 2&omega;R và a<sub>C</sub> = &omega;<sup>2</sup>R hướng xuống"],
       answerIndex: 2,
-      explain: "Điểm tiếp xúc C là Tâm vận tốc tức thời (v_C = 0), nhưng vẫn có gia tốc hướng tâm a_C = ω²R hướng thẳng lên tâm bánh."
+      explain: "Điểm tiếp xúc C là Tâm vận tốc tức thời (v<sub>C</sub> = 0), nhưng vẫn có gia tốc hướng tâm a<sub>C</sub> = &omega;<sup>2</sup>R hướng thẳng lên tâm bánh."
     },
     {
-      q: "8. Nếu phương của v_A và v_B trên thanh cứng AB song song nhau, còn hai đường vuông góc với v_A, v_B không trùng nhau (cách nhau khác 0), Tâm vận tốc tức thời I ở đâu?",
-      options: ["Tại trung điểm AB", "Tại vô cực (thanh tịnh tiến tức thời, ω = 0)", "Tại điểm A", "Không xác định được vận tốc"],
+      q: "8. Nếu phương của v<sub>A</sub> và v<sub>B</sub> trên thanh cứng AB song song nhau, còn hai đường vuông góc với v<sub>A</sub>, v<sub>B</sub> không trùng nhau (cách nhau khác 0), Tâm vận tốc tức thời I ở đâu?",
+      options: ["Tại trung điểm AB", "Tại vô cực (thanh tịnh tiến tức thời, &omega; = 0)", "Tại điểm A", "Không xác định được vận tốc"],
       answerIndex: 1,
-      explain: "Hai đường vuông góc song song cắt nhau ở vô cực ⇒ ω = 0 và mọi điểm trên thanh có cùng véctơ vận tốc (như Bài 6-5)."
+      explain: "Hai đường vuông góc song song cắt nhau ở vô cực &rArr; &omega; = 0 và mọi điểm trên thanh có cùng véctơ vận tốc (như Bài 6-5)."
     },
     {
-      q: "9. Một đĩa quay CÙNG chiều kim đồng hồ (CW). Hạt P trượt dọc bán kính hướng TỪ NGOÀI VÀO TÂM. Chiều gia tốc Coriolis a_C hướng về đâu?",
+      q: "9. Một đĩa quay CÙNG chiều kim đồng hồ (CW). Hạt P trượt dọc bán kính hướng TỪ NGOÀI VÀO TÂM. Chiều gia tốc Coriolis a<sub>C</sub> hướng về đâu?",
       options: ["Hướng dọc bán kính ra ngoài", "Vuông góc bán kính theo chiều CW", "Vuông góc bán kính theo chiều CCW (ngược chiều quay đĩa)", "Bằng 0"],
       answerIndex: 2,
-      explain: "Véctơ v_r hướng vào tâm; xoay v_r một góc 90° theo chiều CW của ω thì mũi tên hướng ngược chiều quay (theo +e_θ, chiều CCW)."
+      explain: "Véctơ v<sub>r</sub> hướng vào tâm; xoay v<sub>r</sub> một góc 90&deg; theo chiều CW của &omega; thì mũi tên hướng ngược chiều quay (theo +e<sub>&theta;</sub>, chiều CCW)."
     },
     {
       q: "10. Khi tính toán bài tập có lực tập trung 6 kN đặt vuông góc với thanh xiên tại điểm cách khớp B đoạn 0,4 m (Bài 3-10), cách lấy mômen quanh B nhanh nhất là:",
-      options: ["Chiếu 6 kN ra Ox, Oy rồi nhân tọa độ x, y của B", "Lấy trực tiếp 6 × 0,4 vì cánh tay đòn vuông góc đã là 0,4 m", "Đổi sang đơn vị lb và ft", "Bỏ qua lực 6 kN"],
+      options: ["Chiếu 6 kN ra Ox, Oy rồi nhân tọa độ x, y của B", "Lấy trực tiếp 6 &times; 0,4 vì cánh tay đòn vuông góc đã là 0,4 m", "Đổi sang đơn vị lb và ft", "Bỏ qua lực 6 kN"],
       answerIndex: 1,
       explain: "Vì lực 6 kN vuông góc với thanh nên khoảng cách từ B đến đường tác dụng của nó đúng bằng 0,4 m."
     }

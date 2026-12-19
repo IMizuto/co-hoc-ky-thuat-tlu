@@ -503,7 +503,7 @@
                   </div>
                   ${hiddenAnswer ? "" : `<span class="badge-unknown">${s.unknowns} ẩn</span>`}
                 </div>
-                <div class="support-svg">${window.TLU_SVG.renderSupportSvg(s.svgType)}</div>
+                <div class="support-svg">${window.TLU_SVG.renderSupportSvg(s.svgType, hiddenAnswer)}</div>
                 ${hiddenAnswer
                   ? `<button class="btn btn-sm" data-action="flip-support" data-sid="${s.id}">Lật xem số ẩn &amp; phản lực</button>`
                   : `<div><strong>Phản lực:</strong> ${s.reaction}</div>

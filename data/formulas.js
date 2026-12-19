@@ -478,24 +478,24 @@
     "3-9": [["force-proj"], ["fbd-supports", "slope-tri"], ["moment-arm", "slope-tri"], ["eq-rigid", "moment-arm"], ["eq-rigid"]],
     "3-10": [["force-proj"], ["fbd-supports"], ["moment-arm", "force-proj"], ["eq-rigid", "moment-arm"], ["eq-rigid", "varignon"]],
 
-    "C5-1": [["rect-int"], ["rect-int"], ["rect-int"], ["pos-vs-dist"]],
-    "C5-2": [["rect-int"], ["rect-int"], ["rect-int"], ["pos-vs-dist"]],
-    "C5-3": [["cart-3d"], ["cart-3d"], ["cart-3d"], ["cart-3d"]],
-    "C5-4": [["cart-3d"], ["cart-3d"], ["cart-3d"], ["cart-3d"]],
-    "C5-5": [["chain-rule"], ["chain-rule"], ["chain-rule"], ["chain-rule"]],
-    "C5-6": [["weight", "unit-conv"], ["projectile"], ["projectile"], ["projectile"]],
-    "C5-7": [["nt-coords"], ["nt-coords"], ["nt-coords"], ["nt-coords"]],
-    "C5-8": [["nt-coords"], ["nt-coords"], ["nt-coords"], ["nt-coords"]],
-    "C5-9": [["nt-coords"], ["nt-coords"], ["nt-coords"], ["nt-coords"]],
+    "C5-1": [["rect-int"], ["rect-int"], ["rect-int"], ["rect-int"], ["pos-vs-dist"]],
+    "C5-2": [["rect-int"], ["rect-int"], ["rect-int"], ["rect-int"], ["pos-vs-dist"]],
+    "C5-3": [["cart-3d"], ["cart-3d"], ["cart-3d"], ["cart-3d"], ["cart-3d"]],
+    "C5-4": [["cart-3d"], ["cart-3d"], ["cart-3d"], ["cart-3d"], ["cart-3d"]],
+    "C5-5": [["chain-rule"], ["chain-rule"], ["chain-rule"], ["chain-rule"], ["chain-rule"]],
+    "C5-6": [["weight", "unit-conv"], ["projectile"], ["projectile"], ["projectile"], ["projectile"]],
+    "C5-7": [["nt-coords"], ["nt-coords"], ["nt-coords"], ["nt-coords"], ["nt-coords"]],
+    "C5-8": [["nt-coords"], ["nt-coords"], ["nt-coords"], ["nt-coords"], ["nt-coords"]],
+    "C5-9": [["nt-coords"], ["nt-coords"], ["nt-coords"], ["nt-coords"], ["nt-coords"]],
 
-    "6-1": [["rot-fixed"], ["rot-fixed"], ["rot-fixed"], ["rot-fixed"]],
-    "6-2": [["rot-fixed"], ["gear-mesh"], ["gear-mesh"], ["gear-mesh"]],
-    "6-3": [["roll-noslip"], ["roll-noslip", "rel-acc"], ["rel-acc"], ["roll-noslip"]],
-    "6-4": [["ic-method"], ["ic-method"], ["ic-method"], ["ic-method"]],
-    "6-5": [["rot-fixed"], ["ic-method"], ["ic-method"], ["ic-method"]],
-    "6-6": [["rel-acc"], ["rel-acc"], ["rel-acc"], ["chain-rule"]],
-    "6-7": [["coriolis-vel"], ["coriolis-vel"], ["coriolis-acc"], ["coriolis-acc"]],
-    "6-8": [["coriolis-vel"], ["coriolis-vel"], ["coriolis-acc"], ["coriolis-acc"]]
+    "6-1": [["rot-fixed"], ["rot-fixed"], ["rot-fixed"], ["rot-fixed"], ["rot-fixed"]],
+    "6-2": [["rot-fixed"], ["gear-mesh"], ["gear-mesh"], ["gear-mesh"], ["gear-mesh"]],
+    "6-3": [["roll-noslip"], ["roll-noslip", "rel-acc"], ["roll-noslip", "rel-acc"], ["rel-acc"], ["ic-method", "roll-noslip"]],
+    "6-4": [["ic-method"], ["ic-method"], ["ic-method"], ["ic-method"], ["ic-method"]],
+    "6-5": [["rot-fixed"], ["ic-method"], ["ic-method"], ["ic-method"], ["ic-method"]],
+    "6-6": [["rel-acc"], ["rel-acc"], ["rel-acc"], ["rel-acc"], ["chain-rule"]],
+    "6-7": [["coriolis-vel"], ["coriolis-vel", "coriolis-acc"], ["coriolis-vel", "coriolis-acc"], ["coriolis-acc"], ["coriolis-acc"]],
+    "6-8": [["coriolis-vel"], ["coriolis-vel", "coriolis-acc"], ["coriolis-vel", "coriolis-acc"], ["coriolis-acc"], ["coriolis-acc"]]
   };
 
   window.TLU_FORMULAS = FORMULAS;
