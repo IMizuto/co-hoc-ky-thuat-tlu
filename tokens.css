@@ -1,0 +1,191 @@
+/* Warm Folio Design Tokens — Single source of truth for Co hoc Ky thuat TLU */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-canvas: #F5EFE1;
+  --surface-page: #FBF6EC;
+  --surface-well: #EDE5D3;
+  --surface-elevated: #FFFDF8;
+  --surface-chip: #EEE7D6;
+  --svg-paper: #FBF6EC;
+  --svg-grid: #ECE3CE;
+
+  /* Hairlines & borders */
+  --hairline: #E5DDC5;
+  --border-strong: #CFC3A8;
+
+  /* Ink */
+  --ink: #23251D;
+  --ink-secondary: #5E5A52;
+  --ink-tertiary: #9A9488;
+  --on-accent: #FBF6EC;
+
+  /* Section & semantic accents (Warm Folio) */
+  --accent-moss: #2F5D46;
+  --accent-moss-hover: #254B38;
+  --accent-moss-soft: #DCE7D7;
+  --accent-moss-border: #B5CCB0;
+
+  --accent-indigo: #3A4FA0;
+  --accent-indigo-hover: #2E4085;
+  --accent-indigo-soft: #E0E6F7;
+  --accent-indigo-border: #BAC7EC;
+
+  --accent-ochre: #C8641E;
+  --accent-ochre-soft: #F9EADB;
+  --accent-ochre-border: #E8C5A5;
+  --accent-ochre-ink: #8C410D;
+
+  --accent-flag: #C0392B;
+  --accent-flag-soft: #FBEAEA;
+  --accent-flag-border: #E8B9B4;
+
+  /* Active accent (defaults to Moss for Statics / general) */
+  --accent: var(--accent-moss);
+  --accent-hover: var(--accent-moss-hover);
+  --accent-soft: var(--accent-moss-soft);
+  --accent-border: var(--accent-moss-border);
+
+  /* Callouts */
+  --explain-bg: #F3ECE0;
+  --explain-border: var(--accent);
+  --answer-bg: var(--accent-moss-soft);
+  --answer-border: var(--accent-moss-border);
+  --answer-ink: #1E3E2E;
+  --trap-bg: var(--accent-ochre-soft);
+  --trap-border: var(--accent-ochre-border);
+  --trap-ink: var(--accent-ochre-ink);
+
+  /* Elevation */
+  --backdrop-scrim: rgba(35, 37, 29, 0.42);
+  --shadow-page: 0 8px 24px rgba(35, 37, 29, 0.06), 0 1px 2px rgba(35, 37, 29, 0.04);
+  --shadow-modal: 0 20px 48px rgba(35, 37, 29, 0.22);
+  --shadow-float: 0 6px 18px rgba(35, 37, 29, 0.12);
+
+  /* Typography */
+  --font-serif: 'Newsreader', 'Cambria', 'Times New Roman', Georgia, serif;
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-math: 'Cambria Math', 'Cambria', 'Times New Roman', Georgia, serif;
+  --font-size-base: 16px;
+  --line-height-body: 1.68;
+
+  /* Radii (hierarchical, not uniform) */
+  --radius-page: 18px;
+  --radius-card: 14px;
+  --radius-inner: 10px;
+  --radius-sm: 8px;
+  --radius-pill: 9999px;
+
+  /* Motion (motion-craft) */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout */
+  --sidebar-width: 288px;
+  --content-max: 860px;
+}
+
+/* Section accent overrides (Light) */
+html[data-section="kinematics"] {
+  --accent: var(--accent-indigo);
+  --accent-hover: var(--accent-indigo-hover);
+  --accent-soft: var(--accent-indigo-soft);
+  --accent-border: var(--accent-indigo-border);
+}
+
+html[data-section="traps"] {
+  --accent: var(--accent-ochre);
+  --accent-hover: var(--accent-ochre-ink);
+  --accent-soft: var(--accent-ochre-soft);
+  --accent-border: var(--accent-ochre-border);
+}
+
+/* Dark Mode — Espresso */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #150E07;
+  --surface-page: #261E14;
+  --surface-well: #342A1C;
+  --surface-elevated: #31271A;
+  --surface-chip: #3A3021;
+  --svg-paper: #F6F1E5;
+  --svg-grid: #E8DFCB;
+
+  --hairline: #3E3424;
+  --border-strong: #584B37;
+
+  --ink: #F2EDE8;
+  --ink-secondary: #C8BFB3;
+  --ink-tertiary: #928778;
+  --on-accent: #150E07;
+
+  --accent-moss: #8FBF9F;
+  --accent-moss-hover: #A5D0B3;
+  --accent-moss-soft: #26362B;
+  --accent-moss-border: #3E5947;
+
+  --accent-indigo: #9BB1FF;
+  --accent-indigo-hover: #B4C5FF;
+  --accent-indigo-soft: #232B45;
+  --accent-indigo-border: #3B4974;
+
+  --accent-ochre: #E89B5E;
+  --accent-ochre-soft: #3B2818;
+  --accent-ochre-border: #664427;
+  --accent-ochre-ink: #F4BE8E;
+
+  --accent-flag: #F06A6E;
+  --accent-flag-soft: #3D1F21;
+  --accent-flag-border: #6E3639;
+
+  --accent: var(--accent-moss);
+  --accent-hover: var(--accent-moss-hover);
+  --accent-soft: var(--accent-moss-soft);
+  --accent-border: var(--accent-moss-border);
+
+  --explain-bg: #2F2518;
+  --explain-border: var(--accent);
+  --answer-bg: #233328;
+  --answer-border: #3C5946;
+  --answer-ink: #C5E4CF;
+  --trap-bg: #3A2717;
+  --trap-border: #684527;
+  --trap-ink: #F4BE8E;
+
+  --backdrop-scrim: rgba(10, 7, 4, 0.68);
+  --shadow-page: 0 10px 28px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.22);
+  --shadow-modal: 0 24px 56px rgba(0, 0, 0, 0.52);
+  --shadow-float: 0 8px 22px rgba(0, 0, 0, 0.42);
+}
+
+/* Section accent overrides (Dark) */
+html[data-theme="dark"][data-section="kinematics"] {
+  --accent: var(--accent-indigo);
+  --accent-hover: var(--accent-indigo-hover);
+  --accent-soft: var(--accent-indigo-soft);
+  --accent-border: var(--accent-indigo-border);
+}
+
+html[data-theme="dark"][data-section="traps"] {
+  --accent: var(--accent-ochre);
+  --accent-hover: var(--accent-ochre-ink);
+  --accent-soft: var(--accent-ochre-soft);
+  --accent-border: var(--accent-ochre-border);
+}
+
+/* Dynamic reading font sizes */
+html[data-font-size="sm"] {
+  --font-size-base: 14.5px;
+}
+
+html[data-font-size="md"] {
+  --font-size-base: 16px;
+}
+
+html[data-font-size="lg"] {
+  --font-size-base: 17.5px;
+}
