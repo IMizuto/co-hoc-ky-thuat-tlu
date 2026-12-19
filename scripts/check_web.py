@@ -58,14 +58,28 @@ def main() -> None:
     eval(fs.readFileSync('D:\\CoHocKyThuat_TLU\\web\\data\\chapters-statics.js', 'utf8'));
     eval(fs.readFileSync('D:\\CoHocKyThuat_TLU\\web\\data\\chapters-kinematics.js', 'utf8'));
     eval(fs.readFileSync('D:\\CoHocKyThuat_TLU\\web\\data\\formulas.js', 'utf8'));
+    eval(fs.readFileSync('D:\\CoHocKyThuat_TLU\\web\\svg-diagrams.js', 'utf8'));
     const fMap = window.TLU_FORMULA_MAP;
     const sMap = window.TLU_STEP_FORMULAS;
     if (window.TLU_FORMULAS.length !== 29) throw new Error('Expected 29 formulas, got ' + window.TLU_FORMULAS.length);
     const allChapters = [...window.TLU_STATICS, ...window.TLU_KINEMATICS];
     const probMap = {};
+    let stepSvgCount = 0;
     for (const ch of allChapters) {
       for (const prob of ch.problems) {
         probMap[prob.id] = prob;
+        for (const st of prob.steps) {
+          if (st.svgId) {
+            const svg = window.TLU_SVG.renderStepSvg(st.svgId);
+            if (!svg || !svg.includes('<svg')) {
+              throw new Error('Missing step SVG for ' + prob.id + ' -> ' + st.svgId);
+            }
+            if (svg.includes('undefined') || svg.includes('NaN')) {
+              throw new Error('Bad step SVG (undefined/NaN) for ' + prob.id + ' -> ' + st.svgId);
+            }
+            stepSvgCount++;
+          }
+        }
       }
     }
     const pids = %s;
@@ -82,6 +96,7 @@ def main() -> None:
       }
     }
     console.log('FORMULAS_OK:', window.TLU_FORMULAS.length, 'mapped_problems:', pids.length);
+    console.log('STEP_SVG_OK:', stepSvgCount);
     """ % repr(all_pids)
     proc = subprocess.run(["node", "-e", node_script], capture_output=True, text=True, check=True)
     print(proc.stdout.strip())

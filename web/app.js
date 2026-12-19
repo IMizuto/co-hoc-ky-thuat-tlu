@@ -191,6 +191,16 @@
       .map((st, idx) => {
         if (idx < revealed) {
           const fIds = (stepFormulas[p.id] && stepFormulas[p.id][idx]) || [];
+          const stepSvgInner =
+            st.svgId && window.TLU_SVG && window.TLU_SVG.renderStepSvg
+              ? window.TLU_SVG.renderStepSvg(st.svgId)
+              : "";
+          const stepSvgHtml = stepSvgInner
+            ? `<figure class="step-svg-box">
+                 ${st.svgCaption ? `<figcaption class="step-svg-caption">${st.svgCaption}</figcaption>` : ""}
+                 <div class="step-svg-canvas">${stepSvgInner}</div>
+               </figure>`
+            : "";
           const explainHtml =
             hasExplain && st.explainHtml && showExplain
               ? `<div class="explain-box">
@@ -217,6 +227,7 @@
             <div class="step-item">
               <div class="step-title">${st.title}</div>
               <div class="step-content">${st.html}</div>
+              ${stepSvgHtml}
               ${explainHtml}
               ${chipsHtml}
             </div>`;

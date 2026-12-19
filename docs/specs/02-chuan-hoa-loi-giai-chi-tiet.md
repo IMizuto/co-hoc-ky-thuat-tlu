@@ -21,8 +21,10 @@ Mỗi bài tập được trình bày theo **5 bước chuẩn TLU × 2 lớp**:
 - [x] **Bước 1.4:** Đồng bộ `notes/chuong-03.md` đủ Đề bài + 5 bước 2 lớp + Bảng kê lực/mômen + Đáp số + Bẫy; dừng để người dùng duyệt mẫu Chương 3.
 
 ### Đợt 2 — Nhân rộng Chương 1 & Chương 2 (15 bài + 10 hình SVG phụ)
-- [ ] Hỗ trợ trường `svgId` trong bước giải (`web/app.js` + `renderStepSvg` trong `web/svg-diagrams.js`) và chuẩn hóa 5 bước × 2 lớp cho Ch. 1 (`1-1` → `1-5`) và Ch. 2 (`2-1` → `2-10`) trên Web & Markdown; thống nhất làm tròn 3 CS có nghĩa (`2-6`, `2-7`).
-- [ ] Vẽ **10 hình SVG phụ đặt ngay trong bước giải** cho Chương 2: nhóm `2-1` → `2-5` vẽ riêng hệ trục, `(F_Rx, F_Ry)`, véctơ `F_R`, cung góc nhọn `α` và cung góc kết quả `θ` (CCW từ `+x` / trục `x'` / CW) kèm giải thích *vì sao `+180°`, `−30°`, hay lấy CW*; nhóm `2-6` → `2-10` vẽ riêng tâm mômen, `(Δx, Δy)` và mũi tên `CCW (+)/CW (−)`.
+- [x] **Bước 2.1:** Hạ tầng hình SVG phụ trong bước giải (`st.svgId` / `renderStepSvg` / `angleArc` / `stepSvgWrap` / CSS `.step-svg-box`) và chuẩn hóa 5 bước × 2 lớp cho 5 bài Chương 1 (`1-1` → `1-5`) trên Web (`chapters-statics.js`, `formulas.js`) & Markdown (`notes/chuong-01.md`); mở rộng `check_web.py` và `check_markdown.py`.
+- [x] **Bước 2.2:** Vẽ trọn bộ **10 hình SVG phụ** (`step-2-1` → `step-2-10`) cho Chương 2 trong `renderStepSvg`: nhóm `2-1` → `2-5` vẽ riêng hệ trục, `(F_Rx, F_Ry)`, véctơ `F_R`, cung góc nhọn `α` và cung góc kết quả `θ` (CCW từ `+x` / trục `x'` / CW) kèm giải thích *vì sao `+180°`, `−30°`, hay lấy CW*; nhóm `2-6` → `2-10` vẽ riêng tâm mômen, `(Δx, Δy)` và mũi tên `CCW (+)/CW (−)`.
+- [x] **Bước 2.3:** Chuẩn hóa 5 bước × 2 lớp cho 10 bài Chương 2 (`2-1` → `2-10`) trên Web (`chapters-statics.js`, `formulas.js`) gắn `svgId` + thống nhất 3 CS có nghĩa (`2-6`, `2-7`) + kiểm tra trực quan trên trình duyệt (kèm rà lại các nhãn SVG Ch. 3 đã dịch cuối Đợt 1).
+- [x] **Bước 2.4:** Đồng bộ 10 bài Chương 2 vào `notes/chuong-02.md` + bật `check_standard_chapter` cho `chuong-02.md` + nghiệm thu toàn bộ Đợt 2.
 
 ### Đợt 3 — Nhân rộng Chương 5 & Chương 6 (17 bài)
 - [ ] Chuẩn hóa 5 bước × 2 lớp cho Ch. 5 (`C5-1` → `C5-9`) và Ch. 6 (`6-1` → `6-8`) trên Web & Markdown; chuẩn hóa `<sub>` cho 10 câu Quiz trong `guides.js` và dọn `\"` thừa.
