@@ -60,12 +60,12 @@ window.TLU_GUIDES = {
       benefit: "Tách ngay a<sub>t</sub> = <span class=\"dot-sym\">v</span> và a<sub>n</sub> = v<sup>2</sup>/&rho;."
     },
     {
-      situation: "Con trượt chuyển động trên thanh đang quay (Bài 6-7, 6-8)",
+      situation: "Con trượt chuyển động trên thanh đang quay (Bài 6-13)",
       choice: "Hệ trục cực (<span class=\"vec\">e</span><sub>r</sub> dọc thanh, <span class=\"vec\">e</span><sub>&theta;</sub> theo chiều quay)",
       benefit: "Áp dụng ngay quy tắc xoay <span class=\"vec\">v</span><sub>r</sub> một góc 90&deg; theo chiều &omega; để ra chiều <span class=\"vec\">a</span><sub>C</sub>."
     }
   ],
-  sampleIds: ["3-8", "6-7"],
+  sampleIds: ["3-8", "6-13"],
   supports: [
     { id: "2D-1", group: "2D", name: "Dây cáp", unknowns: 1, reaction: "1 lực căng T dọc phương dây, luôn hướng kéo ra khỏi vật.", tip: "Chỉ chịu kéo, không bao giờ đẩy.", svgType: "cable" },
     { id: "2D-2", group: "2D", name: "Thanh không trọng lượng", unknowns: 1, reaction: "1 lực F dọc theo trục thanh nối.", tip: "Có thể chịu kéo hoặc chịu nén.", svgType: "link" },
@@ -98,9 +98,9 @@ window.TLU_GUIDES = {
     { id: 7, title: "Dùng công thức chuyển động đều cho gia tốc biến thiên", desc: "Thấy a = 2t &minus; 6 hoặc a = &minus;6t thì không được dùng v = v<sub>0</sub> + a&middot;t; bắt buộc lấy tích phân.", refView: "ch5", refProblem: "C5-1" },
     { id: 8, title: "Nhầm lẫn giữa Vị trí (s) và Tổng quãng đường (S)", desc: "Khi v(t) đổi dấu (v = 0 tại t = 6 s ở C5-1), vị trí s(11) = 80,7 m còn quãng đường đi được là 153 m.", refView: "ch5", refProblem: "C5-1" },
     { id: 9, title: "Quên cộng tọa độ ban đầu (x<sub>0</sub>, y<sub>0</sub>, z<sub>0</sub>) khi tích phân", desc: "Chất điểm xuất phát tại (3, 2, 5) ft hay vòi phun cao 3 ft so với đất phải cộng hằng số vị trí đầu vào kết quả.", refView: "ch5", refProblem: "C5-3" },
-    { id: 10, title: "Nghĩ điểm tiếp xúc C lăn không trượt có a<sub>C</sub> = 0", desc: "Tại điểm tiếp xúc sàn, v<sub>C</sub> = 0 nhưng gia tốc a<sub>C</sub> = &omega;<sup>2</sup>R hướng thẳng đứng lên tâm bánh xe.", refView: "ch6", refProblem: "6-3" },
-    { id: 11, title: "Đoán mò chiều gia tốc Coriolis", desc: "Không mặc định a<sub>C</sub> dương: luôn xoay véctơ <span class=\"vec\">v</span><sub>r</sub> một góc 90&deg; theo đúng chiều quay của &omega;.", refView: "ch6", refProblem: "6-8" },
-    { id: 12, title: "Quên hệ số 2 trong công thức Coriolis", desc: "Độ lớn gia tốc Coriolis trong bài toán phẳng là <strong>2</strong>&omega;v<sub>r</sub>, rất hay thiếu số 2 khi bấm máy nhanh.", refView: "ch6", refProblem: "6-7" }
+    { id: 10, title: "Nghĩ điểm tiếp xúc C lăn không trượt có a<sub>C</sub> = 0", desc: "Tại điểm tiếp xúc sàn, v<sub>C</sub> = 0 nhưng gia tốc a<sub>C</sub> = &omega;<sup>2</sup>R hướng thẳng đứng lên tâm bánh xe.", refView: "ch6", refProblem: "6-11" },
+    { id: 11, title: "Đoán mò chiều gia tốc Coriolis", desc: "Không mặc định a<sub>C</sub> dương: luôn xoay véctơ <span class=\"vec\">v</span><sub>r</sub> một góc 90&deg; theo đúng chiều quay của &omega;.", refView: "ch6", refProblem: "6-13" },
+    { id: 12, title: "Quên hệ số 2 trong công thức Coriolis", desc: "Độ lớn gia tốc Coriolis trong bài toán phẳng là <strong>2</strong>&omega;v<sub>r</sub>, rất hay thiếu số 2 khi bấm máy nhanh.", refView: "ch6", refProblem: "6-13" }
   ],
   quiz: [
     {
@@ -149,7 +149,7 @@ window.TLU_GUIDES = {
       q: "8. Nếu phương của v<sub>A</sub> và v<sub>B</sub> trên thanh cứng AB song song nhau, còn hai đường vuông góc với v<sub>A</sub>, v<sub>B</sub> không trùng nhau (cách nhau khác 0), Tâm vận tốc tức thời I ở đâu?",
       options: ["Tại trung điểm AB", "Tại vô cực (thanh tịnh tiến tức thời, &omega; = 0)", "Tại điểm A", "Không xác định được vận tốc"],
       answerIndex: 1,
-      explain: "Hai đường vuông góc song song cắt nhau ở vô cực &rArr; &omega; = 0 và mọi điểm trên thanh có cùng véctơ vận tốc (như Bài 6-5)."
+      explain: "Hai đường vuông góc song song cắt nhau ở vô cực &rArr; &omega; = 0 và mọi điểm trên thanh có cùng véctơ vận tốc (thanh chuyển động tịnh tiến tức thời tại vị trí đó)."
     },
     {
       q: "9. Một đĩa quay CÙNG chiều kim đồng hồ (CW). Hạt P trượt dọc bán kính hướng TỪ NGOÀI VÀO TÂM. Chiều gia tốc Coriolis a<sub>C</sub> hướng về đâu?",

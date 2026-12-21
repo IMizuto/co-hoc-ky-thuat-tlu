@@ -440,7 +440,7 @@
 
     return `
       <div class="page-header">
-        <p class="page-eyebrow">Sổ tay Ôn tập &middot; 5 Chương (42 Bài)</p>
+        <p class="page-eyebrow">Sổ tay Ôn tập &middot; 5 Chương (47 Bài)</p>
         <h1>Cẩm nang Tư duy, Vẽ hình, Trục tự do &amp; Trình bày Tự luận</h1>
         <p>Quy trình chuẩn hóa cho cả 5 chương Cơ học Kỹ thuật ĐH Thủy lợi (Ch. 1, 2, 3, 5, 6 &mdash; lớp không học Ch. 4).</p>
       </div>
@@ -466,7 +466,7 @@
       </section>
 
       <section class="card">
-        <h2>Hai Bài Mẫu Tự luận 10/10 Điểm (Bài 3-8 Tĩnh học &amp; Bài 6-7 Coriolis)</h2>
+        <h2>Hai Bài Mẫu Tự luận 10/10 Điểm (Bài 3-8 Tĩnh học &amp; Bài 6-13 Coriolis)</h2>
         <p>Đã mở sẵn đầy đủ 5 bước giải liền mạch, hộp Giải thích Vì sao và sơ đồ SVG tương tác để bạn xem cách trình bày mẫu.</p>
       </section>
       ${samplesHtml}
@@ -669,12 +669,12 @@
     }
     return `
       <div class="page-header">
-        <p class="page-eyebrow">Tìm kiếm &middot; 42 Bài tập</p>
+        <p class="page-eyebrow">Tìm kiếm &middot; 47 Bài tập</p>
         <h1>Kết quả tìm kiếm: "${query}"</h1>
         <p>Tìm thấy ${hits.length} bài tập phù hợp trong 5 chương.</p>
       </div>
       ${hits.length === 0
-        ? `<div class="card"><p>Không có bài nào khớp từ khóa "${query}". Thử tìm theo mã bài (<code>2-4</code>, <code>3-8</code>, <code>C5-6</code>, <code>6-7</code>) hoặc chủ đề (<code>Coriolis</code>, <code>puli</code>, <code>ngàm</code>).</p></div>`
+        ? `<div class="card"><p>Không có bài nào khớp từ khóa "${query}". Thử tìm theo mã bài (<code>2-4</code>, <code>3-8</code>, <code>C5-6</code>, <code>6-13</code>) hoặc chủ đề (<code>Coriolis</code>, <code>puli</code>, <code>ngàm</code>).</p></div>`
         : hits.map(({ ch, p }) => renderProblemCard(p, ch.id)).join("")
       }
     `;
