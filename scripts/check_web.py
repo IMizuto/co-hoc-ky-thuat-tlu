@@ -1,6 +1,6 @@
 """Kiểm tra toàn bộ tệp web trong D:\\CoHocKyThuat_TLU\\web:
 1. Không chứa ký tự '$', lệnh LaTeX thô, hoặc ký tự tổ hợp gây ô vuông trên Windows.
-2. Đủ 42 bài tập (25 Tĩnh học + 17 Động học) và đủ 20 loại liên kết.
+2. Đủ 47 bài tập (25 Tĩnh học + 22 Động học) và đủ 20 loại liên kết.
 """
 
 import glob
@@ -45,7 +45,7 @@ def main() -> None:
     quiz_cnt = len(re.findall(r'answerIndex:\s*\d+', gd))
 
     assert len(statics_ids) == 25, f"Expected 25 statics, got {len(statics_ids)}"
-    assert len(kin_ids) == 17, f"Expected 17 kinematics, got {len(kin_ids)}"
+    assert len(kin_ids) == 22, f"Expected 22 kinematics, got {len(kin_ids)}"
     assert len(sup_ids) == 20, f"Expected 20 supports, got {len(sup_ids)}"
     assert quiz_cnt == 10, f"Expected 10 quiz questions, got {quiz_cnt}"
 
@@ -66,7 +66,7 @@ def main() -> None:
     const allChapters = [...window.TLU_STATICS, ...window.TLU_KINEMATICS];
     const probMap = {};
     let stepSvgCount = 0;
-    let std42Count = 0;
+    let std47Count = 0;
     for (const ch of allChapters) {
       for (const prob of ch.problems) {
         probMap[prob.id] = prob;
@@ -94,7 +94,7 @@ def main() -> None:
         if (!hasForceTable) {
           throw new Error('Missing .force-table in ' + prob.id);
         }
-        std42Count++;
+        std47Count++;
       }
     }
     const quizList = window.TLU_GUIDES.quiz || [];
@@ -138,7 +138,7 @@ def main() -> None:
     }
     console.log('FORMULAS_OK:', window.TLU_FORMULAS.length, 'mapped_problems:', pids.length);
     console.log('STEP_SVG_OK:', stepSvgCount);
-    console.log('ALL_42_STANDARD_OK:', std42Count);
+    console.log('ALL_47_STANDARD_OK:', std47Count);
     console.log('QUIZ_HTML_OK:', quizList.length);
     console.log('SUPPORTS_SVG_OK:', supports.length);
     """ % repr(all_pids)

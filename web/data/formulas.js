@@ -349,7 +349,7 @@
         "<strong>&alpha;:</strong> gia tốc góc (rad/s<sup>2</sup>)",
         "<strong>r:</strong> khoảng cách từ điểm P đến tâm quay"
       ],
-      whenToUse: "Bánh đà, rô-to, đĩa hoặc thanh quay quanh 1 chốt cố định (Bài 6-1, 6-2).",
+      whenToUse: "Bánh đà, rô-to, đĩa hoặc thanh quay quanh 1 chốt cố định (Bài 6-1, 6-2, 6-3).",
       memoryTip: "Luôn đổi tốc độ quay về rad/s trước khi tính v<sub>P</sub> và a<sub>n</sub>; số vòng quay N = &theta;/(2&pi;)."
     },
     {
@@ -364,7 +364,7 @@
         "<strong>r<sub>A</sub>, r<sub>B</sub>:</strong> bán kính vòng chia hai bánh răng ăn khớp",
         "<strong>Vật treo dây:</strong> v<sub>M</sub> = &omega;r<sub>trống</sub>, a<sub>M</sub> = &alpha;r<sub>trống</sub>"
       ],
-      whenToUse: "Hệ truyền động bánh răng, puli đai hoặc trống tời kéo vật thẳng đứng (Bài 6-2).",
+      whenToUse: "Hệ truyền động bánh răng, puli đai hoặc trống tời kéo vật thẳng đứng (Bài 6-2, 6-3, 6-9).",
       memoryTip: "Vật M đi thẳng đứng theo dây nên gia tốc của nó chỉ là &alpha;r<sub>trống</sub> (không cộng &omega;<sup>2</sup>r<sub>trống</sub>)."
     },
     {
@@ -379,7 +379,7 @@
         "<strong>v<sub>O</sub>, a<sub>O</sub>:</strong> vận tốc và gia tốc của tâm bánh xe O",
         "<strong>R:</strong> bán kính bánh xe"
       ],
-      whenToUse: "Tìm vận tốc, gia tốc các điểm trên bánh xe hoặc tang trống lăn không trượt (Bài 6-3).",
+      whenToUse: "Tìm vận tốc, gia tốc các điểm trên bánh xe hoặc tang trống lăn không trượt (Bài 6-6, 6-11).",
       memoryTip: "Tại điểm tiếp xúc sàn C, v<sub>C</sub> = 0 nhưng gia tốc a<sub>C</sub> KHÔNG bằng 0 mà bằng &omega;<sup>2</sup>R hướng thẳng lên tâm!"
     },
     {
@@ -393,7 +393,7 @@
         "<strong>Tâm I:</strong> giao điểm 2 đường thẳng lần lượt &perp; <span class=\"vec\">v</span><sub>A</sub> tại A và &perp; <span class=\"vec\">v</span><sub>B</sub> tại B",
         "<strong>Trường hợp I = &infin;:</strong> 2 đường vuông góc song song nhau &rArr; &omega; = 0, <span class=\"vec\">v</span><sub>A</sub> = <span class=\"vec\">v</span><sub>B</sub>"
       ],
-      whenToUse: "Tìm nhanh vận tốc góc thanh và vận tốc các điểm trên cơ cấu 2D (Bài 6-4, 6-5).",
+      whenToUse: "Tìm nhanh vận tốc góc thanh và vận tốc các điểm trên cơ cấu 2D (Bài 6-4 &rarr; 6-10).",
       memoryTip: "Tâm I chỉ dùng để tìm <strong>vận tốc</strong> (v<sub>I</sub> = 0), KHÔNG dùng trực tiếp để tính gia tốc (vì gia tốc tại I khác 0)."
     },
     {
@@ -408,7 +408,7 @@
         "<strong><span class=\"vec\">r</span><sub>A/B</sub>:</strong> véctơ từ điểm gốc đã biết B hướng tới điểm cần tìm A",
         "<strong>&minus;&omega;<sup>2</sup><span class=\"vec\">r</span><sub>A/B</sub>:</strong> thành phần pháp tuyến luôn hướng từ A về B"
       ],
-      whenToUse: "Tính gia tốc góc &alpha; và gia tốc các điểm trên thanh truyền, thanh trượt (Bài 6-3, 6-6).",
+      whenToUse: "Tính gia tốc góc &alpha; và gia tốc các điểm trên thanh truyền, thanh trượt (Bài 6-11, 6-12).",
       memoryTip: "Phải tính xong &omega; bằng Tâm I hoặc vận tốc tương đối trước khi thay vào &minus;&omega;<sup>2</sup><span class=\"vec\">r</span><sub>A/B</sub>; đừng quên dấu trừ ở số hạng này."
     },
     {
@@ -423,7 +423,7 @@
         "<strong><span class=\"vec\">v</span><sub>e</sub>:</strong> vận tốc theo (vận tốc điểm trùng trên thanh/đĩa quay)",
         "<strong><span class=\"vec\">v</span><sub>r</sub>:</strong> vận tốc tương đối (trượt dọc theo thanh/rãnh)"
       ],
-      whenToUse: "Con trượt hoặc hạt nhỏ trượt dọc theo thanh/rãnh đang quay (Bài 6-7, 6-8).",
+      whenToUse: "Con trượt hoặc hạt nhỏ trượt dọc theo thanh/rãnh đang quay (Bài 6-13).",
       memoryTip: "Gắn ngay cặp trục cực (<span class=\"vec\">e</span><sub>r</sub>, <span class=\"vec\">e</span><sub>&theta;</sub>) tại con trượt: v<sub>r</sub> dọc <span class=\"vec\">e</span><sub>r</sub>, v<sub>e</sub> dọc <span class=\"vec\">e</span><sub>&theta;</sub>."
     },
     {
@@ -439,7 +439,7 @@
         "<strong>a<sub>e</sub><sup>t</sup> = &alpha;r:</strong> vuông góc bán kính, cùng chiều &alpha;",
         "<strong>Chiều <span class=\"vec\">a</span><sub>C</sub>:</strong> xoay véctơ <span class=\"vec\">v</span><sub>r</sub> một góc 90&deg; theo chiều quay của <span class=\"vec\">&omega;</span>"
       ],
-      whenToUse: "Tìm gia tốc tuyệt đối của vật trượt trên hệ quy chiếu đang quay (Bài 6-7, 6-8).",
+      whenToUse: "Tìm gia tốc tuyệt đối của vật trượt trên hệ quy chiếu đang quay (Bài 6-13).",
       memoryTip: "Nhớ đủ <strong>4 số hạng</strong> và hệ số <strong>2</strong> trong 2&omega;v<sub>r</sub>. Luôn dùng quy tắc xoay <span class=\"vec\">v</span><sub>r</sub> đi 90&deg; theo chiều &omega; để không bao giờ ngược dấu!"
     }
   ];
@@ -489,13 +489,18 @@
     "C5-9": [["nt-coords"], ["nt-coords"], ["nt-coords"], ["nt-coords"], ["nt-coords"]],
 
     "6-1": [["rot-fixed"], ["rot-fixed"], ["rot-fixed"], ["rot-fixed"], ["rot-fixed"]],
-    "6-2": [["rot-fixed"], ["gear-mesh"], ["gear-mesh"], ["gear-mesh"], ["gear-mesh"]],
-    "6-3": [["roll-noslip"], ["roll-noslip", "rel-acc"], ["roll-noslip", "rel-acc"], ["rel-acc"], ["ic-method", "roll-noslip"]],
-    "6-4": [["ic-method"], ["ic-method"], ["ic-method"], ["ic-method"], ["ic-method"]],
-    "6-5": [["rot-fixed"], ["ic-method"], ["ic-method"], ["ic-method"], ["ic-method"]],
-    "6-6": [["rel-acc"], ["rel-acc"], ["rel-acc"], ["rel-acc"], ["chain-rule"]],
-    "6-7": [["coriolis-vel"], ["coriolis-vel", "coriolis-acc"], ["coriolis-vel", "coriolis-acc"], ["coriolis-acc"], ["coriolis-acc"]],
-    "6-8": [["coriolis-vel"], ["coriolis-vel", "coriolis-acc"], ["coriolis-vel", "coriolis-acc"], ["coriolis-acc"], ["coriolis-acc"]]
+    "6-2": [["rot-fixed"], ["rot-fixed", "gear-mesh"], ["gear-mesh"], ["rot-fixed", "gear-mesh"], ["gear-mesh"]],
+    "6-3": [["rot-fixed"], ["gear-mesh"], ["gear-mesh"], ["rot-fixed", "gear-mesh"], ["gear-mesh"]],
+    "6-4": [["rot-fixed"], ["ic-method"], ["ic-method"], ["ic-method", "rot-fixed"], ["ic-method"]],
+    "6-5": [["rot-fixed"], ["ic-method"], ["ic-method"], ["ic-method", "rot-fixed"], ["ic-method"]],
+    "6-6": [["roll-noslip"], ["ic-method", "roll-noslip"], ["ic-method"], ["ic-method", "roll-noslip"], ["ic-method"]],
+    "6-7": [["rot-fixed"], ["ic-method"], ["ic-method"], ["ic-method", "rot-fixed"], ["ic-method"]],
+    "6-8": [["rot-fixed"], ["ic-method"], ["ic-method"], ["ic-method", "rot-fixed"], ["ic-method"]],
+    "6-9": [["gear-mesh"], ["gear-mesh"], ["gear-mesh"], ["gear-mesh"], ["gear-mesh"]],
+    "6-10": [["rot-fixed"], ["ic-method"], ["ic-method"], ["ic-method", "rot-fixed"], ["ic-method"]],
+    "6-11": [["roll-noslip"], ["roll-noslip", "rel-acc"], ["roll-noslip", "rel-acc"], ["rel-acc"], ["ic-method", "roll-noslip"]],
+    "6-12": [["ic-method", "rel-acc"], ["rel-acc"], ["rel-acc"], ["rel-acc"], ["chain-rule"]],
+    "6-13": [["coriolis-vel"], ["coriolis-vel", "coriolis-acc"], ["coriolis-vel", "coriolis-acc"], ["coriolis-acc"], ["coriolis-acc"]]
   };
 
   window.TLU_FORMULAS = FORMULAS;

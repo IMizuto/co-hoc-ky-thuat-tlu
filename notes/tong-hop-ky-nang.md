@@ -50,8 +50,8 @@ Hơn 35% bài tập PDF của TLU trích từ sách Hibbeler dùng hệ Anh (`lb
 
 ### 3.2. Vẽ Hình cho Động học (Chương 5 & 6)
 - **Hệ tự nhiên `(n, t)` (Bài `C5-7`, `C5-8`):** Vẽ **v** tiếp xúc đường cong ⇒ đặt `+t` theo **v** ⇒ vẽ `+n` vuông góc `+t` **chỉ vào lòng cung cong**. Chiếu ngay góc giữa **a** và `+t`.
-- **Tâm vận tốc tức thời `I` (Bài `6-4`, `6-5`):** Vẽ 2 mũi tên **v_A, v_B** trước ⇒ tại chân mỗi mũi tên dựng nét đứt **vuông góc** ⇒ đánh dấu giao điểm `I` ⇒ nối `IA, IB, IM` thành tam giác vuông/đồng dạng để đọc tay đòn.
-- **Coriolis (Bài `6-7`, `6-8`):** Vẽ 2 trục `(e_r, e_θ)` ngay tại con trượt `M`; vẽ 4 mũi tên **a_e^n** (vào `O`), **a_e^t** (theo `α`), **a_r** (theo **v_r** nếu nhanh dần), và **a_C** (xoay **v_r** đi `90°` theo chiều `ω`).
+- **Tâm vận tốc tức thời `I` (Bài `6-4 → 6-10`):** Vẽ 2 mũi tên **v_A, v_B** trước ⇒ tại chân mỗi mũi tên dựng nét đứt **vuông góc** ⇒ đánh dấu giao điểm `I` ⇒ nối `IA, IB, IM` thành tam giác vuông/đồng dạng để đọc tay đòn.
+- **Coriolis (Bài `6-13`):** Vẽ 2 trục `(e_r, e_θ)` ngay tại con trượt `M`; vẽ 4 mũi tên **a_e^n** (vào `O`), **a_e^t** (theo `α`), **a_r** (theo **v_r** nếu nhanh dần), và **a_C** (xoay **v_r** đi `90°` theo chiều `ω`).
 
 ---
 
@@ -62,7 +62,7 @@ Hơn 35% bài tập PDF của TLU trích từ sách Hibbeler dùng hệ Anh (`lb
 | Vật có khớp bản lề `A` (2 ẩn) + con lăn `B` (1 ẩn) | Đặt tâm lấy mômen tại **`A`** (`∑M_A = 0`) | Triệt tiêu ngay 2 ẩn `A_x, A_y`, tìm ra `N_B` chỉ bằng 1 dòng |
 | Lực đặt **vuông góc** với thanh xiên (Bài `3-10`: `6 kN`) | Lấy cánh tay đòn trực tiếp dọc thanh (`0,4 m`) | Không cần chiếu `6 kN` ra `(x, y)` trong phương trình mômen |
 | Hệ có lực nằm dọc hoặc vuông góc trục nghiêng `x'` (Bài `2-4`, `1-5`) | Chọn hệ trục tự do `(x', y')` xoay theo trục nghiêng | Giảm số lần bấm lượng giác `sin, cos` |
-| Bài toán con trượt trên thanh quay (Bài `6-7`, `6-8`) | Gắn hệ trục cực `(e_r, e_θ)` tại vị trí tức thời của con trượt | Tách gọn chuyển động hướng tâm (`e_r`) và tiếp tuyến (`e_θ`) |
+| Bài toán con trượt trên thanh quay (Bài `6-13`) | Gắn hệ trục cực `(e_r, e_θ)` tại vị trí tức thời của con trượt | Tách gọn chuyển động hướng tâm (`e_r`) và tiếp tuyến (`e_θ`) |
 | Cần kiểm chứng kết quả giải Tĩnh học | Tính thêm `∑M_B = 0` quanh một điểm khác `A` | Nếu bằng `0` tuyệt đối ⇒ chắc chắn 100% không sai dấu hay nhầm tay đòn |
 
 ---
@@ -105,7 +105,7 @@ Hơn 35% bài tập PDF của TLU trích từ sách Hibbeler dùng hệ Anh (`lb
 
 ---
 
-### Mẫu 2 — Phần Động học (Trình bày mẫu cho Bài `6-7`)
+### Mẫu 2 — Phần Động học (Trình bày mẫu cho Bài `6-13`)
 > **Đề bài:** Thanh `OA` quay CCW với `ω = 4 rad/s`, `α = 2 rad/s²`. Con trượt `M` ở `r = 0,5 m` đi ra xa `O` với `v_r = 1,5 m/s`, `a_r = 3 m/s²`. Tìm `v_a` và `a_a`.
 
 **Bài làm:**
@@ -145,7 +145,7 @@ Hơn 35% bài tập PDF của TLU trích từ sách Hibbeler dùng hệ Anh (`lb
 6. **Quên lực căng đầu thứ 2 của dây qua puli:** Dây vắt qua puli kéo vật tại **cả hai đầu** (Bài `3-7`).
 7. **Áp dụng `v = v₀ + a·t` cho gia tốc biến thiên:** Khi thấy `a = 2t - 6` hay `a = -6t` bắt buộc **tích phân** (Bài `C5-1`, `C5-2`).
 8. **Nhầm "Vị trí (`s`)" với "Quãng đường (`S`)":** Khi `v(t)` đổi dấu phải tách đoạn tại `v = 0` (Bài `C5-1`).
-9. **Tưởng `v_C = 0 ⇒ a_C = 0` ở bánh xe lăn không trượt:** Điểm tiếp xúc sàn có `v_C = 0` nhưng **`a_C = ω²·R` hướng thẳng lên** (Bài `6-3`).
+9. **Tưởng `v_C = 0 ⇒ a_C = 0` ở bánh xe lăn không trượt:** Điểm tiếp xúc sàn có `v_C = 0` nhưng **`a_C = ω²·R` hướng thẳng lên** (Bài `6-11`).
 10. **Quên cộng gia tốc tiếp tuyến/pháp tuyến hoặc mất dấu `-` trong `-ω²·r_B/A`:** Thành phần pháp tuyến luôn hướng **về điểm gốc `A`**.
 11. **Đoán sai chiều gia tốc Coriolis `a_C`:** Phải xoay **v_r** đi `90°` **theo chiều `ω`**, tuyệt đối không mặc định lúc nào cũng dương.
 12. **Quên hệ số `2` trong Coriolis:** `a_C = 2·ω·v_r`, rất hay quên số `2` khi thế số vội!

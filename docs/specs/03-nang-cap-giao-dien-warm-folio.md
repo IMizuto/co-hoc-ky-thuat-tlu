@@ -9,7 +9,7 @@
   - Font: Google Fonts `Newsreader` + `Be Vietnam Pro` (`display=swap`), tự fallback về `Cambria` / `Segoe UI` / `Cambria Math` khi mất mạng.
   - Không dùng emoji làm icon nút (dùng inline SVG nét mảnh có `aria-label`).
   - Không dùng `transition: all`; chỉ animate `transform`/`opacity` (`120–180ms`, `prefers-reduced-motion`).
-  - Không vi phạm `scripts/check_web.py` (cấm `$` thô ngoài `${`, LaTeX thô, ký tự tổ hợp Unicode `\u0307`, `\u0308`, `\u20d7`).
+  - Không vi phạm `scripts/check_web.py` (cấm ký hiệu đô la thô ngoài mẫu chuỗi JS, LaTeX thô, ký tự tổ hợp Unicode `\u0307`, `\u0308`, `\u20d7`).
   - Không lồng thẻ (card trong card); dùng đường kẻ mảnh `hairline` và mảng nền dịu phân tách nội dung.
 
 ## Quyết định thiết kế đã chốt (`/grill-me`)
