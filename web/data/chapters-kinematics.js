@@ -5,23 +5,72 @@ window.TLU_KINEMATICS = [
     title: "Động học Chất điểm",
     subtitle: "Chuyển động thẳng, Đề-các 3D, Ném xiên & Hệ tự nhiên (n-t) — 9 bài PDF (C5-1 \u2192 C5-9)",
     theoryHtml: `
-      <h3>1. Chuyển động thẳng — Bảng chọn tích phân nhanh</h3>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Đề bài cho</th><th>Công thức dùng ngay</th><th>Lưu ý bắt buộc</th></tr></thead>
-          <tbody>
-            <tr><td><span class="math">a = f(t)</span></td><td><span class="math">&int;dv = &int;a(t)dt</span> rồi <span class="math">&int;ds = &int;v(t)dt</span></td><td>Không dùng <span class="math">v = v<sub>0</sub> + at</span> khi a phụ thuộc t</td></tr>
-            <tr><td><span class="math">a = f(v)</span></td><td><span class="math">dt = dv/a(v)</span> hoặc <span class="math">ds = v&middot;dv/a(v)</span></td><td>Khử t bằng <span class="math">a&middot;ds = v&middot;dv</span></td></tr>
-            <tr><td><span class="math">a = f(s)</span></td><td><span class="math">&frac12;(v<sup>2</sup> &minus; v<sub>0</sub><sup>2</sup>) = &int;a(s)ds</span></td><td>Chú ý cộng điều kiện đầu <span class="math">v<sub>0</sub>, s<sub>0</sub></span></td></tr>
-          </tbody>
-        </table>
+      <div class="lecture-section">
+        <h3>1. Bức tranh tổng quan &amp; Bản chất vật lý</h3>
+        <p>Khác với Tĩnh học (vật đứng yên), Động học mô tả <strong>hình học của chuyển động</strong> (vị trí, vận tốc, gia tốc ở đâu và thay đổi nhanh đến mức nào) mà chưa cần xét đến lực gây ra nó. Để chọn đúng công thức, bạn chỉ cần hỏi một câu: <em>vật đang chạy thẳng hay chạy cong, và đề đang dùng hệ tọa độ nào?</em></p>
+        <div class="lecture-callout">
+          <strong>Ba góc nhìn (hệ tọa độ) của Chương 5:</strong>
+          (1) <strong>Đường thẳng (s)</strong> khi vật chạy dọc 1 ray;
+          (2) <strong>Đề-các (x, y, z)</strong> khi biết quỹ đạo <span class="math">y(x)</span>, thành phần 3D <span class="math">i, j, k</span> hoặc bài toán ném xiên;
+          (3) <strong>Tự nhiên (n, t)</strong> khi gắn trục chạy ngay theo vật trên đường cong để dễ tách &ldquo;tăng tốc độ&rdquo; (<span class="math">a<sub>t</sub></span>) khỏi &ldquo;bẻ lái đổi hướng&rdquo; (<span class="math">a<sub>n</sub></span>).
+        </div>
       </div>
-      <h3>2. Hệ Đề-các 3D, Ném xiên &amp; Hệ tự nhiên (n, t)</h3>
-      <ul>
-        <li><strong>Đề-các:</strong> <span class="math"><span class="vec">v</span> = <span class="dot-sym">x</span><span class="vec">i</span> + <span class="dot-sym">y</span><span class="vec">j</span> + <span class="dot-sym">z</span><span class="vec">k</span></span>; <span class="math"><span class="vec">a</span> = <span class="ddot-sym">x</span><span class="vec">i</span> + <span class="ddot-sym">y</span><span class="vec">j</span> + <span class="ddot-sym">z</span><span class="vec">k</span></span>. Nếu có quỹ đạo <span class="math">F(x, y) = 0</span>, đạo hàm hai vế theo t (Chain Rule).</li>
-        <li><strong>Ném xiên:</strong> <span class="math">x = x<sub>0</sub> + (v<sub>0</sub>cos&theta;)t</span>; <span class="math">y = y<sub>0</sub> + (v<sub>0</sub>sin&theta;)t &minus; &frac12;gt<sup>2</sup></span> (chú ý <span class="math">g = 32,2 ft/s<sup>2</sup></span> nếu dùng ft!).</li>
-        <li><strong>Hệ tự nhiên (n, t):</strong> Trục <strong>+t</strong> cùng chiều <span class="math"><span class="vec">v</span></span>; trục <strong>+n</strong> hướng vào tâm cong. <span class="math">a<sub>t</sub> = <span class="dot-sym">v</span></span>, <span class="math">a<sub>n</sub> = v<sup>2</sup>/&rho;</span>, <span class="math">a = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">a<sub>t</sub><sup>2</sup> + a<sub>n</sub><sup>2</sup></span></span></span>.</li>
-      </ul>
+
+      <div class="lecture-section">
+        <h3>2. Giải mã Thông số, Ký hiệu &amp; Quy ước dấu</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Ký hiệu</th><th>Tên gọi</th><th>Đơn vị (SI / US)</th><th>Ý nghĩa &amp; Quy ước dấu</th></tr></thead>
+            <tbody>
+              <tr><td><strong>s, s<sub>0</sub></strong></td><td>Vị trí &amp; vị trí đầu</td><td>m / ft</td><td>Tọa độ đại số dọc trục; khác với tổng quãng đường S<sub>T</sub> (cộng trị tuyệt đối)</td></tr>
+              <tr><td><strong>v, v<sub>0</sub></strong></td><td>Vận tốc &amp; v đầu</td><td>m/s / ft/s</td><td>v = ds/dt; luôn tiếp tuyến quỹ đạo; v = 0 là lúc dừng/đổi chiều</td></tr>
+              <tr><td><strong><span class="dot-sym">x</span>, <span class="ddot-sym">x</span></strong></td><td>Đạo hàm Newton</td><td>m/s, m/s<sup>2</sup></td><td>1 chấm = bậc 1 theo t (v<sub>x</sub>); 2 chấm = bậc 2 theo t (a<sub>x</sub>)</td></tr>
+              <tr><td><strong>&rho;</strong></td><td>Bán kính cong</td><td>m / ft</td><td>Bán kính đường tròn mật tiếp tại điểm xét; tính từ &rho; = v<sup>2</sup>/a<sub>n</sub></td></tr>
+              <tr><td><strong>a<sub>t</sub>, a<sub>n</sub></strong></td><td>Gia tốc tiếp / pháp</td><td>m/s<sup>2</sup> / ft/s<sup>2</sup></td><td>a<sub>t</sub> = <span class="dot-sym">v</span> (đổi độ lớn v); a<sub>n</sub> = v<sup>2</sup>/&rho; (đổi hướng, luôn hướng tâm cong)</td></tr>
+              <tr><td><strong>g</strong></td><td>Trọng trường</td><td>9,81 m/s<sup>2</sup> / 32,2 ft/s<sup>2</sup></td><td>Ném xiên với +y hướng lên: a<sub>x</sub> = 0, a<sub>y</sub> = &minus;g</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lecture-section">
+        <h3>3. Giảng giải 3 Nhóm Công thức &amp; Ví dụ nhanh</h3>
+        <p><strong>(a) Chuyển động thẳng có gia tốc biến đổi:</strong> Sai lầm lớn nhất của sinh viên là bê nguyên <span class="math">v = v<sub>0</sub> + at</span> cho mọi bài. Công thức đó chỉ đúng khi <span class="math">a</span> là <em>hằng số</em>! Khi <span class="math">a</span> thay đổi, chọn tích phân theo đúng bảng sau:</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Đề bài cho</th><th>Công thức dùng ngay</th><th>Lưu ý bắt buộc</th></tr></thead>
+            <tbody>
+              <tr><td><span class="math">a = f(t)</span></td><td><span class="math">&int;dv = &int;a(t)dt</span> rồi <span class="math">&int;ds = &int;v(t)dt</span></td><td>Luôn đặt cận từ điều kiện đầu (t<sub>0</sub>, v<sub>0</sub>, s<sub>0</sub>)</td></tr>
+              <tr><td><span class="math">a = f(v)</span></td><td><span class="math">dt = dv/a(v)</span> hoặc <span class="math">ds = v&middot;dv/a(v)</span></td><td>Dùng <span class="math">a&middot;ds = v&middot;dv</span> để khử thời gian t</td></tr>
+              <tr><td><span class="math">a = f(s)</span></td><td><span class="math">&frac12;(v<sup>2</sup> &minus; v<sub>0</sub><sup>2</sup>) = &int;a(s)ds</span></td><td>Thường tách v theo dấu khi vật đảo chiều</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>(b) Đề-các 3D &amp; Ném xiên:</strong> Tách hoàn toàn 3 phương độc lập: <span class="math"><span class="vec">v</span> = <span class="dot-sym">x</span><span class="vec">i</span> + <span class="dot-sym">y</span><span class="vec">j</span> + <span class="dot-sym">z</span><span class="vec">k</span></span>; <span class="math"><span class="vec">a</span> = <span class="ddot-sym">x</span><span class="vec">i</span> + <span class="ddot-sym">y</span><span class="vec">j</span> + <span class="ddot-sym">z</span><span class="vec">k</span></span>. Với bài ném xiên, thời gian bay <span class="math">t</span> là <em>cầu nối duy nhất</em> giữa phương ngang (<span class="math">x = x<sub>0</sub> + v<sub>0x</sub>t</span>) và phương đứng (<span class="math">y = y<sub>0</sub> + v<sub>0y</sub>t &minus; &frac12;gt<sup>2</sup></span>).</li>
+          <li><strong>(c) Hệ tự nhiên (n, t):</strong> Chiếu véctơ gia tốc <span class="math"><span class="vec">a</span></span> lên tiếp tuyến (+t) và pháp tuyến (+n): nếu <span class="math"><span class="vec">a</span></span> hợp +t góc <span class="math">&theta;</span> thì <span class="math">a<sub>t</sub> = a&middot;cos&theta;</span> và <span class="math">a<sub>n</sub> = a&middot;sin&theta;</span> &rArr; <span class="math">&rho; = v<sup>2</sup>/a<sub>n</sub></span>.</li>
+        </ul>
+        <div class="lecture-example">
+          <strong>Ví dụ nhanh (vì sao phải biết g theo hệ Anh?):</strong> Ở <em>Bài C5-6</em>, vòi nước cao <span class="math">3 ft</span> bắn tới tường cách <span class="math">15 ft</span> với <span class="math">v<sub>C</sub> = 48 ft/s</span>. Nếu quên đổi sang <span class="math">g = 32,2 ft/s<sup>2</sup></span> mà lấy nhầm <span class="math">9,81</span>, chiều cao <span class="math">h</span> sẽ sai hoàn toàn (kết quả đúng: <span class="math">t = 0,408 s &rArr; h = 12,9 ft</span>).
+        </div>
+      </div>
+
+      <div class="lecture-section">
+        <h3>4. Quy trình nhận dạng &amp; Bẫy mất điểm Chương 5</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Dấu hiệu trong đề</th><th>Hệ trục &amp; Phương pháp</th><th>Luyện ngay</th></tr></thead>
+            <tbody>
+              <tr><td>Cho a(t) trên đường thẳng</td><td>Tích phân bậc 1 &rarr; v(t), bậc 2 &rarr; s(t)</td><td>C5-1, C5-2</td></tr>
+              <tr><td>Véctơ i, j, k trong không gian</td><td>Tích phân hoặc đạo hàm từng trục độc lập</td><td>C5-3, C5-4</td></tr>
+              <tr><td>Cho phương trình quỹ đạo F(x, y) = 0</td><td>Đạo hàm hàm hợp (Chain Rule) 2 lần theo t</td><td>C5-5</td></tr>
+              <tr><td>Vật bay / bắn xiên không cản gió</td><td>Gốc O dưới vị trí bắn, a<sub>x</sub> = 0, a<sub>y</sub> = &minus;g</td><td>C5-6</td></tr>
+              <tr><td>Đường cong, góc giữa a &amp; tiếp tuyến, hỏi &rho;</td><td>Hệ tự nhiên (n, t): a<sub>t</sub> = <span class="dot-sym">v</span>, a<sub>n</sub> = v<sup>2</sup>/&rho;</td><td>C5-7 &rarr; C5-9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Bẫy hay gặp:</strong> (1) Nhầm <em>vị trí</em> s(t) với <em>quãng đường đi được</em> S<sub>T</sub> khi vận tốc có đổi dấu; (2) Dùng nhầm g = 9,81 cho đơn vị ft; (3) Quên rằng dù xe chạy <em>tốc độ đều</em> (<span class="math">a<sub>t</sub> = 0</span>) nhưng vào cua vẫn có gia tốc pháp tuyến <span class="math">a<sub>n</sub> = v<sup>2</sup>/&rho; &ne; 0</span>.</p>
+      </div>
     `,
     problems: [
       {
@@ -735,15 +784,60 @@ window.TLU_KINEMATICS = [
     title: "Động học Vật rắn & Chuyển động Phức hợp",
     subtitle: "10 bài tập PDF chuẩn TLU/Hibbeler (6-1 \u2192 6-10) + 3 bài mở rộng Lăn không trượt, Gia tốc & Coriolis (6-11 \u2192 6-13)",
     theoryHtml: `
-      <h3>1. Quay quanh trục cố định &amp; Chuyển động song phẳng</h3>
-      <ul>
-        <li><strong>Quay cố định:</strong> <span class="math">v<sub>P</sub> = &omega;r</span>, <span class="math">a<sub>t</sub> = &alpha;r</span>, <span class="math">a<sub>n</sub> = &omega;<sup>2</sup>r</span>; đổi tốc độ: <span class="math">1 rpm = <span class="frac"><span class="num">2&pi;</span><span class="den">60</span></span> rad/s</span>. Ăn khớp bánh răng: <span class="math">&omega;<sub>A</sub>r<sub>A</sub> = &omega;<sub>B</sub>r<sub>B</sub></span>.</li>
-        <li><strong>Song phẳng:</strong> <span class="math"><span class="vec">v</span><sub>B</sub> = <span class="vec">v</span><sub>A</sub> + <span class="vec">&omega;</span>&times;<span class="vec">r</span><sub>B/A</sub></span>; <span class="math"><span class="vec">a</span><sub>B</sub> = <span class="vec">a</span><sub>A</sub> + <span class="vec">&alpha;</span>&times;<span class="vec">r</span><sub>B/A</sub> &minus; &omega;<sup>2</sup><span class="vec">r</span><sub>B/A</sub></span>.</li>
-        <li><strong>Tâm vận tốc tức thời (IC):</strong> Dựng 2 đường vuông góc với <span class="math"><span class="vec">v</span><sub>A</sub></span> và <span class="math"><span class="vec">v</span><sub>B</sub></span> &rarr; giao điểm là Tâm I (<span class="math">&omega; = v<sub>A</sub>/r<sub>A/I</sub> = v<sub>B</sub>/r<sub>B/I</sub></span>). Nếu 2 đường vuông góc song song &rArr; I ở &infin; (<span class="math">&omega; = 0</span>, tịnh tiến tức thời).</li>
-      </ul>
-      <h3>2. Chuyển động Phức hợp &amp; Quy tắc 2 giây tìm chiều Coriolis</h3>
-      <span class="math-block"><span class="vec">v</span><sub>a</sub> = <span class="vec">v</span><sub>e</sub> + <span class="vec">v</span><sub>r</sub>; &nbsp;&nbsp;&nbsp; <span class="vec">a</span><sub>a</sub> = <span class="vec">a</span><sub>e</sub><sup>n</sup> + <span class="vec">a</span><sub>e</sub><sup>t</sup> + <span class="vec">a</span><sub>r</sub> + <span class="vec">a</span><sub>C</sub></span>
-      <p><strong>Gia tốc Coriolis:</strong> Độ lớn <span class="math">a<sub>C</sub> = 2&omega;v<sub>r</sub></span> (bài toán phẳng). Để xác định chiều: <strong>xoay véctơ <span class="vec">v</span><sub>r</sub> một góc 90&deg; theo đúng chiều quay của <span class="vec">&omega;</span></strong>.</p>
+      <div class="lecture-section">
+        <h3>1. Bức tranh tổng quan &amp; Bản chất vật lý</h3>
+        <p>Vật rắn không chỉ là một điểm — nó có thể <strong>vừa tịnh tiến vừa xoay</strong>. Chương 6 nâng cấp từ &ldquo;1 điểm&rdquo; lên &ldquo;cả cơ cấu thanh, bánh răng, bánh xe&rdquo; bằng 3 tầng tư duy rõ ràng: (1) <strong>Quay quanh trục cố định</strong> (đĩa, bánh răng); (2) <strong>Chuyển động song phẳng</strong> (thanh nối, bánh xe lăn không trượt — có thể giải bằng véctơ tương đối hoặc tìm nhanh Tâm vận tốc tức thời IC); (3) <strong>Chuyển động phức hợp</strong> (con trượt chạy dọc thanh đang quay &rarr; sinh thêm <em>gia tốc Coriolis</em>).</p>
+        <div class="lecture-callout">
+          <strong>Bản chất của gia tốc Coriolis:</strong> Nếu bạn đi bộ thẳng từ tâm ra mép một bàn xoay đang quay, bàn xoay không chỉ kéo bạn đi ngang — mỗi bước xa tâm hơn, vòng tròn dưới chân bạn chạy nhanh hơn nên chân bạn bị giật lệch sang một bên. Cú &ldquo;giật lệch&rdquo; đó chính là <strong>gia tốc Coriolis <span class="math">a<sub>C</sub> = 2&omega;v<sub>r</sub></span></strong>!
+        </div>
+      </div>
+
+      <div class="lecture-section">
+        <h3>2. Giải mã Thông số, Ký hiệu &amp; Quy ước dấu</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Ký hiệu</th><th>Tên gọi</th><th>Đơn vị (SI / US)</th><th>Ý nghĩa &amp; Quy ước dấu</th></tr></thead>
+            <tbody>
+              <tr><td><strong>&omega;, rpm</strong></td><td>Vận tốc góc</td><td>rad/s</td><td>1 rpm = 2&pi;/60 rad/s; quay CCW là +<span class="vec">k</span>, CW là &minus;<span class="vec">k</span></td></tr>
+              <tr><td><strong>&alpha;</strong></td><td>Gia tốc góc</td><td>rad/s<sup>2</sup></td><td>&alpha; = d&omega;/dt; cùng chiều &omega; &rArr; quay nhanh dần</td></tr>
+              <tr><td><strong><span class="vec">r</span><sub>B/A</sub></strong></td><td>Véctơ vị trí tương đối</td><td>m / ft, in</td><td>Mũi tên hướng <em>từ A đến B</em> (<span class="vec">r</span><sub>B</sub> &minus; <span class="vec">r</span><sub>A</sub>)</td></tr>
+              <tr><td><strong>IC (Tâm I)</strong></td><td>Tâm vận tốc tức thời</td><td>Điểm hình học</td><td>Điểm có v<sub>I</sub> = 0; chú ý gia tốc a<sub>I</sub> thường <strong>khác 0</strong>!</td></tr>
+              <tr><td><strong>v<sub>a</sub>, v<sub>e</sub>, v<sub>r</sub></strong></td><td>Vận tốc tuyệt đối / theo / tương đối</td><td>m/s / ft/s</td><td>v<sub>a</sub> = v<sub>e</sub> + v<sub>r</sub>; v<sub>e</sub> là vận tốc điểm trùng khớp gắn trên thanh quay</td></tr>
+              <tr><td><strong>a<sub>C</sub></strong></td><td>Gia tốc Coriolis</td><td>m/s<sup>2</sup> / ft/s<sup>2</sup></td><td>a<sub>C</sub> = 2&omega;v<sub>r</sub>; chiều = xoay v<sub>r</sub> một góc 90&deg; theo chiều quay &omega;</td></tr>
+              <tr><td><strong>e<sub>r</sub>, e<sub>&theta;</sub></strong></td><td>Hệ trục cực gắn thanh</td><td>Véctơ đơn vị</td><td>+e<sub>r</sub> dọc thanh ra xa O; +e<sub>&theta;</sub> vuông góc theo chiều CCW</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lecture-section">
+        <h3>3. Giảng giải 3 Tầng Công thức &amp; Ví dụ nhanh</h3>
+        <ul>
+          <li><strong>Tầng 1 — Quay cố định &amp; Ăn khớp:</strong> Mọi điểm ở bán kính <span class="math">r</span> có <span class="math">v<sub>P</sub> = &omega;r</span>, <span class="math">a<sub>t</sub> = &alpha;r</span>, <span class="math">a<sub>n</sub> = &omega;<sup>2</sup>r</span>. Hai bánh răng ăn khớp ngoài có cùng tốc độ dài tại điểm tiếp xúc (<span class="math">&omega;<sub>A</sub>r<sub>A</sub> = &omega;<sub>B</sub>r<sub>B</sub></span>) và quay <em>ngược chiều nhau</em>; hai vành gắn đồng trục có cùng <span class="math">&omega;</span> và <em>cùng chiều</em>.</li>
+          <li><strong>Tầng 2 — Chuyển động song phẳng &amp; Tâm IC:</strong> Công thức đầy đủ: <span class="math"><span class="vec">v</span><sub>B</sub> = <span class="vec">v</span><sub>A</sub> + <span class="vec">&omega;</span>&times;<span class="vec">r</span><sub>B/A</sub></span> và <span class="math"><span class="vec">a</span><sub>B</sub> = <span class="vec">a</span><sub>A</sub> + <span class="vec">&alpha;</span>&times;<span class="vec">r</span><sub>B/A</sub> &minus; &omega;<sup>2</sup><span class="vec">r</span><sub>B/A</sub></span>. Để tìm nhanh vận tốc mà không cần tích có hướng, dựng <strong>2 đường vuông góc với <span class="vec">v</span><sub>A</sub> và <span class="vec">v</span><sub>B</sub></strong> &rarr; giao điểm là Tâm I, rồi áp <span class="math">&omega; = v<sub>A</sub>/r<sub>A/I</sub> = v<sub>B</sub>/r<sub>B/I</sub></span>.</li>
+          <li><strong>Tầng 3 — Chuyển động phức hợp (Coriolis):</strong> <span class="math"><span class="vec">a</span><sub>a</sub> = <span class="vec">a</span><sub>e</sub><sup>n</sup> + <span class="vec">a</span><sub>e</sub><sup>t</sup> + <span class="vec">a</span><sub>r</sub> + <span class="vec">a</span><sub>C</sub></span>. Quy tắc 2 giây xác định chiều <span class="vec">a</span><sub>C</sub>: <em>đặt bút theo mũi tên <span class="vec">v</span><sub>r</sub>, xoay 90&deg; theo đúng chiều mũi tên của <span class="vec">&omega;</span></em>.</li>
+        </ul>
+        <div class="lecture-example">
+          <strong>Ví dụ nhanh (Coriolis &amp; bánh xe):</strong> Thanh OA quay CCW với <span class="math">&omega; = 4 rad/s</span>, con trượt chạy ra xa O (<span class="math">+e<sub>r</sub></span>) với <span class="math">v<sub>r</sub> = 1,5 m/s</span>. Xoay <span class="math">+e<sub>r</sub></span> góc <span class="math">90&deg;</span> theo CCW được <span class="math">+e<sub>&theta;</sub></span> &rArr; <span class="math">a<sub>C</sub> = 2(4)(1,5) = 12,0 m/s<sup>2</sup></span> hướng theo <span class="math">+e<sub>&theta;</sub></span> (xem <em>Bài 6-13</em>). Với bánh xe lăn không trượt, điểm tiếp đất C có <span class="math">v<sub>C</sub> = 0</span> nhưng <span class="math">a<sub>C</sub> = &omega;<sup>2</sup>R = 30,0 m/s<sup>2</sup></span> hướng thẳng lên (<em>Bài 6-11</em>).
+        </div>
+      </div>
+
+      <div class="lecture-section">
+        <h3>4. Quy trình nhận dạng &amp; Bẫy mất điểm Chương 6</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Cơ cấu đề bài</th><th>Phương pháp nhanh nhất</th><th>Luyện ngay</th></tr></thead>
+            <tbody>
+              <tr><td>Đĩa quay, puli nâng vật, bánh răng</td><td>Quay cố định + v<sub>P</sub> chung điểm tiếp xúc</td><td>6-1 &rarr; 6-3, 6-9</td></tr>
+              <tr><td>Cơ cấu 2 thanh + con trượt, hỏi &omega;, v</td><td>Tâm vận tốc tức thời IC hoặc <span class="vec">v</span><sub>B</sub> = <span class="vec">v</span><sub>A</sub> + <span class="vec">&omega;</span>&times;<span class="vec">r</span><sub>B/A</sub></td><td>6-4, 6-5, 6-7, 6-8, 6-10</td></tr>
+              <tr><td>Đĩa kẹp 2 tấm phẳng / bánh xe lăn</td><td>Tỷ lệ tam giác vận tốc tìm IC; cộng gia tốc theo tâm O</td><td>6-6, 6-11</td></tr>
+              <tr><td>Thanh tựa tường / hỏi gia tốc thanh</td><td>Đạo hàm/chiếu 2 phương <span class="vec">a</span><sub>B</sub> = <span class="vec">a</span><sub>A</sub> + ...</td><td>6-12</td></tr>
+              <tr><td>Con trượt chạy trên thanh đang quay</td><td>Hệ trục cực (e<sub>r</sub>, e<sub>&theta;</sub>) + gia tốc Coriolis 2&omega;v<sub>r</sub></td><td>6-13</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Bẫy hay gặp:</strong> (1) Với khối B treo bằng dây quấn puli (<em>Bài 6-2</em>), B đi <em>thẳng đứng</em> nên <span class="math">a<sub>B</sub> = a<sub>t</sub> = &alpha;r</span> (KHÔNG cộng <span class="math">a<sub>n</sub></span>!); (2) Nhầm dùng Tâm IC để tính <em>gia tốc</em>; (3) Quên số <strong>2</strong> trong công thức <span class="math">a<sub>C</sub> = 2&omega;v<sub>r</sub></span> hoặc xoay sai chiều <span class="math">&omega;</span>.</p>
+      </div>
     `,
     problems: [
       {

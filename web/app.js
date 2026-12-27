@@ -8,6 +8,7 @@
   const formulas = window.TLU_FORMULAS || [];
   const formulaMap = window.TLU_FORMULA_MAP || {};
   const stepFormulas = window.TLU_STEP_FORMULAS || {};
+  const glossary = window.TLU_GLOSSARY || [];
 
   function safeGet(key) {
     try {
@@ -38,6 +39,9 @@
     supportFlashcardMode: false,
     revealedSupports: new Set(),
     formulaFilter: "ALL",
+    formulaTab: "formulas",
+    glossaryFilter: "ALL",
+    chapterTab: {},
     quizAnswers: {},
     theoryOpen: {},
     theme: savedTheme === "dark" ? "dark" : "light",
@@ -304,6 +308,28 @@
 
     const showResult = revealed >= p.steps.length;
 
+    const paramSeen = new Set();
+    const paramItems = [];
+    (stepFormulas[p.id] || []).forEach((arr) => {
+      (arr || []).forEach((fid) => {
+        const fm = formulaMap[fid];
+        if (!fm || !Array.isArray(fm.variables)) return;
+        fm.variables.forEach((v) => {
+          const norm = v.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+          if (norm && !paramSeen.has(norm)) {
+            paramSeen.add(norm);
+            paramItems.push(v);
+          }
+        });
+      });
+    });
+    const paramsHtml = paramItems.length
+      ? `<details class="params-strip" open>
+           <summary class="params-summary">Thông số &amp; ký hiệu trong bài (${paramItems.length})</summary>
+           <ul class="params-list">${paramItems.map((v) => `<li>${v}</li>`).join("")}</ul>
+         </details>`
+      : "";
+
     return `
       <article class="problem-card" id="prob-${stateKey}">
         <div class="problem-head">
@@ -317,6 +343,8 @@
         </div>
 
         <div class="problem-statement">${p.statement}</div>
+
+        ${paramsHtml}
 
         <div class="diagram-box">
           <div class="diagram-toolbar">
@@ -352,13 +380,44 @@
   }
 
   function renderChapterView(ch) {
+    const activeTab = state.chapterTab[ch.id] || "problems";
     const activeId = state.activeProblemByChapter[ch.id] || (ch.problems[0] ? ch.problems[0].id : "ALL");
-    const isTheoryOpen = Boolean(state.theoryOpen[ch.id]);
     const listToShow = activeId === "ALL" ? ch.problems : ch.problems.filter((p) => p.id === activeId);
     const curIdx = activeId === "ALL" ? -1 : ch.problems.findIndex((p) => p.id === activeId);
     const prevProb = curIdx > 0 ? ch.problems[curIdx - 1] : null;
     const nextProb = curIdx >= 0 && curIdx < ch.problems.length - 1 ? ch.problems[curIdx + 1] : null;
     const sectionLabel = ch.id === "ch5" || ch.id === "ch6" ? "Phần II · Động học" : "Phần I · Tĩnh học";
+
+    const tabsHtml = `
+      <div class="chapter-tabs" role="tablist" aria-label="Chuyển đổi Bài giảng và Bài tập">
+        <button class="chapter-tab ${activeTab === "lecture" ? "active" : ""}" type="button" role="tab" aria-selected="${activeTab === "lecture"}" data-action="set-chapter-tab" data-ch="${ch.id}" data-tab="lecture">
+          <span>Bài giảng &amp; Thông số</span>
+          <span class="tab-badge">Đọc hiểu</span>
+        </button>
+        <button class="chapter-tab ${activeTab === "problems" ? "active" : ""}" type="button" role="tab" aria-selected="${activeTab === "problems"}" data-action="set-chapter-tab" data-ch="${ch.id}" data-tab="problems">
+          <span>Bài tập</span>
+          <span class="tab-badge">${ch.problems.length}</span>
+        </button>
+      </div>`;
+
+    if (activeTab === "lecture") {
+      return `
+        <div class="page-header">
+          <p class="page-eyebrow">${sectionLabel} &middot; ${ch.code}</p>
+          <h1>${ch.title}</h1>
+          <p>${ch.subtitle}</p>
+        </div>
+        ${tabsHtml}
+        <article class="card lecture-card">
+          ${ch.theoryHtml}
+          <div class="lecture-cta">
+            <button class="btn btn-primary" type="button" data-action="set-chapter-tab" data-ch="${ch.id}" data-tab="problems" data-scroll="top">
+              Đã hiểu bản chất &rarr; Làm ${ch.problems.length} bài tập ${ch.code}
+            </button>
+          </div>
+        </article>
+      `;
+    }
 
     const pillsHtml = `
       <div class="problem-pills">
@@ -393,15 +452,7 @@
         <h1>${ch.title}</h1>
         <p>${ch.subtitle}</p>
       </div>
-
-      <section class="card theory-card">
-        <button class="theory-toggle" type="button" data-action="toggle-theory" data-ch="${ch.id}" aria-expanded="${isTheoryOpen}">
-          <h2>Tóm tắt Lý thuyết &amp; Công thức Trọng tâm</h2>
-          <span class="btn btn-sm">${isTheoryOpen ? "Thu gọn" : "Mở xem nhanh"}</span>
-        </button>
-        <div class="theory-body" ${isTheoryOpen ? "" : "hidden"}>${ch.theoryHtml}</div>
-      </section>
-
+      ${tabsHtml}
       ${pillsHtml}
       ${listToShow.map((p) => renderProblemCard(p, ch.id)).join("")}
       ${pagerHtml}
@@ -749,16 +800,79 @@
   }
 
   function renderFormulasView() {
+    const tab = state.formulaTab || "formulas";
+    const tabsHtml = `
+      <div class="chapter-tabs" role="tablist" aria-label="Chuyển đổi Công thức và Thông số">
+        <button class="chapter-tab ${tab === "formulas" ? "active" : ""}" type="button" role="tab" aria-selected="${tab === "formulas"}" data-action="set-formula-tab" data-tab="formulas">
+          <span>Kho Công thức Giải nhanh</span>
+          <span class="tab-badge">${formulas.length}</span>
+        </button>
+        <button class="chapter-tab ${tab === "glossary" ? "active" : ""}" type="button" role="tab" aria-selected="${tab === "glossary"}" data-action="set-formula-tab" data-tab="glossary">
+          <span>Bảng Giải thích Thông số &amp; Ký hiệu</span>
+          <span class="tab-badge">${glossary.length}</span>
+        </button>
+      </div>`;
+
+    if (tab === "glossary") {
+      const groups = ["ALL", "Chung & Hệ đơn vị", "Tĩnh học (Ch. 1–3)", "Động học (Ch. 5–6)"];
+      const gList = state.glossaryFilter === "ALL" ? glossary : glossary.filter((g) => g.group === state.glossaryFilter);
+      return `
+        <div class="page-header">
+          <p class="page-eyebrow">Tra cứu Ký hiệu &middot; ${glossary.length} mục</p>
+          <h1>Bảng Giải thích Thông số &amp; Ký hiệu (Chuẩn TLU)</h1>
+          <p>Tra nhanh tên gọi, đơn vị SI / hệ Anh (US), ý nghĩa vật lý và quy ước dấu (+ / &minus;) của mọi ký hiệu dùng trong 5 chương.</p>
+        </div>
+        ${tabsHtml}
+        <section class="card">
+          <div class="problem-pills pills-compact">
+            ${groups
+              .map(
+                (gp) =>
+                  `<button class="pill-btn ${state.glossaryFilter === gp ? "active" : ""}" type="button" data-action="filter-glossary" data-val="${gp}">${gp === "ALL" ? `Tất cả (${glossary.length})` : gp}</button>`
+              )
+              .join("")}
+          </div>
+        </section>
+        <section class="card">
+          <div class="table-wrap">
+            <table class="data-table glossary-table">
+              <thead>
+                <tr>
+                  <th>Ký hiệu</th>
+                  <th>Tên gọi</th>
+                  <th>Đơn vị (SI / US)</th>
+                  <th>Ý nghĩa &amp; Quy ước dấu</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${gList
+                  .map(
+                    (g) => `
+                  <tr>
+                    <td class="glossary-sym"><span class="math">${g.html}</span></td>
+                    <td><strong>${g.name}</strong><div class="glossary-group">${g.group}</div></td>
+                    <td><div class="glossary-unit"><strong>SI:</strong> ${g.unitSi}</div><div class="glossary-unit"><strong>US:</strong> ${g.unitUs}</div></td>
+                    <td><div>${g.meaning}</div><div class="glossary-sign">${g.signRule}</div></td>
+                  </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
     const chaptersFilter = ["ALL", "Chương 1", "Chương 2", "Chương 3", "Chương 5", "Chương 6"];
     const list = state.formulaFilter === "ALL" ? formulas : formulas.filter((f) => f.chapter === state.formulaFilter);
 
     return `
       <div class="page-header">
-        <p class="page-eyebrow">Tra cứu Nhanh &middot; 29 Công thức</p>
-        <h1>Kho 29 Công thức Giải nhanh (Mở nổi Tra cứu)</h1>
+        <p class="page-eyebrow">Tra cứu Nhanh &middot; ${formulas.length} Công thức</p>
+        <h1>Kho 29 Công thức Giải nhanh &amp; Bảng Thông số</h1>
         <p>Bấm vào từng thẻ để mở cửa sổ nổi xem ký hiệu, điều kiện áp dụng, mẹo nhớ nhanh và các bài tập liên quan.</p>
       </div>
-
+      ${tabsHtml}
       <section class="card">
         <div class="problem-pills pills-compact">
           ${chaptersFilter
@@ -897,7 +1011,20 @@
       const chId = actBtn.dataset.ch;
       state.theoryOpen[chId] = !state.theoryOpen[chId];
       render();
+    } else if (action === "set-chapter-tab") {
+      state.chapterTab[actBtn.dataset.ch] = actBtn.dataset.tab;
+      render();
+      if (actBtn.dataset.scroll === "top") {
+        window.scrollTo({ top: 0 });
+      }
+    } else if (action === "set-formula-tab") {
+      state.formulaTab = actBtn.dataset.tab;
+      render();
+    } else if (action === "filter-glossary") {
+      state.glossaryFilter = actBtn.dataset.val;
+      render();
     } else if (action === "pick-problem") {
+      state.chapterTab[actBtn.dataset.ch] = "problems";
       state.activeProblemByChapter[actBtn.dataset.ch] = actBtn.dataset.pid;
       render();
       if (actBtn.dataset.scroll === "top") {
@@ -951,6 +1078,7 @@
       state.searchQuery = "";
       if (searchEl) searchEl.value = "";
       state.view = actBtn.dataset.view;
+      state.chapterTab[state.view] = "problems";
       state.activeProblemByChapter[state.view] = actBtn.dataset.pid;
       render();
       window.scrollTo({ top: 0 });
@@ -966,6 +1094,7 @@
       state.searchQuery = "";
       if (searchEl) searchEl.value = "";
       state.view = actBtn.dataset.view;
+      state.chapterTab[state.view] = "problems";
       state.activeProblemByChapter[state.view] = actBtn.dataset.pid;
       render();
       window.scrollTo({ top: 0 });
