@@ -224,22 +224,46 @@
       : { fbd: true, axes: true, hints: true };
     const layerBtnsHtml = [
       supported.fbd
-        ? `<button class="layer-btn ${layers.showFbd ? "active" : ""}" type="button" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showFbd">Lớp FBD / Véctơ</button>`
+        ? `<button class="layer-btn ${layers.showFbd ? "active" : ""}" type="button" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showFbd">Véctơ</button>`
         : "",
       supported.axes
-        ? `<button class="layer-btn ${layers.showAxes ? "active" : ""}" type="button" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showAxes">Hệ trục &amp; Tâm mômen / Tâm I</button>`
+        ? `<button class="layer-btn ${layers.showAxes ? "active" : ""}" type="button" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showAxes">Hệ trục</button>`
         : "",
       supported.hints
-        ? `<button class="layer-btn ${layers.showHints ? "active-amber" : ""}" type="button" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showHints">Cánh tay đòn &amp; Gợi ý</button>`
+        ? `<button class="layer-btn ${layers.showHints ? "active-amber" : ""}" type="button" data-action="toggle-layer" data-id="${p.id}" data-key="${stateKey}" data-layer="showHints">Gợi ý</button>`
         : ""
     ]
       .filter(Boolean)
       .join("");
 
+    const seenFids = new Set();
     const stepsHtml = p.steps
       .map((st, idx) => {
         if (idx < revealed) {
           const fIds = (stepFormulas[p.id] && stepFormulas[p.id][idx]) || [];
+          const newFids = fIds.filter((fid) => formulaMap[fid] && !seenFids.has(fid));
+          newFids.forEach((fid) => seenFids.add(fid));
+          const formulaLinksHtml = newFids
+            .map((fid) => {
+              const f = formulaMap[fid];
+              return `<button class="formula-inline-link" type="button" data-action="open-formula" data-fid="${fid}" title="Xem giải thích công thức ${f.name}"><span class="fx-mark">fx</span><span>${f.name}</span></button>`;
+            })
+            .join("");
+
+          let stepBodyHtml = st.html;
+          let headFormulaHtml = "";
+          if (formulaLinksHtml) {
+            const mathContainerRe = /(<div class="math-(?:lines|block)[^"]*">)/;
+            if (mathContainerRe.test(stepBodyHtml)) {
+              stepBodyHtml = stepBodyHtml.replace(
+                mathContainerRe,
+                (m) => `${m}<div class="math-formula-bar">${formulaLinksHtml}</div>`
+              );
+            } else {
+              headFormulaHtml = `<div class="step-formula-inline">${formulaLinksHtml}</div>`;
+            }
+          }
+
           const stepSvgInner =
             st.svgId && window.TLU_SVG && window.TLU_SVG.renderStepSvg
               ? window.TLU_SVG.renderStepSvg(st.svgId)
@@ -253,35 +277,21 @@
           const explainHtml =
             hasExplain && st.explainHtml && showExplain
               ? `<div class="explain-box">
-                   <div class="explain-title">Giải thích Vì sao (Hiểu bản chất)</div>
                    <div class="explain-body">${st.explainHtml}</div>
                  </div>`
               : "";
-          const chipsHtml = fIds.length
-            ? `<div class="step-formulas">
-                 <span class="step-formulas-label">Công thức áp dụng:</span>
-                 ${fIds
-                   .map((fid) => {
-                     const f = formulaMap[fid];
-                     if (!f) return "";
-                     return `<button class="formula-chip" type="button" data-action="open-formula" data-fid="${fid}">
-                       <span class="formula-chip-badge">fx</span>
-                       <span>${f.name}</span>
-                     </button>`;
-                   })
-                   .join("")}
-               </div>`
-            : "";
           return `
             <div class="step-item">
               <div class="step-head">
-                <span class="step-num">0${idx + 1}</span>
-                <h3 class="step-title">${st.title}</h3>
+                <div class="step-head-main">
+                  <span class="step-num">0${idx + 1}</span>
+                  <h3 class="step-title">${st.title}</h3>
+                </div>
+                ${headFormulaHtml}
               </div>
-              <div class="step-content">${st.html}</div>
+              <div class="step-content">${stepBodyHtml}</div>
               ${stepSvgHtml}
               ${explainHtml}
-              ${chipsHtml}
             </div>`;
         }
         return `
@@ -300,11 +310,9 @@
           <div class="problem-title-wrap">
             <span class="problem-id">${p.id}</span>
             <h2 class="problem-title">${p.title}</h2>
-            <span class="tag">${p.topic}</span>
-            <span class="tag">Hệ ${p.unitSystem}</span>
           </div>
           <button class="btn btn-teal btn-sm ${isDone ? "is-done" : ""}" type="button" data-action="toggle-done" data-id="${p.id}">
-            ${isDone ? "Đã nắm bài này" : "Đánh dấu đã nắm"}
+            ${isDone ? "Đã nắm" : "Đánh dấu"}
           </button>
         </div>
 
@@ -312,32 +320,32 @@
 
         <div class="diagram-box">
           <div class="diagram-toolbar">
-            <span class="diagram-label">Sơ đồ Kỹ thuật Tương tác</span>
+            <span class="diagram-label">Hình vẽ</span>
             ${layerBtnsHtml ? `<div class="layer-toggles">${layerBtnsHtml}</div>` : ""}
           </div>
           <div class="diagram-canvas">${svgHtml}</div>
         </div>
 
         <div class="steps-toolbar">
-          <strong class="steps-toolbar-title">Hướng dẫn Trình bày Tự luận (${revealed}/${p.steps.length} bước)</strong>
+          <strong class="steps-toolbar-title">Lời giải (${revealed}/${p.steps.length} bước)</strong>
           <div class="steps-actions">
             ${hasExplain
               ? `<button class="btn btn-sm ${showExplain ? "btn-explain-on" : ""}" type="button" data-action="toggle-explain" data-id="${p.id}" data-key="${stateKey}">
-                   ${showExplain ? "Ẩn giải thích Vì sao" : "Hiện giải thích Vì sao"}
+                   ${showExplain ? "Ẩn ghi chú" : "Hiện ghi chú"}
                  </button>`
               : ""}
             ${revealed < p.steps.length
               ? `<button class="btn btn-primary btn-sm" type="button" data-action="reveal-next" data-id="${p.id}" data-key="${stateKey}">Hiện bước tiếp theo</button>
                  <button class="btn btn-sm" type="button" data-action="reveal-all" data-id="${p.id}" data-key="${stateKey}">Mở tất cả</button>`
-              : `<button class="btn btn-sm" type="button" data-action="collapse-steps" data-id="${p.id}" data-key="${stateKey}">Tự luyện (ẩn bước)</button>`}
+              : `<button class="btn btn-sm" type="button" data-action="collapse-steps" data-id="${p.id}" data-key="${stateKey}">Tự luyện</button>`}
           </div>
         </div>
 
         <div class="step-list">${stepsHtml}</div>
 
         ${showResult
-          ? `<div class="answer-box"><strong>Đáp số chuẩn (3 chữ số có nghĩa):</strong> ${p.answer}</div>
-             <div class="trap-box"><strong>Bẫy cần tránh:</strong> ${p.trap}</div>`
+          ? `<div class="answer-box"><strong>Đáp số:</strong> ${p.answer}</div>
+             <div class="trap-box"><strong>Lưu ý:</strong> ${p.trap}</div>`
           : ""}
       </article>
     `;
