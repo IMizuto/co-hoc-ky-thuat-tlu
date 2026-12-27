@@ -1061,53 +1061,59 @@
         break;
       case "6-4":
         body = `
-          <rect x="195" y="42" width="160" height="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
-          <rect x="195" y="78" width="160" height="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
-          <rect x="234" y="50" width="38" height="28" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
-          <circle cx="253" cy="64" r="4.5" fill="#FFFFFF" stroke="#102A43" stroke-width="1.8"/>
-          <text x="220" y="68" font-size="12" font-weight="700" fill="#102A43">C</text>
-          <line x1="253" y1="64" x2="323" y2="134" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
-          <line x1="245" y1="268" x2="323" y2="134" stroke="#1D4ED8" stroke-width="6.5" stroke-linecap="round"/>
-          <circle cx="323" cy="134" r="5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/>
-          <text x="334" y="138" font-size="12" font-weight="700" fill="#102A43">B</text>
-          ${pinIcon(245, 268, "")}
-          <text x="225" y="274" font-size="12" font-weight="700" fill="#102A43">A</text>
-          <path d="M 254 202 A 28 28 0 0 1 285 212" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
-          <text x="236" y="198" text-anchor="end" font-size="11.5" font-weight="700" fill="#1D4ED8">\u03C9AB = 4 rad/s (CW)</text>
-          ${axes ? `<line x1="245" y1="268" x2="430" y2="268" stroke="#627D98" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
-                    <text x="435" y="272" font-size="11.5" font-weight="700" fill="#486581">x</text>
-                    <line x1="245" y1="268" x2="245" y2="22" stroke="#627D98" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
-                    <text x="252" y="26" font-size="11.5" font-weight="700" fill="#486581">y</text>
-                    <line x1="253" y1="64" x2="253" y2="175" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3 3"/>
-                    <text x="260" y="102" font-size="10.5" font-weight="700" fill="#0F766E">\u22A5 vC</text>` : ""}
-          ${fbd ? vec(323, 134, 396, 176, "red", "vB = 1,20 m/s", 392, 166) + vec(272, 64, 368, 64, "amber", "vC = 1,64 m/s", 374, 68) : ""}
-          ${hints ? `<text x="296" y="216" font-size="11" font-weight="700" fill="#92400E">AB = 300 mm</text>
-                     <text x="275" y="256" font-size="11" font-weight="700" fill="#92400E">60\u00B0</text>
-                     <text x="296" y="96" font-size="11" font-weight="700" fill="#92400E">BC = 125 mm</text>
-                     <text x="282" y="132" font-size="11" font-weight="700" fill="#92400E">45\u00B0</text>
-                     <line x1="278" y1="134" x2="323" y2="134" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 2"/>` : ""}
+          <rect x="188" y="37" width="136" height="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
+          <rect x="188" y="73" width="136" height="8" fill="#E2E8F0" stroke="#64748B" stroke-width="1"/>
+          ${axes ? `<polygon points="247,204 300,112 247,59" fill="#0F766E" fill-opacity="0.11" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="4 3"/>` : ""}
+          <rect x="228" y="45" width="38" height="28" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+          <line x1="247" y1="59" x2="300" y2="112" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
+          <line x1="210" y1="268" x2="300" y2="112" stroke="#1D4ED8" stroke-width="6.5" stroke-linecap="round"/>
+          <circle cx="247" cy="59" r="4.5" fill="#FFFFFF" stroke="#102A43" stroke-width="1.8"/>
+          <text x="216" y="63" text-anchor="end" font-size="12" font-weight="700" fill="#102A43">C</text>
+          <circle cx="300" cy="112" r="5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/>
+          <text x="313" y="108" font-size="12" font-weight="700" fill="#102A43">B</text>
+          ${pinIcon(210, 268, "")}
+          <text x="188" y="274" font-size="12" font-weight="700" fill="#102A43">A</text>
+          <path d="M 223 216 A 54 54 0 0 1 250 232" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+          <text x="206" y="210" text-anchor="end" font-size="11.5" font-weight="700" fill="#1D4ED8">\u03C9AB = 4 rad/s (CW)</text>
+          ${axes ? `<line x1="210" y1="268" x2="338" y2="268" stroke="#627D98" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+                    <text x="344" y="272" font-size="11.5" font-weight="700" fill="#486581">x</text>
+                    <circle cx="247" cy="204" r="5.5" fill="#0F766E"/>
+                    <circle cx="247" cy="204" r="9" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+                    <text x="262" y="210" font-size="11.5" font-weight="700" fill="#0F766E">IC</text>
+                    <text x="251" y="158" font-size="10" font-weight="700" fill="#0F766E">30\u00B0</text>
+                    <text x="255" y="96" font-size="10.5" font-weight="700" fill="#0F766E">45\u00B0</text>
+                    <text x="285" y="122" text-anchor="end" font-size="10.5" font-weight="700" fill="#0F766E">105\u00B0</text>` : ""}
+          ${fbd ? vec(300, 112, 362, 148, "red", "vB = 1,20 m/s", 368, 152) + vec(266, 59, 352, 59, "amber", "vC = 1,64 m/s", 358, 63) + `<text x="328" y="186" font-size="11.5" font-weight="700" fill="#0F766E">\u03C9BC = 6,79 rad/s (CW)</text>` : ""}
+          ${hints ? `<text x="206" y="254" text-anchor="end" font-size="10.5" font-weight="700" fill="#92400E">AB = 300 mm</text>
+                     <text x="242" y="258" font-size="11" font-weight="700" fill="#92400E">60\u00B0</text>
+                     <text x="288" y="84" font-size="10.5" font-weight="700" fill="#92400E">BC = 125 mm</text>
+                     <text x="238" y="138" text-anchor="end" font-size="10.5" font-weight="700" fill="#0F766E">rC/IC = 0,241 m</text>
+                     <text x="284" y="171" font-size="10.5" font-weight="700" fill="#0F766E">rB/IC = 0,177 m</text>` : ""}
         `;
         break;
       case "6-5":
         body = `
-          <line x1="242" y1="226" x2="392" y2="76" stroke="#CBD5E1" stroke-width="26" stroke-linecap="round"/>
-          <line x1="242" y1="226" x2="392" y2="76" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 3"/>
-          <line x1="168" y1="246" x2="168" y2="126" stroke="#1D4ED8" stroke-width="7" stroke-linecap="round"/>
-          <line x1="168" y1="126" x2="296" y2="126" stroke="#0F766E" stroke-width="6.5" stroke-linecap="round"/>
-          <rect x="280" y="110" width="32" height="32" rx="3" transform="rotate(-45 296 126)" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
-          <circle cx="168" cy="126" r="4.5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="148" y="128" font-size="12" font-weight="700">B</text>
-          <circle cx="296" cy="126" r="4.5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="318" y="138" font-size="12" font-weight="700">C</text>
-          ${pinIcon(168, 246, "")}
-          <text x="148" y="252" font-size="12" font-weight="700">A</text>
-          ${vec(296, 126, 362, 60, "blue", "vC = 4 ft/s (45\u00B0)", 368, 62)}
-          ${axes ? `<line x1="168" y1="246" x2="390" y2="246" stroke="#627D98" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
-                    <text x="396" y="250" font-size="11.5" font-weight="700" fill="#486581">x</text>
-                    <line x1="168" y1="246" x2="168" y2="30" stroke="#627D98" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
-                    <text x="174" y="34" font-size="11.5" font-weight="700" fill="#486581">y</text>
-                    <line x1="296" y1="126" x2="168" y2="-2" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3 3"/>
-                    <text x="262" y="46" font-size="10.5" font-weight="700" fill="#0F766E">đường \u22A5 vC cắt x=0 tại I</text>` : ""}
-          ${fbd ? vec(168, 126, 232, 126, "red", "vB = 2,83 ft/s", 174, 114) + `<text x="178" y="212" font-size="11.5" font-weight="700" fill="#1D4ED8">\u03C9AB = 2,83 CW</text><text x="210" y="158" font-size="11.5" font-weight="700" fill="#0F766E">\u03C9BC = 2,83 CCW</text>` : ""}
-          ${hints ? `${dimLine(132, 126, 132, 246, "1 ft", 110, 190, "#92400E")}${dimLine(168, 92, 296, 92, "1 ft", 232, 86, "#92400E")}<text x="258" y="236" font-size="11" font-weight="700" fill="#92400E">45\u00B0</text>` : ""}
+          <line x1="222" y1="202" x2="342" y2="82" stroke="#CBD5E1" stroke-width="26" stroke-linecap="round"/>
+          <line x1="222" y1="202" x2="342" y2="82" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 3"/>
+          ${axes ? `<polygon points="168,48 168,152 272,152" fill="#0F766E" fill-opacity="0.11" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="4 3"/>
+                    <polyline points="168,140 180,140 180,152" fill="none" stroke="#0F766E" stroke-width="1.4"/>` : ""}
+          <line x1="168" y1="256" x2="168" y2="152" stroke="#1D4ED8" stroke-width="7" stroke-linecap="round"/>
+          <line x1="168" y1="152" x2="272" y2="152" stroke="#0F766E" stroke-width="6.5" stroke-linecap="round"/>
+          <rect x="256" y="136" width="32" height="32" rx="3" transform="rotate(-45 272 152)" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+          <circle cx="168" cy="152" r="4.5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="148" y="156" font-size="12" font-weight="700">B</text>
+          <circle cx="272" cy="152" r="4.5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="298" y="156" font-size="12" font-weight="700">C</text>
+          ${pinIcon(168, 256, "")}
+          <text x="148" y="262" font-size="12" font-weight="700">A</text>
+          ${vec(272, 152, 336, 88, "blue", "vC = 4 ft/s (45\u00B0)", 344, 86)}
+          ${axes ? `<line x1="168" y1="256" x2="360" y2="256" stroke="#627D98" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+                    <text x="366" y="260" font-size="11.5" font-weight="700" fill="#486581">x</text>
+                    <circle cx="168" cy="48" r="5.5" fill="#0F766E"/>
+                    <circle cx="168" cy="48" r="9" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+                    <text x="168" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">IC (Tâm tức thời)</text>
+                    <text x="176" y="84" font-size="10.5" font-weight="700" fill="#0F766E">45\u00B0</text>
+                    <text x="224" y="144" font-size="10.5" font-weight="700" fill="#0F766E">45\u00B0</text>` : ""}
+          ${fbd ? vec(168, 152, 232, 152, "red", "", 0, 0) + `<text x="215" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">vB = 2,83 ft/s</text><text x="180" y="232" font-size="11.5" font-weight="700" fill="#1D4ED8">\u03C9AB = 2,83 CW</text><text x="304" y="196" font-size="11.5" font-weight="700" fill="#0F766E">\u03C9BC = 2,83 CCW</text>` : ""}
+          ${hints ? `${dimLine(132, 152, 132, 256, "", 0, 0, "#92400E")}<text x="122" y="208" text-anchor="end" font-size="10.5" font-weight="700" fill="#92400E">1 ft</text>${dimLine(132, 48, 132, 152, "", 0, 0, "#0F766E")}<text x="122" y="104" text-anchor="end" font-size="10.5" font-weight="700" fill="#0F766E">rB/IC = 1 ft</text><text x="228" y="88" font-size="10.5" font-weight="700" fill="#0F766E">rC/IC = \u221A2 ft</text><text x="202" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">BC = 1 ft</text><text x="218" y="248" font-size="10.5" font-weight="700" fill="#92400E">45\u00B0</text>` : ""}
         `;
         break;
       case "6-6":
@@ -1115,56 +1121,70 @@
           <rect x="95" y="64" width="370" height="14" fill="#CBD5E1" stroke="#334E68" stroke-width="1.8"/>
           <rect x="95" y="222" width="370" height="14" fill="#CBD5E1" stroke="#334E68" stroke-width="1.8"/>
           <circle cx="280" cy="150" r="72" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.4"/>
+          ${fbd ? `<polygon points="280,78 232,78 280,126" fill="#DC2626" fill-opacity="0.10"/><polygon points="280,126 376,222 280,222" fill="#DC2626" fill-opacity="0.10"/>` : ""}
           <circle cx="280" cy="78" r="4.5" fill="#102A43"/><text x="288" y="92" font-size="12" font-weight="700">A</text>
           <circle cx="280" cy="222" r="4.5" fill="#102A43"/><text x="288" y="216" font-size="12" font-weight="700">B</text>
-          <circle cx="280" cy="150" r="3.5" fill="#486581"/><text x="289" y="154" font-size="11.5" font-weight="700" fill="#486581">O</text>
+          <circle cx="280" cy="150" r="3.5" fill="#486581"/><text x="270" y="146" text-anchor="end" font-size="11.5" font-weight="700" fill="#486581">O</text>
           ${vec(200, 50, 120, 50, "blue", "vA = v (trái)", 118, 40)}
           ${vec(340, 250, 445, 250, "blue", "vB = 2v (phải)", 352, 268)}
-          ${axes ? `<circle cx="280" cy="126" r="5.5" fill="#0F766E"/>
-                    <text x="292" y="118" font-size="12" font-weight="700" fill="#0F766E">Tâm I (vI = 0)</text>
-                    <line x1="280" y1="78" x2="280" y2="222" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="4 3"/>` : ""}
-          ${fbd ? `<line x1="230" y1="78" x2="380" y2="222" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5 3"/>
-                   ${vec(280, 150, 305, 150, "red", "vO = v/2", 312, 154)}
-                   <path d="M 298 140 A 20 20 0 1 0 262 160" fill="none" stroke="#D97706" stroke-width="2.3" marker-end="url(#arr-amber)"/>
-                   <text x="364" y="182" text-anchor="start" font-size="11.5" font-weight="700" fill="#92400E">\u03C9 = 3v/(2r) CCW</text>` : ""}
-          ${hints ? `${dimLine(188, 78, 188, 126, "2r/3", 162, 106, "#92400E")}${dimLine(188, 126, 188, 222, "4r/3", 162, 178, "#92400E")}${dimLine(280, 150, 229, 99, "r", 242, 134, "#334E68")}` : ""}
+          ${axes ? `<line x1="280" y1="78" x2="280" y2="222" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="4 3"/>
+                    <circle cx="280" cy="126" r="5.5" fill="#0F766E"/>
+                    <circle cx="280" cy="126" r="9" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+                    <line x1="289" y1="126" x2="358" y2="120" stroke="#0F766E" stroke-width="1" stroke-dasharray="2 2"/>
+                    <text x="364" y="123" font-size="11.5" font-weight="700" fill="#0F766E">IC (vIC = 0)</text>` : ""}
+          ${fbd ? `<line x1="232" y1="78" x2="376" y2="222" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5 3"/>
+                   <circle cx="232" cy="78" r="3" fill="#DC2626"/><circle cx="376" cy="222" r="3" fill="#DC2626"/>
+                   ${vec(280, 150, 304, 150, "red", "", 0, 0)}
+                   <text x="364" y="154" font-size="11.5" font-weight="700" fill="#DC2626">vO = v/2</text>
+                   <path d="M 261 139 A 22 22 0 0 0 261 161" fill="none" stroke="#D97706" stroke-width="2.3" marker-end="url(#arr-amber)"/>
+                   <text x="364" y="186" text-anchor="start" font-size="11.5" font-weight="700" fill="#92400E">\u03C9 = 3v/(2r) CCW</text>` : ""}
+          ${hints ? `${dimLine(188, 78, 188, 126, "", 0, 0, "#92400E")}<text x="178" y="106" text-anchor="end" font-size="10.5" font-weight="700" fill="#92400E">rA/IC = 2r/3</text>${dimLine(188, 126, 188, 222, "", 0, 0, "#92400E")}<text x="178" y="178" text-anchor="end" font-size="10.5" font-weight="700" fill="#92400E">rB/IC = 4r/3</text><text x="280" y="290" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">vA + vB = \u03C9(rA/IC + rB/IC) = 2r\u00B7\u03C9 \u21D2 \u03C9 = 3v/(2r)</text>` : ""}
         `;
         break;
       case "6-7":
         body = `
-          <rect x="380" y="92" width="38" height="90" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>
-          <rect x="385" y="114" width="28" height="32" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
-          <line x1="158" y1="78" x2="274" y2="194" stroke="#1D4ED8" stroke-width="6.5" stroke-linecap="round"/>
-          <line x1="274" y1="194" x2="399" y2="130" stroke="#0F766E" stroke-width="6.5" stroke-linecap="round"/>
-          <circle cx="158" cy="78" r="5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="136" y="82" font-size="12" font-weight="700">A</text>
-          <circle cx="274" cy="194" r="5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="270" y="216" font-size="12" font-weight="700">B</text>
-          <circle cx="399" cy="130" r="4.5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="424" y="134" font-size="12" font-weight="700">C</text>
-          ${vec(399, 114, 399, 44, "blue", "vC = 12 in/s", 408, 56)}
-          ${axes ? `<line x1="274" y1="194" x2="274" y2="95" stroke="#627D98" stroke-width="1.2" stroke-dasharray="4 3"/>
-                    <line x1="274" y1="194" x2="390" y2="194" stroke="#627D98" stroke-width="1.2" stroke-dasharray="4 3"/>
-                    <line x1="274" y1="194" x2="352" y2="116" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3 3"/>
-                    <line x1="399" y1="130" x2="310" y2="130" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3 3"/>` : ""}
-          ${fbd ? vec(274, 194, 330, 138, "red", "", 0, 0) + `<text x="328" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#DC2626">vB = 6,21 in/s</text>` + `<path d="M 173 115 A 40 40 0 0 0 195 93" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-blue)"/><text x="266" y="82" text-anchor="end" font-size="11.5" font-weight="700" fill="#1D4ED8">\u03C9AB = 1,24 CCW</text><text x="315" y="232" font-size="11.5" font-weight="700" fill="#0F766E">\u03C9BC = 2,20 CCW</text>` : ""}
-          ${hints ? `<text x="180" y="152" font-size="11.5" font-weight="700" fill="#92400E">5 in.</text><text x="242" y="156" font-size="11" font-weight="700" fill="#92400E">45\u00B0</text><text x="342" y="176" font-size="11.5" font-weight="700" fill="#92400E">4 in.</text><text x="322" y="190" font-size="11" font-weight="700" fill="#92400E">30\u00B0</text>` : ""}
+          <rect x="342" y="76" width="36" height="90" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>
+          <rect x="346" y="99" width="28" height="32" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+          ${axes ? `<polygon points="207,115 263,171 360,115" fill="#0F766E" fill-opacity="0.11" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="4 3"/>` : ""}
+          <line x1="164" y1="72" x2="263" y2="171" stroke="#1D4ED8" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="263" y1="171" x2="360" y2="115" stroke="#0F766E" stroke-width="6.5" stroke-linecap="round"/>
+          <circle cx="164" cy="72" r="5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="142" y="76" font-size="12" font-weight="700">A</text>
+          <circle cx="263" cy="171" r="5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="263" y="192" text-anchor="middle" font-size="12" font-weight="700">B</text>
+          <circle cx="360" cy="115" r="4.5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="386" y="119" font-size="12" font-weight="700">C</text>
+          ${vec(360, 99, 360, 36, "blue", "vC = 12 in/s", 370, 50)}
+          ${axes ? `<circle cx="207" cy="115" r="5.5" fill="#0F766E"/>
+                    <circle cx="207" cy="115" r="9" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+                    <text x="192" y="122" text-anchor="end" font-size="11.5" font-weight="700" fill="#0F766E">IC</text>
+                    <text x="234" y="127" font-size="10.5" font-weight="700" fill="#0F766E">45\u00B0</text>
+                    <text x="320" y="126" text-anchor="end" font-size="10" font-weight="700" fill="#0F766E">30\u00B0</text>
+                    <text x="265" y="156" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">105\u00B0</text>` : ""}
+          ${fbd ? vec(263, 171, 306, 128, "red", "", 0, 0) + `<text x="296" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">vB = 6,21 in/s</text>` + `<path d="M 178 106 A 38 38 0 0 0 198 86" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-blue)"/><text x="176" y="54" font-size="11.5" font-weight="700" fill="#1D4ED8">\u03C9AB = 1,24 CCW</text><text x="312" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">\u03C9BC = 2,20 CCW</text>` : ""}
+          ${hints ? `<text x="220" y="164" text-anchor="end" font-size="10.5" font-weight="700" fill="#0F766E">rB/IC = 2,83 in.</text><text x="226" y="190" text-anchor="end" font-size="10.5" font-weight="700" fill="#92400E">AB = 5 in.</text><text x="320" y="162" font-size="10.5" font-weight="700" fill="#92400E">BC = 4 in.</text><text x="278" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F766E">rC/IC = 5,46 in.</text>` : ""}
         `;
         break;
       case "6-8":
         body = `
-          <line x1="128" y1="184" x2="278" y2="34" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
-          <line x1="202" y1="110" x2="352" y2="110" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
-          <line x1="276" y1="242" x2="352" y2="110" stroke="#1D4ED8" stroke-width="6.5" stroke-linecap="round"/>
-          <rect x="186" y="96" width="32" height="28" rx="3" transform="rotate(-45 202 110)" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
-          <circle cx="202" cy="110" r="4.5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="168" y="114" font-size="12" font-weight="700">C</text>
-          <circle cx="352" cy="110" r="5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="364" y="112" font-size="12" font-weight="700">B</text>
-          ${pinIcon(276, 242, "")}
-          <text x="256" y="248" font-size="12" font-weight="700">A</text>
-          <path d="M 294 182 A 30 30 0 0 1 324 196" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
-          <text x="172" y="206" font-size="11.5" font-weight="700" fill="#1D4ED8">\u03C9AB = 4 rad/s (CW)</text>
-          ${axes ? `<line x1="128" y1="184" x2="210" y2="184" stroke="#627D98" stroke-width="1.2" stroke-dasharray="4 3"/>
-                    <line x1="276" y1="242" x2="420" y2="242" stroke="#627D98" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
-                    <text x="425" y="246" font-size="11.5" font-weight="700" fill="#486581">x</text>` : ""}
-          ${fbd ? vec(352, 110, 422, 150, "red", "vB = 2,00 m/s", 412, 168) + vec(202, 110, 260, 52, "amber", "vC = 2,45 m/s", 268, 54) + `<text x="275" y="96" font-size="11.5" font-weight="700" fill="#0F766E">\u03C9CB = 7,81 CW</text>` : ""}
-          ${hints ? `<text x="276" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">CB = 350 mm</text><text x="330" y="196" font-size="11" font-weight="700" fill="#92400E">500 mm</text><text x="304" y="232" font-size="11" font-weight="700" fill="#92400E">60\u00B0</text><text x="160" y="176" font-size="11" font-weight="700" fill="#92400E">45\u00B0</text>` : ""}
+          <line x1="144" y1="177" x2="294" y2="27" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+          ${axes ? `<polygon points="299,182 345,102 219,102" fill="#0F766E" fill-opacity="0.11" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="4 3"/>` : ""}
+          <line x1="219" y1="102" x2="345" y2="102" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
+          <line x1="255" y1="258" x2="345" y2="102" stroke="#1D4ED8" stroke-width="6.5" stroke-linecap="round"/>
+          <rect x="203" y="88" width="32" height="28" rx="3" transform="rotate(-45 219 102)" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+          <circle cx="219" cy="102" r="4.5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="184" y="106" font-size="12" font-weight="700">C</text>
+          <circle cx="345" cy="102" r="5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="357" y="104" font-size="12" font-weight="700">B</text>
+          ${pinIcon(255, 258, "")}
+          <text x="235" y="264" font-size="12" font-weight="700">A</text>
+          <path d="M 274 210 A 52 52 0 0 1 298 224" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+          <text x="230" y="206" text-anchor="end" font-size="11.5" font-weight="700" fill="#1D4ED8">\u03C9AB = 4 rad/s (CW)</text>
+          ${axes ? `<line x1="255" y1="258" x2="405" y2="258" stroke="#627D98" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+                    <text x="411" y="262" font-size="11.5" font-weight="700" fill="#486581">x</text>
+                    <circle cx="299" cy="182" r="5.5" fill="#0F766E"/>
+                    <circle cx="299" cy="182" r="9" fill="none" stroke="#0F766E" stroke-width="1.5"/>
+                    <text x="313" y="187" font-size="11.5" font-weight="700" fill="#0F766E">IC</text>
+                    <text x="248" y="117" font-size="10.5" font-weight="700" fill="#0F766E">45\u00B0</text>
+                    <text x="322" y="117" text-anchor="end" font-size="10.5" font-weight="700" fill="#0F766E">60\u00B0</text>
+                    <text x="292" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">75\u00B0</text>` : ""}
+          ${fbd ? vec(345, 102, 410, 140, "red", "vB = 2,00 m/s", 416, 130) + vec(219, 102, 275, 46, "amber", "vC = 2,45 m/s", 283, 48) + `<text x="364" y="74" font-size="11.5" font-weight="700" fill="#0F766E">\u03C9CB = 7,81 CW</text>` : ""}
+          ${hints ? `<text x="282" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">CB = 350 mm</text><text x="318" y="226" font-size="10.5" font-weight="700" fill="#92400E">AB = 500 mm</text><text x="286" y="248" font-size="11" font-weight="700" fill="#92400E">60\u00B0</text><text x="334" y="160" font-size="10.5" font-weight="700" fill="#0F766E">rB/IC = 0,256 m</text><text x="266" y="168" text-anchor="end" font-size="10.5" font-weight="700" fill="#0F766E">rC/IC = 0,314 m</text>` : ""}
         `;
         break;
       case "6-9":
@@ -1193,6 +1213,8 @@
         body = `
           <rect x="372" y="160" width="36" height="90" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2"/>
           <rect x="376" y="190" width="28" height="32" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+          ${axes ? `<polygon points="168,206 279,95 390,206" fill="#0F766E" fill-opacity="0.11" stroke="#0F766E" stroke-width="1.3" stroke-dasharray="4 3"/>
+                    <polyline points="270,104 279,113 288,104" fill="none" stroke="#0F766E" stroke-width="1.5"/>` : ""}
           <line x1="168" y1="206" x2="279" y2="95" stroke="#1D4ED8" stroke-width="7" stroke-linecap="round"/>
           <line x1="279" y1="95" x2="390" y2="206" stroke="#0F766E" stroke-width="7" stroke-linecap="round"/>
           <circle cx="168" cy="206" r="5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="148" y="210" font-size="12" font-weight="700">A</text>
@@ -1200,11 +1222,10 @@
           <circle cx="390" cy="206" r="4.5" fill="#FFFFFF" stroke="#102A43" stroke-width="2"/><text x="415" y="210" font-size="12" font-weight="700">C</text>
           <path d="M 192 182 A 34 34 0 0 1 206 206" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
           <text x="156" y="172" text-anchor="end" font-size="11.5" font-weight="700" fill="#1D4ED8">\u03C9AB = 2 rad/s (CW)</text>
-          ${axes ? `<line x1="168" y1="206" x2="390" y2="206" stroke="#0F766E" stroke-width="1.4" stroke-dasharray="5 3"/>
-                    <circle cx="168" cy="206" r="9" fill="none" stroke="#0F766E" stroke-width="1.8"/>
-                    <text x="279" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">Tâm I \u2261 A (AC = 1,5\u221A2 m)</text>` : ""}
-          ${fbd ? vec(279, 95, 336, 152, "red", "vB = 3,00 m/s (\u2225 BC)", 324, 118) + vec(390, 222, 390, 282, "amber", "vC = 4,24 m/s", 400, 268) + `<text x="392" y="148" font-size="11.5" font-weight="700" fill="#0F766E">\u03C9BC = 2,00 CW</text>` : ""}
-          ${hints ? `<text x="200" y="140" font-size="11.5" font-weight="700" fill="#92400E">1,5 m</text><text x="342" y="140" font-size="11.5" font-weight="700" fill="#92400E">1,5 m</text><text x="218" y="198" font-size="11" font-weight="700" fill="#92400E">45\u00B0</text><text x="340" y="198" font-size="11" font-weight="700" fill="#92400E">45\u00B0</text>` : ""}
+          ${axes ? `<circle cx="168" cy="206" r="9" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+                    <text x="279" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">Tâm IC \u2261 A (rC/IC = 1,5\u221A2 m)</text>` : ""}
+          ${fbd ? vec(279, 95, 336, 152, "red", "vB = 3,00 m/s (\u2225 BC)", 324, 114) + vec(390, 222, 390, 282, "amber", "vC = 4,24 m/s", 400, 268) + `<text x="394" y="152" font-size="11.5" font-weight="700" fill="#0F766E">\u03C9BC = 2,00 CW</text>` : ""}
+          ${hints ? `<text x="200" y="138" text-anchor="end" font-size="10.5" font-weight="700" fill="#0F766E">rB/IC = 1,5 m</text><text x="316" y="158" text-anchor="end" font-size="10.5" font-weight="700" fill="#92400E">BC = 1,5 m</text><text x="218" y="198" font-size="10.5" font-weight="700" fill="#0F766E">45\u00B0</text><text x="340" y="198" text-anchor="end" font-size="10.5" font-weight="700" fill="#0F766E">45\u00B0</text>` : ""}
         `;
         break;
       case "6-11":

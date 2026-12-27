@@ -814,7 +814,13 @@ window.TLU_KINEMATICS = [
         <h3>3. Giảng giải 3 Tầng Công thức &amp; Ví dụ nhanh</h3>
         <ul>
           <li><strong>Tầng 1 — Quay cố định &amp; Ăn khớp:</strong> Mọi điểm ở bán kính <span class="math">r</span> có <span class="math">v<sub>P</sub> = &omega;r</span>, <span class="math">a<sub>t</sub> = &alpha;r</span>, <span class="math">a<sub>n</sub> = &omega;<sup>2</sup>r</span>. Hai bánh răng ăn khớp ngoài có cùng tốc độ dài tại điểm tiếp xúc (<span class="math">&omega;<sub>A</sub>r<sub>A</sub> = &omega;<sub>B</sub>r<sub>B</sub></span>) và quay <em>ngược chiều nhau</em>; hai vành gắn đồng trục có cùng <span class="math">&omega;</span> và <em>cùng chiều</em>.</li>
-          <li><strong>Tầng 2 — Chuyển động song phẳng &amp; Tâm IC:</strong> Công thức đầy đủ: <span class="math"><span class="vec">v</span><sub>B</sub> = <span class="vec">v</span><sub>A</sub> + <span class="vec">&omega;</span>&times;<span class="vec">r</span><sub>B/A</sub></span> và <span class="math"><span class="vec">a</span><sub>B</sub> = <span class="vec">a</span><sub>A</sub> + <span class="vec">&alpha;</span>&times;<span class="vec">r</span><sub>B/A</sub> &minus; &omega;<sup>2</sup><span class="vec">r</span><sub>B/A</sub></span>. Để tìm nhanh vận tốc mà không cần tích có hướng, dựng <strong>2 đường vuông góc với <span class="vec">v</span><sub>A</sub> và <span class="vec">v</span><sub>B</sub></strong> &rarr; giao điểm là Tâm I, rồi áp <span class="math">&omega; = v<sub>A</sub>/r<sub>A/I</sub> = v<sub>B</sub>/r<sub>B/I</sub></span>.</li>
+          <li><strong>Tầng 2 — Chuyển động song phẳng bằng Tâm vận tốc tức thời IC (cách giải chính của lớp):</strong> Với bài tìm vận tốc thanh nối, con trượt (<em>6-4 &rarr; 6-8, 6-10</em>), ta dùng <strong>Quy trình 3 bước Tâm IC</strong> thay vì tích có hướng <span class="vec">i</span>, <span class="vec">j</span>, <span class="vec">k</span>:
+            <ol>
+              <li><em>Bước A:</em> Tính vận tốc điểm khớp nối B quay quanh chốt cố định A: <span class="math">v<sub>B</sub> = &omega;<sub>AB</sub>&middot;r<sub>B/A</sub></span>, hướng vuông góc thanh AB.</li>
+              <li><em>Bước B:</em> Từ B kẻ đường <span class="math">&perp; <span class="vec">v</span><sub>B</sub></span> (thường trùng ngay thanh AB!), từ C kẻ đường <span class="math">&perp; <span class="vec">v</span><sub>C</sub></span> &rarr; giao điểm là <strong>Tâm IC</strong>. Tìm 3 góc trong tam giác <strong>IC&ndash;B&ndash;C</strong> rồi áp dụng <strong>định lý hàm số sin</strong> (hoặc tam giác vuông cân) để tính <span class="math">r<sub>B/IC</sub></span>, <span class="math">r<sub>C/IC</sub></span>.</li>
+              <li><em>Bước C:</em> Suy ra ngay <span class="math">&omega;<sub>BC</sub> = v<sub>B</sub> / r<sub>B/IC</sub></span> và <span class="math">v<sub>C</sub> = &omega;<sub>BC</sub>&middot;r<sub>C/IC</sub></span> (nhìn chiều mũi tên để kết luận CW/CCW).</li>
+            </ol>
+            <em>Lưu ý:</em> Dạng véctơ đầy đủ <span class="math"><span class="vec">v</span><sub>B</sub> = <span class="vec">v</span><sub>A</sub> + <span class="vec">&omega;</span>&times;<span class="vec">r</span><sub>B/A</sub></span> và <span class="math"><span class="vec">a</span><sub>B</sub> = <span class="vec">a</span><sub>A</sub> + <span class="vec">&alpha;</span>&times;<span class="vec">r</span><sub>B/A</sub> &minus; &omega;<sup>2</sup><span class="vec">r</span><sub>B/A</sub></span> chủ yếu dùng cho bài toán <strong>gia tốc</strong> (<em>6-11, 6-12</em>) vì Tâm IC <em>không</em> dùng để tính gia tốc.</li>
           <li><strong>Tầng 3 — Chuyển động phức hợp (Coriolis):</strong> <span class="math"><span class="vec">a</span><sub>a</sub> = <span class="vec">a</span><sub>e</sub><sup>n</sup> + <span class="vec">a</span><sub>e</sub><sup>t</sup> + <span class="vec">a</span><sub>r</sub> + <span class="vec">a</span><sub>C</sub></span>. Quy tắc 2 giây xác định chiều <span class="vec">a</span><sub>C</sub>: <em>đặt bút theo mũi tên <span class="vec">v</span><sub>r</sub>, xoay 90&deg; theo đúng chiều mũi tên của <span class="vec">&omega;</span></em>.</li>
         </ul>
         <div class="lecture-example">
@@ -1113,78 +1119,84 @@ window.TLU_KINEMATICS = [
         statement: "Cơ cấu máy tiện có lưỡi tiện gắn vào con trượt C chạy ngang. Biết thanh <span class=\"math\">AB = 300 mm</span>, <span class=\"math\">BC = 125 mm</span> (nghiêng 45&deg; lên-trái từ B). Xác định vận tốc của con trượt C khi <span class=\"math\">&theta; = 60&deg;</span> nếu thanh AB quay chiều CW với <span class=\"math\">&omega;<sub>AB</sub> = 4 rad/s</span>.",
         steps: [
           {
-            title: "Bước 1 — Đọc đề, đổi đơn vị &amp; xác định véctơ vị trí",
+            title: "Bước 1 — Tìm vận tốc điểm B (quay quanh bản lề A)",
             html: `<div class="math-lines">
   <div class="math-line">Đổi sang mét (SI): &nbsp; L<sub>AB</sub> = 300 mm = 0,300 m; &nbsp;&nbsp; L<sub>BC</sub> = 125 mm = 0,125 m</div>
-  <div class="math-line">Hệ trục Oxy (+x phải, +y lên, CCW là +<span class="vec">k</span>): &nbsp; <span class="vec">&omega;</span><sub>AB</sub> = &minus;4,00<span class="vec">k</span> rad/s (CW)</div>
-  <div class="math-line"><span class="vec">r</span><sub>B/A</sub> = (0,300 cos60&deg;)<span class="vec">i</span> + (0,300 sin60&deg;)<span class="vec">j</span> = 0,1500<span class="vec">i</span> + 0,2598<span class="vec">j</span> (m)</div>
-  <div class="math-line"><span class="vec">r</span><sub>C/B</sub> = (&minus;0,125 cos45&deg;)<span class="vec">i</span> + (0,125 sin45&deg;)<span class="vec">j</span> = &minus;0,08839<span class="vec">i</span> + 0,08839<span class="vec">j</span> (m)</div>
+  <div class="math-line">Thanh AB quay CW với &omega;<sub>AB</sub> = 4,00 rad/s quanh chốt cố định A:</div>
+  <div class="math-line">v<sub>B</sub> = &omega;<sub>AB</sub>&middot;r<sub>B/A</sub> = 4,00 &times; 0,300 = 1,20 m/s</div>
+  <div class="math-line">Phương &amp; chiều <span class="vec">v</span><sub>B</sub>: vuông góc AB, hướng xuống-phải (hợp phương ngang 30&deg;)</div>
 </div>`,
-            explainHtml: `<p>Hãy để ý hướng của thanh trên hình vẽ PDF: đi từ B sang C là đi <strong>lên trên và sang trái</strong> góc 45&deg;, nên thành phần <code>x</code> của <code><span class="vec">r</span><sub>C/B</sub></code> mang dấu <strong>âm</strong> còn thành phần <code>y</code> mang dấu <strong>dương</strong>.</p>`
+            explainHtml: `<p>Vì thanh AB hợp góc <code>60&deg;</code> với phương ngang và quay <strong>CW</strong>, mũi tên <code><span class="vec">v</span><sub>B</sub></code> quay theo chiều kim đồng hồ quanh A nên chúc xuống phải góc <code>90&deg; &minus; 60&deg; = 30&deg;</code> dưới đường ngang. <em>(Lưu ý: nếu vở ghi vẽ nhầm &omega;<sub>AB</sub> quay CCW thì chỉ ngược chiều mũi tên v<sub>B</sub>, &omega;<sub>BC</sub>, v<sub>C</sub> — vị trí Tâm IC, các góc tam giác và toàn bộ độ lớn không đổi.)</em></p>`
           },
           {
-            title: "Bước 2 — Tính vận tốc khớp B &amp; lập phương trình song phẳng cho BC",
-            html: `<p>Thanh AB quay quanh bản lề cố định A nên tìm ngay được <span class="math"><span class="vec">v</span><sub>B</sub></span>. Con trượt C bị rãnh ép chạy ngang nên <span class="math"><span class="vec">v</span><sub>C</sub> = v<sub>C</sub><span class="vec">i</span></span> (tức <span class="math">v<sub>Cy</sub> = 0</span>). Ta viết:</p>
+            title: "Bước 2 — Dựng Tâm vận tốc tức thời IC của thanh BC",
+            html: `<p>Ta kẻ 2 đường thẳng lần lượt vuông góc với 2 véctơ vận tốc <span class="math"><span class="vec">v</span><sub>B</sub></span> và <span class="math"><span class="vec">v</span><sub>C</sub></span> của hai đầu thanh BC:</p>
 <div class="math-lines">
-  <div class="math-line"><span class="vec">v</span><sub>B</sub> = <span class="vec">&omega;</span><sub>AB</sub>&times;<span class="vec">r</span><sub>B/A</sub>; &nbsp;&nbsp;&nbsp; <span class="vec">v</span><sub>C</sub> = <span class="vec">v</span><sub>B</sub> + <span class="vec">&omega;</span><sub>BC</sub>&times;<span class="vec">r</span><sub>C/B</sub></div>
+  <div class="math-line">Qua B: &nbsp; đường &perp; <span class="vec">v</span><sub>B</sub> &nbsp; <strong>chính là đường thẳng AB</strong> (nghiêng 60&deg; so với phương ngang)</div>
+  <div class="math-line">Qua C: &nbsp; con trượt C đi ngang &rArr; đường &perp; <span class="vec">v</span><sub>C</sub> là <strong>đường thẳng đứng</strong> qua C</div>
+  <div class="math-line">Giao điểm hai đường này là <strong>Tâm IC</strong> &rArr; tạo thành tam giác <strong>IC&ndash;B&ndash;C</strong></div>
 </div>`,
-            explainHtml: `<p>Quy tắc tích có hướng 2D cực nhanh: <code>(c<span class="vec">k</span>)&times;(x<span class="vec">i</span> + y<span class="vec">j</span>) = (&minus;cy)<span class="vec">i</span> + (cx)<span class="vec">j</span></code>. Áp dụng lần lượt cho <code><span class="vec">v</span><sub>B</sub></code> và thanh <code>BC</code> là xong.</p>`
+            explainHtml: `<p>Bật nút <strong>Trục &amp; IC</strong> trên hình để nhìn rõ tam giác tô màu <code>IC&ndash;B&ndash;C</code>: không cần đặt hệ trục <code>i, j, k</code> hay tính tích có hướng gì cả!</p>`
           },
           {
-            title: "Bước 3 — Bảng kê các thành phần vận tốc theo 2 trục (Ox, Oy)",
+            title: "Bước 3 — Xác định 3 góc tam giác IC–B–C &amp; dùng Định lý hàm số sin",
             html: `<div class="force-table-wrap">
   <table class="force-table">
     <thead>
       <tr>
-        <th>Số hạng</th>
-        <th>Phép tính véctơ</th>
-        <th>Trục Ox (<span class="vec">i</span>)</th>
-        <th>Trục Oy (<span class="vec">j</span>)</th>
+        <th>Đỉnh</th>
+        <th>Góc trong</th>
+        <th>Cách suy ra từ hình vẽ</th>
+        <th>Cạnh đối diện</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong><span class="vec">v</span><sub>B</sub></strong></td>
-        <td>(&minus;4<span class="vec">k</span>)&times;(0,1500<span class="vec">i</span> + 0,2598<span class="vec">j</span>)</td>
-        <td class="num-col">+1,0392</td>
-        <td class="num-col">&minus;0,6000</td>
+        <td><strong>IC</strong></td>
+        <td class="num-col">30&deg;</td>
+        <td>Giữa đường đứng &perp; v<sub>C</sub> và đường AB (90&deg; &minus; 60&deg;)</td>
+        <td>BC = 0,125 m</td>
       </tr>
       <tr>
-        <td><strong><span class="vec">&omega;</span><sub>BC</sub>&times;<span class="vec">r</span><sub>C/B</sub></strong></td>
-        <td>&omega;<sub>BC</sub><span class="vec">k</span>&times;(&minus;0,08839<span class="vec">i</span> + 0,08839<span class="vec">j</span>)</td>
-        <td class="num-col">&minus;0,08839&middot;&omega;<sub>BC</sub></td>
-        <td class="num-col">&minus;0,08839&middot;&omega;<sub>BC</sub></td>
+        <td><strong>C</strong></td>
+        <td class="num-col">45&deg;</td>
+        <td>Giữa đường đứng &perp; v<sub>C</sub> và thanh CB nghiêng 45&deg;</td>
+        <td>r<sub>B/IC</sub></td>
       </tr>
       <tr>
-        <td><strong>Vế trái <span class="vec">v</span><sub>C</sub></strong></td>
-        <td>Con trượt chạy ngang</td>
-        <td class="num-col">v<sub>C</sub></td>
-        <td class="num-col">0</td>
+        <td><strong>B</strong></td>
+        <td class="num-col">105&deg;</td>
+        <td>Tổng 3 góc tam giác: 180&deg; &minus; 30&deg; &minus; 45&deg;</td>
+        <td>r<sub>C/IC</sub></td>
       </tr>
     </tbody>
   </table>
+</div>
+<div class="math-lines">
+  <div class="math-line"><span class="frac"><span class="num">BC</span><span class="den">sin30&deg;</span></span> = <span class="frac"><span class="num">r<sub>B/IC</sub></span><span class="den">sin45&deg;</span></span> = <span class="frac"><span class="num">r<sub>C/IC</sub></span><span class="den">sin105&deg;</span></span> &nbsp; (tỷ số chung = <span class="frac"><span class="num">0,125</span><span class="den">0,5</span></span> = 0,250 m)</div>
+  <div class="math-line">r<sub>B/IC</sub> = 0,250 &times; sin45&deg; = 0,17678 m; &nbsp;&nbsp; r<sub>C/IC</sub> = 0,250 &times; sin105&deg; = 0,24148 m</div>
 </div>`,
-            explainHtml: `<p>Nhìn cột <strong>Oy</strong>: chỉ có đúng <strong>1 ẩn số</strong> là <code>&omega;<sub>BC</sub></code>! Ta giải ra <code>&omega;<sub>BC</sub></code> trước rồi thế sang cột <strong>Ox</strong> để lấy ngay <code>v<sub>C</sub></code>.</p>`
+            explainHtml: `<p>Kiểm tra nhanh tổng 3 góc: <code>30&deg; + 45&deg; + 105&deg; = 180&deg;</code>. Đừng nhầm <code>sin105&deg; = 0,9659</code> (góc tù vẫn lấy đúng <code>sin</code> dương).</p>`
           },
           {
-            title: "Bước 4 — Giải hệ 2 phương trình từng dòng",
+            title: "Bước 4 — Tính &omega;<sub>BC</sub> và vận tốc con trượt v<sub>C</sub>",
             html: `<div class="math-lines">
-  <div class="math-line">Chiếu Oy: &nbsp; 0 = &minus;0,6000 &minus; 0,08839&middot;&omega;<sub>BC</sub> &rArr; &omega;<sub>BC</sub> = <span class="frac"><span class="num">&minus;0,6000</span><span class="den">0,08839</span></span> = &minus;6,788 rad/s (CW)</div>
-  <div class="math-line">Chiếu Ox: &nbsp; v<sub>C</sub> = 1,0392 &minus; 0,08839(&minus;6,788) = 1,0392 + 0,6000 = +1,6392 &approx; 1,64 m/s</div>
+  <div class="math-line">&omega;<sub>BC</sub> = <span class="frac"><span class="num">v<sub>B</sub></span><span class="den">r<sub>B/IC</sub></span></span> = <span class="frac"><span class="num">1,20</span><span class="den">0,17678</span></span> = 6,7882 &approx; 6,79 rad/s (CW)</div>
+  <div class="math-line">v<sub>C</sub> = &omega;<sub>BC</sub>&middot;r<sub>C/IC</sub> = 6,7882 &times; 0,24148 = 1,6392 &approx; 1,64 m/s (sang phải)</div>
 </div>`,
-            explainHtml: `<p>Nhìn mẹo tính đẹp ở dòng 2: vì <code>&minus;0,08839&middot;&omega;<sub>BC</sub> = +0,6000</code> lấy thẳng từ phương trình Oy nên <code>v<sub>C</sub> = 0,6&radic;3 + 0,6 = 1,6392 m/s</code>! Dấu dương chứng tỏ con trượt C đang chạy <strong>sang phải</strong>.</p>`
+            explainHtml: `<p><strong>Cách đọc chiều quay tại IC:</strong> B nằm phía trên-phải của IC mà mũi tên <code><span class="vec">v</span><sub>B</sub></code> đi xuống-phải &rArr; cả thanh BC đang xoay <strong>CW quanh IC</strong>. Kéo theo điểm C (nằm thẳng phía trên IC) chắc chắn phải chuyển động <strong>sang phải</strong>.</p>`
           },
           {
-            title: "Bước 5 — Kết luận &amp; kiểm chứng chéo hình chiếu dọc thanh BC",
+            title: "Bước 5 — Kết luận &amp; kiểm chứng hình chiếu dọc thanh BC",
             html: `<div class="math-lines">
   <div class="math-line"><strong>Đáp số:</strong> &nbsp; v<sub>C</sub> = 1,64 m/s (hướng ngang sang phải); &nbsp;&nbsp; &omega;<sub>BC</sub> = 6,79 rad/s (CW)</div>
-  <div class="math-line"><strong>Kiểm chứng:</strong> &nbsp; (<span class="vec">v</span><sub>C</sub> &minus; <span class="vec">v</span><sub>B</sub>)&middot;<span class="vec">u</span><sub>BC</sub> = (1,6392 &minus; 1,0392)(&minus;0,7071) + (0 + 0,6000)(0,7071) = 0 (khớp!)</div>
+  <div class="math-line"><strong>Kiểm chứng dọc thanh BC:</strong> &nbsp; v<sub>B</sub>&middot;cos15&deg; = 1,20 &times; 0,9659 = 1,159 m/s; &nbsp;&nbsp; v<sub>C</sub>&middot;cos45&deg; = 1,6392 &times; 0,7071 = 1,159 m/s (khớp!)</div>
 </div>`,
-            explainHtml: `<p>Tích vô hướng bằng 0 chứng minh hai đầu B và C giữ nguyên đúng khoảng cách cứng 125 mm trong khoảnh khắc đang xét.</p>`
+            explainHtml: `<p>Hình chiếu của <code>v<sub>B</sub></code> (góc <code>15&deg;</code> so với phương BC) và <code>v<sub>C</sub></code> (góc <code>45&deg;</code> so với phương BC) dọc theo thanh BC đều bằng đúng <strong>1,159 m/s</strong>, xác nhận thanh không co giãn.</p>`
           }
         ],
         answer: "<span class=\"math\">v<sub>C</sub> = 1,64 m/s (sang phải); &nbsp; &omega;<sub>BC</sub> = 6,79 rad/s (CW)</span>",
-        trap: "Đặt sai dấu của x trong <span class=\"vec\">r</span><sub>C/B</sub> (C nằm bên trái B nên r<sub>C/B,x</sub> âm) hoặc quên đổi mm sang m."
+        trap: "Nhầm góc tại IC là 60&deg; (góc hợp bởi đường đứng và đường AB nghiêng 60&deg; là 90&deg; &minus; 60&deg; = 30&deg;) hoặc quên đổi mm sang m."
       },
       {
         id: "6-5",
@@ -1194,75 +1206,77 @@ window.TLU_KINEMATICS = [
         statement: "Con trượt C chuyển động lên phía trên rãnh nghiêng 45&deg; với vận tốc <span class=\"math\">v<sub>C</sub> = 4 ft/s</span>. Biết <span class=\"math\">AB = 1 ft</span> (thẳng đứng) và <span class=\"math\">BC = 1 ft</span> (nằm ngang). Xác định vận tốc góc của thanh AB, thanh BC và vận tốc điểm B tại vị trí hình 16-56.",
         steps: [
           {
-            title: "Bước 1 — Đọc đề, chốt hệ đơn vị Anh &amp; phân tích véctơ v<sub>C</sub>",
+            title: "Bước 1 — Đọc đề &amp; xác định phương v<sub>B</sub>, v<sub>C</sub>",
             html: `<div class="math-lines">
-  <div class="math-line">Hệ đơn vị: US (ft, s) &nbsp;|&nbsp; L<sub>AB</sub> = 1,00 ft (đứng); &nbsp;&nbsp; L<sub>BC</sub> = 1,00 ft (ngang)</div>
-  <div class="math-line">Tọa độ từ gốc A(0; 0): &nbsp; B(0; 1,00 ft), &nbsp; C(1,00; 1,00 ft) &rArr; <span class="vec">r</span><sub>B/A</sub> = 1<span class="vec">j</span>; &nbsp; <span class="vec">r</span><sub>C/B</sub> = 1<span class="vec">i</span></div>
-  <div class="math-line"><span class="vec">v</span><sub>C</sub> = (4 cos45&deg;)<span class="vec">i</span> + (4 sin45&deg;)<span class="vec">j</span> = 2,828<span class="vec">i</span> + 2,828<span class="vec">j</span> (ft/s)</div>
+  <div class="math-line">Hệ đơn vị: US (ft, s) &nbsp;|&nbsp; L<sub>AB</sub> = 1,00 ft (thẳng đứng); &nbsp;&nbsp; L<sub>BC</sub> = 1,00 ft (nằm ngang)</div>
+  <div class="math-line">Điểm C: &nbsp; v<sub>C</sub> = 4,00 ft/s, đi lên-phải dọc rãnh nghiêng 45&deg;</div>
+  <div class="math-line">Điểm B: &nbsp; quay quanh A (thanh AB đứng) &rArr; <span class="vec">v</span><sub>B</sub> vuông góc AB, tức <strong>nằm ngang</strong></div>
 </div>`,
-            explainHtml: `<p>Bài toán cho sẵn toàn bộ đơn vị <strong>ft</strong> và <strong>ft/s</strong>, không có gia tốc trọng trường <code>g</code> nên chỉ cần giữ nguyên hệ ft (không đổi sang mét).</p>`
+            explainHtml: `<p>Bài này đề cho sẵn toàn bộ đơn vị <code>ft</code> và <code>ft/s</code> nên giữ nguyên hệ Anh, không đổi sang mét.</p>`
           },
           {
-            title: "Bước 2 — Xác định phương v<sub>B</sub> &amp; lập phương trình song phẳng thanh BC",
-            html: `<p>Vì thanh AB đang ở vị trí <strong>thẳng đứng</strong> nên vận tốc <span class="math"><span class="vec">v</span><sub>B</sub></span> vuông góc AB, tức <strong>nằm ngang</strong>: <span class="math"><span class="vec">v</span><sub>B</sub> = v<sub>B</sub><span class="vec">i</span> = &omega;<sub>AB</sub><span class="vec">k</span>&times;(1<span class="vec">j</span>) = &minus;&omega;<sub>AB</sub><span class="vec">i</span></span>. Tiếp tục liên hệ với C qua thanh ngang BC:</p>
+            title: "Bước 2 — Dựng Tâm vận tốc tức thời IC của thanh BC",
+            html: `<p>Kẻ hai đường vuông góc với hai vận tốc <span class="math"><span class="vec">v</span><sub>B</sub></span> và <span class="math"><span class="vec">v</span><sub>C</sub></span>:</p>
 <div class="math-lines">
-  <div class="math-line"><span class="vec">v</span><sub>C</sub> = <span class="vec">v</span><sub>B</sub> + <span class="vec">&omega;</span><sub>BC</sub>&times;<span class="vec">r</span><sub>C/B</sub> = v<sub>B</sub><span class="vec">i</span> + (&omega;<sub>BC</sub><span class="vec">k</span>)&times;(1<span class="vec">i</span>) = v<sub>B</sub><span class="vec">i</span> + &omega;<sub>BC</sub><span class="vec">j</span></div>
+  <div class="math-line">Qua B: &nbsp; đường &perp; <span class="vec">v</span><sub>B</sub> là <strong>đường thẳng đứng kéo dài AB</strong></div>
+  <div class="math-line">Qua C: &nbsp; đường &perp; <span class="vec">v</span><sub>C</sub> nghiêng <strong>45&deg; lên-trái</strong> (vuông góc rãnh trượt)</div>
+  <div class="math-line">Hai đường cắt nhau tại <strong>Tâm IC</strong> nằm ngay phía trên B!</div>
 </div>`,
-            explainHtml: `<p>Cấu trúc vuông góc (AB đứng, BC ngang) làm phương trình tự tách hoàn toàn thành 2 phương trình độc lập <code>Ox</code> và <code>Oy</code> — cực dễ đọc và cực nhanh!</p>`
+            explainHtml: `<p>Vì thanh BC nằm ngang còn đường qua B thẳng đứng nên góc tại B bằng đúng <strong>90&deg;</strong> — tam giác <code>IC&ndash;B&ndash;C</code> cực kỳ dễ tính, không cần hàm sin!</p>`
           },
           {
-            title: "Bước 3 — Bảng kê phương trình vận tốc từng khâu",
+            title: "Bước 3 — Bảng kê tam giác vuông cân IC–B–C",
             html: `<div class="force-table-wrap">
   <table class="force-table">
     <thead>
       <tr>
-        <th>Điểm / Số hạng</th>
-        <th>Biểu thức véctơ</th>
-        <th>Trục Ox (<span class="vec">i</span>)</th>
-        <th>Trục Oy (<span class="vec">j</span>)</th>
+        <th>Yếu tố tam giác IC–B–C</th>
+        <th>Giá trị</th>
+        <th>Cách suy ra</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong><span class="vec">v</span><sub>B</sub></strong></td>
-        <td>v<sub>B</sub><span class="vec">i</span> (= &minus;&omega;<sub>AB</sub><span class="vec">i</span>)</td>
-        <td class="num-col">v<sub>B</sub></td>
-        <td class="num-col">0</td>
+        <td><strong>Góc tại B, C, IC</strong></td>
+        <td class="num-col">90&deg;, 45&deg;, 45&deg;</td>
+        <td>Tam giác vuông cân tại B</td>
       </tr>
       <tr>
-        <td><strong><span class="vec">&omega;</span><sub>BC</sub>&times;<span class="vec">r</span><sub>C/B</sub></strong></td>
-        <td>&omega;<sub>BC</sub><span class="vec">k</span>&times;(1<span class="vec">i</span>)</td>
-        <td class="num-col">0</td>
-        <td class="num-col">+&omega;<sub>BC</sub></td>
+        <td><strong>Cạnh BC</strong></td>
+        <td class="num-col">1,00 ft</td>
+        <td>Đề bài cho</td>
       </tr>
       <tr>
-        <td><strong>Tổng <span class="vec">v</span><sub>C</sub></strong></td>
-        <td>4 ft/s góc 45&deg;</td>
-        <td class="num-col">+2,828</td>
-        <td class="num-col">+2,828</td>
+        <td><strong>r<sub>B/IC</sub> (đoạn IC&ndash;B)</strong></td>
+        <td class="num-col">1,00 ft</td>
+        <td>IC&ndash;B = BC&middot;tan45&deg; = 1,00 ft</td>
+      </tr>
+      <tr>
+        <td><strong>r<sub>C/IC</sub> (đoạn IC&ndash;C)</strong></td>
+        <td class="num-col">&radic;2 = 1,4142 ft</td>
+        <td>Pytago: &radic;(1<sup>2</sup> + 1<sup>2</sup>)</td>
       </tr>
     </tbody>
   </table>
 </div>`,
-            explainHtml: `<p>Chú ý dấu của <code>&omega;<sub>AB</sub></code>: vì <code>v<sub>B</sub></code> hướng sang phải (<code>+i</code>) quanh bản lề A ở phía dưới, nên thanh AB phải quay <strong>cùng chiều kim đồng hồ (CW)</strong>!</p>`
+            explainHtml: `<p>Tất cả kích thước chỉ là <code>1</code> và <code>&radic;2</code> — bài toán giải xong trong 3 phép tính ngắn gọn đúng như bài chép tay!</p>`
           },
           {
-            title: "Bước 4 — Giải trực tiếp từng ẩn số",
+            title: "Bước 4 — Tính &omega;<sub>BC</sub>, v<sub>B</sub> và &omega;<sub>AB</sub>",
             html: `<div class="math-lines">
-  <div class="math-line">Cân bằng Ox: &nbsp; v<sub>B</sub> = 2,828 &approx; 2,83 ft/s (ngang sang phải)</div>
-  <div class="math-line">Từ thanh AB: &nbsp; &omega;<sub>AB</sub> = &minus;<span class="frac"><span class="num">v<sub>B</sub></span><span class="den">L<sub>AB</sub></span></span> = &minus;<span class="frac"><span class="num">2,828</span><span class="den">1,00</span></span> = &minus;2,83 rad/s &rArr; 2,83 rad/s (CW)</div>
-  <div class="math-line">Cân bằng Oy: &nbsp; &omega;<sub>BC</sub> = +<span class="frac"><span class="num">2,828</span><span class="den">1,00</span></span> = +2,83 rad/s &rArr; 2,83 rad/s (CCW)</div>
+  <div class="math-line">&omega;<sub>BC</sub> = <span class="frac"><span class="num">v<sub>C</sub></span><span class="den">r<sub>C/IC</sub></span></span> = <span class="frac"><span class="num">4,00</span><span class="den"><span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span></span></span> = 2<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span> &approx; 2,83 rad/s (CCW)</div>
+  <div class="math-line">v<sub>B</sub> = &omega;<sub>BC</sub>&middot;r<sub>B/IC</sub> = 2<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span> &times; 1,00 = 2<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span> &approx; 2,83 ft/s (ngang sang phải)</div>
+  <div class="math-line">&omega;<sub>AB</sub> = <span class="frac"><span class="num">v<sub>B</sub></span><span class="den">r<sub>B/A</sub></span></span> = <span class="frac"><span class="num">2<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span></span><span class="den">1,00</span></span> = 2<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span> &approx; 2,83 rad/s (CW)</div>
 </div>`,
-            explainHtml: `<p>Vì C đi lên trên so với B (đầu B chỉ đi ngang), thanh ngang BC bị nhấc đầu phải lên nên chắc chắn quay <strong>ngược chiều kim đồng hồ (CCW)</strong>.</p>`
+            explainHtml: `<p><strong>Đọc chiều quay:</strong> C nằm dưới-phải IC mà <code><span class="vec">v</span><sub>C</sub></code> đi lên-phải &rArr; thanh BC quay <strong>CCW</strong> quanh IC &rArr; B (dưới IC) bị kéo <strong>sang phải</strong> &rArr; thanh AB quay <strong>CW</strong> quanh bản lề A.</p>`
           },
           {
-            title: "Bước 5 — Kết luận &amp; kiểm chứng bằng Tâm I của thanh BC",
+            title: "Bước 5 — Kết luận &amp; kiểm chứng hình chiếu dọc thanh BC",
             html: `<div class="math-lines">
   <div class="math-line"><strong>Đáp số:</strong> &nbsp; v<sub>B</sub> = 2,83 ft/s (sang phải); &nbsp; &omega;<sub>AB</sub> = 2,83 rad/s (CW); &nbsp; &omega;<sub>BC</sub> = 2,83 rad/s (CCW)</div>
-  <div class="math-line"><strong>Kiểm chứng Tâm I:</strong> &nbsp; Đường &perp; v<sub>B</sub> là x = 0; đường &perp; v<sub>C</sub> qua C(1; 1) góc &minus;45&deg; cắt x = 0 tại I(0; 2 ft)</div>
-  <div class="math-line">r<sub>C/I</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span> ft &rArr; &omega;<sub>BC</sub> = <span class="frac"><span class="num">4</span><span class="den"><span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span></span></span> = 2<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span> = 2,828 rad/s; &nbsp; v<sub>B</sub> = &omega;<sub>BC</sub>&middot;BI = 2,828 &times; 1 = 2,83 ft/s (khớp!)</div>
+  <div class="math-line"><strong>Kiểm chứng dọc thanh BC:</strong> &nbsp; v<sub>B</sub> = 2<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span> ft/s; &nbsp;&nbsp; v<sub>C</sub>&middot;cos45&deg; = 4 &times; <span class="frac"><span class="num"><span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span></span><span class="den">2</span></span> = 2<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span> ft/s (khớp!)</div>
 </div>`,
-            explainHtml: `<p>Phương pháp Tâm I khẳng định lại kết quả đẹp <code>2&radic;2 &approx; 2,83</code> cho cả ba đại lượng mà không sai một chữ số.</p>`
+            explainHtml: `<p>Cả hai đầu thanh BC có cùng vận tốc dọc thanh <code>2&radic;2 ft/s</code>, khẳng định độ chính xác tuyệt đối.</p>`
           }
         ],
         answer: "<span class=\"math\">v<sub>B</sub> = 2,83 ft/s (phải); &nbsp; &omega;<sub>AB</sub> = 2,83 rad/s (CW); &nbsp; &omega;<sub>BC</sub> = 2,83 rad/s (CCW)</span>",
@@ -1276,21 +1290,22 @@ window.TLU_KINEMATICS = [
         statement: "Đĩa có bán kính <span class=\"math\">r</span> được giới hạn lăn không trượt tại hai điểm tiếp xúc A (trên) và B (dưới). Tấm trên chuyển động sang trái với vận tốc <span class=\"math\">v</span>, tấm dưới chuyển động sang phải với vận tốc <span class=\"math\">2v</span>. Xác định vận tốc góc <span class=\"math\">&omega;</span> của đĩa.",
         steps: [
           {
-            title: "Bước 1 — Đọc đề, chọn hệ trục &amp; ghi nhận bài toán chữ",
+            title: "Bước 1 — Ghi nhận vận tốc tại 2 điểm tiếp xúc A và B",
             html: `<div class="math-lines">
-  <div class="math-line">Hệ trục Oxy: +x sang phải (<span class="vec">i</span>), +y lên (<span class="vec">j</span>), quay CCW là +<span class="vec">k</span></div>
-  <div class="math-line">Điểm tiếp xúc trên A: &nbsp; <span class="vec">v</span><sub>A</sub> = &minus;v<span class="vec">i</span> (sang trái)</div>
-  <div class="math-line">Điểm tiếp xúc dưới B: &nbsp; <span class="vec">v</span><sub>B</sub> = +2v<span class="vec">i</span> (sang phải); &nbsp;&nbsp; <span class="vec">r</span><sub>B/A</sub> = &minus;2r<span class="vec">j</span></div>
+  <div class="math-line">Điểm tiếp xúc trên A: &nbsp; v<sub>A</sub> = v (nằm ngang sang trái)</div>
+  <div class="math-line">Điểm tiếp xúc dưới B: &nbsp; v<sub>B</sub> = 2v (nằm ngang sang phải)</div>
+  <div class="math-line">Khoảng cách dọc đường kính AB: &nbsp; r<sub>A/IC</sub> + r<sub>B/IC</sub> = 2r</div>
 </div>`,
-            explainHtml: `<p>Vì không có trượt tại A và B nên vận tốc của điểm vành đĩa trùng đúng với vận tốc của tấm tiếp xúc tại khoảnh khắc đó.</p>`
+            explainHtml: `<p>Vì đĩa <strong>lăn không trượt</strong> nên vận tốc của điểm vành đĩa trùng đúng với vận tốc tấm phẳng tiếp xúc. Hai mũi tên <code>v<sub>A</sub></code> và <code>v<sub>B</sub></code> song song và <strong>ngược chiều nhau</strong> nên đĩa chắc chắn quay <strong>CCW</strong>.</p>`
           },
           {
-            title: "Bước 2 — Lập phương trình vận tốc song phẳng nối A và B",
-            html: `<p>Do tấm trên sang trái và tấm dưới sang phải nên đĩa chắc chắn quay <strong>ngược chiều kim đồng hồ (CCW)</strong>. Viết công thức song phẳng từ A đến B:</p>
+            title: "Bước 2 — Dựng Tâm IC bằng cách nối 2 đầu mút véctơ v<sub>A</sub>, v<sub>B</sub>",
+            html: `<p>Khi hai véctơ vận tốc song song ngược chiều nhau, đường thẳng nối <strong>đầu mút của <span class="math"><span class="vec">v</span><sub>A</sub></span> và đầu mút của <span class="math"><span class="vec">v</span><sub>B</sub></span></strong> cắt đường kính AB đúng tại <strong>Tâm IC</strong> (nơi <span class="math">v<sub>IC</sub> = 0</span>):</p>
 <div class="math-lines">
-  <div class="math-line"><span class="vec">v</span><sub>B</sub> = <span class="vec">v</span><sub>A</sub> + <span class="vec">&omega;</span>&times;<span class="vec">r</span><sub>B/A</sub> = (&minus;v<span class="vec">i</span>) + (&omega;<span class="vec">k</span>)&times;(&minus;2r<span class="vec">j</span>)</div>
+  <div class="math-line">v<sub>A</sub> = &omega;&middot;r<sub>A/IC</sub>; &nbsp;&nbsp;&nbsp; v<sub>B</sub> = &omega;&middot;r<sub>B/IC</sub></div>
+  <div class="math-line">Cộng 2 vế: &nbsp; v<sub>A</sub> + v<sub>B</sub> = &omega;(r<sub>A/IC</sub> + r<sub>B/IC</sub>) = 2r&middot;&omega;</div>
 </div>`,
-            explainHtml: `<p>Để ý dấu tích có hướng: <code><span class="vec">k</span> &times; (&minus;<span class="vec">j</span>) = +<span class="vec">i</span></code>! Vậy vế phải là <code>(&minus;v + 2r&omega;)<span class="vec">i</span></code>.</p>`
+            explainHtml: `<p>Đây là mẹo cực nhanh trong vở bài chép tay: <strong>cộng thẳng hai vế</strong> để khử hai ẩn bán kính <code>r<sub>A/IC</sub></code> và <code>r<sub>B/IC</sub></code>, chỉ còn lại tổng đường kính <code>2r</code>!</p>`
           },
           {
             title: "Bước 3 — Bảng kê phân bố vận tốc tuyến tính trên đường kính AB",
@@ -1299,61 +1314,61 @@ window.TLU_KINEMATICS = [
     <thead>
       <tr>
         <th>Điểm</th>
-        <th>Khoảng cách từ B</th>
-        <th>Vận tốc v<sub>x</sub></th>
-        <th>Nhận xét</th>
+        <th>Khoảng cách tới IC</th>
+        <th>Vận tốc</th>
+        <th>Chiều</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><strong>A (đỉnh trên)</strong></td>
-        <td class="num-col">2r</td>
-        <td class="num-col">&minus;v (trái)</td>
-        <td>Tiếp xúc tấm trên</td>
+        <td class="num-col">r<sub>A/IC</sub> = 2r/3</td>
+        <td class="num-col">v</td>
+        <td>Sang trái</td>
       </tr>
       <tr>
-        <td><strong>I (Tâm IC)</strong></td>
-        <td class="num-col">4r/3</td>
+        <td><strong>IC (tâm tức thời)</strong></td>
         <td class="num-col">0</td>
-        <td>Cách A đoạn 2r/3</td>
+        <td class="num-col">0</td>
+        <td>Đứng yên tức thời</td>
       </tr>
       <tr>
         <td><strong>O (tâm đĩa)</strong></td>
-        <td class="num-col">r</td>
-        <td class="num-col">+v/2 (phải)</td>
-        <td>Trung bình cộng (v<sub>A</sub>+v<sub>B</sub>)/2</td>
+        <td class="num-col">r/3</td>
+        <td class="num-col">v/2</td>
+        <td>Sang phải</td>
       </tr>
       <tr>
         <td><strong>B (đáy dưới)</strong></td>
-        <td class="num-col">0</td>
-        <td class="num-col">+2v (phải)</td>
-        <td>Tiếp xúc tấm dưới</td>
+        <td class="num-col">r<sub>B/IC</sub> = 4r/3</td>
+        <td class="num-col">2v</td>
+        <td>Sang phải</td>
       </tr>
     </tbody>
   </table>
 </div>`,
-            explainHtml: `<p>Bởi vì <code>|v<sub>B</sub>| = 2|v<sub>A</sub>|</code> và ngược chiều nhau, Tâm vận tốc tức thời I nằm <strong>lệch lên phía trên tâm đĩa O</strong>, chia đường kính <code>2r</code> theo tỷ lệ <code>1 : 2</code>.</p>`
+            explainHtml: `<p>Do hai tam giác vuông tại A và B đồng dạng với nhau nên <code>r<sub>A/IC</sub> / r<sub>B/IC</sub> = v<sub>A</sub> / v<sub>B</sub> = 1 / 2</code> &rArr; IC nằm lệch lên phía trên tâm O, chia đường kính <code>2r</code> thành <code>2r/3</code> và <code>4r/3</code>.</p>`
           },
           {
-            title: "Bước 4 — Giải phương trình tìm &omega; và v<sub>O</sub>",
+            title: "Bước 4 — Thế số tìm &omega; và chiều quay",
             html: `<div class="math-lines">
-  <div class="math-line">Chiếu Ox: &nbsp; 2v = &minus;v + 2r&omega; &rArr; 2r&omega; = 3v</div>
-  <div class="math-line">&omega; = <span class="frac"><span class="num">3v</span><span class="den">2r</span></span> &nbsp; (CCW, ngược chiều kim đồng hồ)</div>
-  <div class="math-line">Vận tốc tâm O: &nbsp; v<sub>O</sub> = <span class="frac"><span class="num">&minus;v + 2v</span><span class="den">2</span></span> = +<span class="frac"><span class="num">v</span><span class="den">2</span></span> (sang phải)</div>
+  <div class="math-line">v + 2v = 2r&middot;&omega; &rArr; 3v = 2r&middot;&omega;</div>
+  <div class="math-line">&omega; = <span class="frac"><span class="num">3v</span><span class="den">2r</span></span> &nbsp; (ngược chiều kim đồng hồ, CCW)</div>
+  <div class="math-line">Mở rộng (vận tốc tâm O): &nbsp; v<sub>O</sub> = &omega;&middot;r<sub>O/IC</sub> = <span class="frac"><span class="num">3v</span><span class="den">2r</span></span> &times; <span class="frac"><span class="num">r</span><span class="den">3</span></span> = <span class="frac"><span class="num">v</span><span class="den">2</span></span> (sang phải)</div>
 </div>`,
-            explainHtml: `<p>Nhớ mẹo cộng hiệu: khi hai điểm trên đường kính chạy <strong>ngược chiều</strong> thì hiệu vận tốc là <code>2v &minus; (&minus;v) = 3v</code> (cộng độ lớn), sau đó chia cho đường kính <code>2r</code>.</p>`
+            explainHtml: `<p>Tâm IC nằm giữa A và B nên khi hai điểm biên chạy <strong>ngược chiều</strong>, ta phải <strong>cộng độ lớn</strong> <code>v + 2v = 3v</code> (không được trừ!).</p>`
           },
           {
-            title: "Bước 5 — Kết luận &amp; kiểm chứng bằng Tâm I",
+            title: "Bước 5 — Kết luận &amp; kiểm chứng chéo hai tỷ lệ",
             html: `<div class="math-lines">
-  <div class="math-line"><strong>Đáp số:</strong> &nbsp; &omega; = <span class="frac"><span class="num">3v</span><span class="den">2r</span></span> (CCW) &nbsp; [mở rộng: v<sub>O</sub> = <span class="frac"><span class="num">v</span><span class="den">2</span></span> sang phải; y<sub>I/B</sub> = <span class="frac"><span class="num">4r</span><span class="den">3</span></span>]</div>
-  <div class="math-line"><strong>Kiểm chứng tam giác đồng dạng:</strong> &nbsp; <span class="frac"><span class="num">v</span><span class="den">2r/3</span></span> = <span class="frac"><span class="num">3v</span><span class="den">2r</span></span> = <span class="frac"><span class="num">2v</span><span class="den">4r/3</span></span> (khớp tuyệt đối!)</div>
+  <div class="math-line"><strong>Đáp số:</strong> &nbsp; &omega; = <span class="frac"><span class="num">3v</span><span class="den">2r</span></span> (CCW) &nbsp; [mở rộng: v<sub>O</sub> = <span class="frac"><span class="num">v</span><span class="den">2</span></span> sang phải; r<sub>A/IC</sub> = <span class="frac"><span class="num">2r</span><span class="den">3</span></span>, r<sub>B/IC</sub> = <span class="frac"><span class="num">4r</span><span class="den">3</span></span>]</div>
+  <div class="math-line"><strong>Kiểm chứng:</strong> &nbsp; <span class="frac"><span class="num">v</span><span class="den">2r/3</span></span> = <span class="frac"><span class="num">3v</span><span class="den">2r</span></span> = <span class="frac"><span class="num">2v</span><span class="den">4r/3</span></span> (khớp tuyệt đối!)</div>
 </div>`,
-            explainHtml: `<p>Hai tỷ lệ <code>v<sub>A</sub>/r<sub>A/I</sub></code> và <code>v<sub>B</sub>/r<sub>B/I</sub></code> đều ra đúng <code>3v/(2r)</code>.</p>`
+            explainHtml: `<p>Cả hai tỷ lệ <code>v<sub>A</sub>/r<sub>A/IC</sub></code> và <code>v<sub>B</sub>/r<sub>B/IC</sub></code> đều bằng đúng <code>3v/(2r)</code>.</p>`
           }
         ],
         answer: "<span class=\"math\">&omega; = <span class=\"frac\"><span class=\"num\">3v</span><span class=\"den\">2r</span></span> (CCW)</span>",
-        trap: "Trừ nhầm (2v &minus; v)/(2r) = v/(2r) vì quên v<sub>A</sub> hướng sang trái mang dấu âm."
+        trap: "Trừ nhầm (2v &minus; v)/(2r) = v/(2r) vì quên v<sub>A</sub> và v<sub>B</sub> chạy ngược chiều nên phải cộng độ lớn."
       },
       {
         id: "6-7",
@@ -1363,76 +1378,85 @@ window.TLU_KINEMATICS = [
         statement: "Xác định vận tốc góc của thanh AB tại vị trí như hình 16-92 (<span class=\"math\">AB = 5 in.</span> nghiêng 45&deg; xuống-phải từ A; <span class=\"math\">BC = 4 in.</span> nghiêng 30&deg; lên-phải từ B), nếu con trượt C chuyển động thẳng đứng lên trên với <span class=\"math\">v<sub>C</sub> = 12 in/s</span>.",
         steps: [
           {
-            title: "Bước 1 — Đọc đề, chốt hệ đơn vị &amp; véctơ vị trí các thanh",
+            title: "Bước 1 — Đọc đề &amp; xác định phương v<sub>B</sub>, v<sub>C</sub>",
             html: `<div class="math-lines">
-  <div class="math-line">Hệ đơn vị: US (in., s) &nbsp;|&nbsp; v<sub>C</sub> = 12,0 in/s hướng lên &rArr; <span class="vec">v</span><sub>C</sub> = +12,0<span class="vec">j</span> (in/s)</div>
-  <div class="math-line"><span class="vec">r</span><sub>B/A</sub> = (5 sin45&deg;)<span class="vec">i</span> &minus; (5 cos45&deg;)<span class="vec">j</span> = 3,536<span class="vec">i</span> &minus; 3,536<span class="vec">j</span> (in.)</div>
-  <div class="math-line"><span class="vec">r</span><sub>C/B</sub> = (4 cos30&deg;)<span class="vec">i</span> + (4 sin30&deg;)<span class="vec">j</span> = 3,464<span class="vec">i</span> + 2,000<span class="vec">j</span> (in.)</div>
+  <div class="math-line">Hệ đơn vị: US (in., s) &nbsp;|&nbsp; AB = 5,00 in. (nghiêng 45&deg; xuống-phải từ A)</div>
+  <div class="math-line">BC = 4,00 in. (nghiêng 30&deg; lên-phải từ B)</div>
+  <div class="math-line">Con trượt C: &nbsp; v<sub>C</sub> = 12,0 in/s, đi thẳng đứng hướng lên</div>
+  <div class="math-line">Điểm B: &nbsp; quay quanh A nên <span class="vec">v</span><sub>B</sub> &perp; AB (nghiêng 45&deg; lên-phải hoặc xuống-trái)</div>
 </div>`,
-            explainHtml: `<p>Chú ý cách đề cho góc: <code>45&deg;</code> ở B tính với <strong>đường thẳng đứng</strong> (nhưng <code>sin45&deg; = cos45&deg; = 0,7071</code>), còn <code>30&deg;</code> ở B tính với <strong>đường nằm ngang</strong> (<code>cos30&deg; = 0,8660</code> cho trục x, <code>sin30&deg; = 0,5000</code> cho trục y).</p>`
+            explainHtml: `<p>Giữ nguyên đơn vị <code>in.</code> và <code>in/s</code> xuyên suốt bài vì mọi chiều dài thanh đều ở đơn vị <code>in.</code>.</p>`
           },
           {
-            title: "Bước 2 — Lập chuỗi phương trình véctơ từ A qua B tới C",
-            html: `<p>Giả sử cả hai thanh đều quay <strong>CCW dương</strong> (<span class="math">&omega;<sub>AB</sub>, &omega;<sub>BC</sub> &gt; 0</span>). Ta biểu diễn <span class="math"><span class="vec">v</span><sub>B</sub></span> theo <span class="math">&omega;<sub>AB</sub></span> rồi thế vào phương trình liên hệ B &rarr; C:</p>
+            title: "Bước 2 — Dựng Tâm vận tốc tức thời IC của thanh BC",
+            html: `<p>Kẻ hai đường vuông góc với hai vận tốc <span class="math"><span class="vec">v</span><sub>B</sub></span> và <span class="math"><span class="vec">v</span><sub>C</sub></span> của thanh BC:</p>
 <div class="math-lines">
-  <div class="math-line"><span class="vec">v</span><sub>B</sub> = <span class="vec">&omega;</span><sub>AB</sub>&times;<span class="vec">r</span><sub>B/A</sub> = 3,536&omega;<sub>AB</sub><span class="vec">i</span> + 3,536&omega;<sub>AB</sub><span class="vec">j</span></div>
-  <div class="math-line"><span class="vec">v</span><sub>C</sub> = <span class="vec">v</span><sub>B</sub> + <span class="vec">&omega;</span><sub>BC</sub>&times;<span class="vec">r</span><sub>C/B</sub> = 12,0<span class="vec">j</span></div>
+  <div class="math-line">Qua B: &nbsp; đường &perp; <span class="vec">v</span><sub>B</sub> <strong>trùng đúng thanh AB</strong> (đi lên-trái góc 45&deg;)</div>
+  <div class="math-line">Qua C: &nbsp; con trượt C đi thẳng đứng &rArr; đường &perp; <span class="vec">v</span><sub>C</sub> là <strong>đường nằm ngang</strong> qua C</div>
+  <div class="math-line">Hai đường cắt nhau tại <strong>Tâm IC</strong> nằm ngay <strong>giữa đoạn AB</strong>!</div>
 </div>`,
-            explainHtml: `<p>Áp dụng <code>(c<span class="vec">k</span>)&times;(x<span class="vec">i</span> + y<span class="vec">j</span>) = (&minus;cy)<span class="vec">i</span> + (cx)<span class="vec">j</span></code>: ở thanh AB vì <code>y = &minus;3,536</code> âm nên <code>&minus;&omega;<sub>AB</sub>y = +3,536&omega;<sub>AB</sub></code> dương!</p>`
+            explainHtml: `<p>Tâm IC nằm ngay trên thanh AB ở bên trên B — nối IC&ndash;B&ndash;C là được ngay tam giác <code>45&deg;&ndash;105&deg;&ndash;30&deg;</code> quen thuộc như bài 6-4!</p>`
           },
           {
-            title: "Bước 3 — Bảng kê hệ phương trình 2 ẩn (&omega;<sub>AB</sub>, &omega;<sub>BC</sub>)",
+            title: "Bước 3 — Xác định 3 góc tam giác IC–B–C &amp; dùng Định lý hàm số sin",
             html: `<div class="force-table-wrap">
   <table class="force-table">
     <thead>
       <tr>
-        <th>Số hạng</th>
-        <th>Trục Ox (<span class="vec">i</span>)</th>
-        <th>Trục Oy (<span class="vec">j</span>)</th>
+        <th>Đỉnh</th>
+        <th>Góc trong</th>
+        <th>Cách suy ra từ hình vẽ</th>
+        <th>Cạnh đối diện</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong><span class="vec">v</span><sub>B</sub></strong></td>
-        <td class="num-col">+3,536&middot;&omega;<sub>AB</sub></td>
-        <td class="num-col">+3,536&middot;&omega;<sub>AB</sub></td>
+        <td><strong>IC</strong></td>
+        <td class="num-col">45&deg;</td>
+        <td>Giữa đường ngang &perp; v<sub>C</sub> và thanh AB (45&deg;)</td>
+        <td>BC = 4,00 in.</td>
       </tr>
       <tr>
-        <td><strong><span class="vec">&omega;</span><sub>BC</sub>&times;<span class="vec">r</span><sub>C/B</sub></strong></td>
-        <td class="num-col">&minus;2,000&middot;&omega;<sub>BC</sub></td>
-        <td class="num-col">+3,464&middot;&omega;<sub>BC</sub></td>
+        <td><strong>C</strong></td>
+        <td class="num-col">30&deg;</td>
+        <td>Giữa đường ngang &perp; v<sub>C</sub> và thanh BC (30&deg;)</td>
+        <td>r<sub>B/IC</sub></td>
       </tr>
       <tr>
-        <td><strong>Vế trái <span class="vec">v</span><sub>C</sub></strong></td>
-        <td class="num-col">0</td>
-        <td class="num-col">+12,0</td>
+        <td><strong>B</strong></td>
+        <td class="num-col">105&deg;</td>
+        <td>Tổng 3 góc tam giác: 180&deg; &minus; 45&deg; &minus; 30&deg;</td>
+        <td>r<sub>C/IC</sub></td>
       </tr>
     </tbody>
   </table>
+</div>
+<div class="math-lines">
+  <div class="math-line"><span class="frac"><span class="num">BC</span><span class="den">sin45&deg;</span></span> = <span class="frac"><span class="num">r<sub>C/IC</sub></span><span class="den">sin105&deg;</span></span> = <span class="frac"><span class="num">r<sub>B/IC</sub></span><span class="den">sin30&deg;</span></span> &nbsp; (tỷ số chung = <span class="frac"><span class="num">4,00</span><span class="den">0,70711</span></span> = 5,6569 in.)</div>
+  <div class="math-line">r<sub>C/IC</sub> = 5,6569 &times; sin105&deg; = 5,4641 in.; &nbsp;&nbsp; r<sub>B/IC</sub> = 5,6569 &times; sin30&deg; = 2,8284 in.</div>
 </div>`,
-            explainHtml: `<p>Lấy phương trình <strong>Oy trừ phương trình Ox</strong> là triệt tiêu ngay <code>3,536&omega;<sub>AB</sub></code> chỉ trong 1 dòng, ra luôn <code>&omega;<sub>BC</sub></code> cực nhanh!</p>`
+            explainHtml: `<p>Giữ đủ 4 chữ số thập phân (<code>5,4641</code> và <code>2,8284</code>) ở bước trung gian để tránh bị lệch thành <code>1,25</code> như khi làm tròn quá sớm.</p>`
           },
           {
-            title: "Bước 4 — Khử ẩn &amp; giải từng dòng",
+            title: "Bước 4 — Tính &omega;<sub>BC</sub>, v<sub>B</sub> và &omega;<sub>AB</sub>",
             html: `<div class="math-lines">
-  <div class="math-line">(1) Ox: &nbsp; 3,5355&middot;&omega;<sub>AB</sub> &minus; 2,0000&middot;&omega;<sub>BC</sub> = 0</div>
-  <div class="math-line">(2) Oy: &nbsp; 3,5355&middot;&omega;<sub>AB</sub> + 3,4641&middot;&omega;<sub>BC</sub> = 12,0</div>
-  <div class="math-line">Lấy (2) &minus; (1): &nbsp; (3,4641 + 2,0000)&middot;&omega;<sub>BC</sub> = 12,0 &rArr; 5,4641&middot;&omega;<sub>BC</sub> = 12,0 &rArr; &omega;<sub>BC</sub> = +2,196 &approx; 2,20 rad/s (CCW)</div>
-  <div class="math-line">Thế vào (1): &nbsp; &omega;<sub>AB</sub> = <span class="frac"><span class="num">2,0000 &times; 2,1962</span><span class="den">3,5355</span></span> = +1,2423 &approx; 1,24 rad/s (CCW)</div>
+  <div class="math-line">&omega;<sub>BC</sub> = <span class="frac"><span class="num">v<sub>C</sub></span><span class="den">r<sub>C/IC</sub></span></span> = <span class="frac"><span class="num">12,0</span><span class="den">5,4641</span></span> = 2,1962 &approx; 2,20 rad/s (CCW)</div>
+  <div class="math-line">v<sub>B</sub> = &omega;<sub>BC</sub>&middot;r<sub>B/IC</sub> = 2,1962 &times; 2,8284 = 6,2117 &approx; 6,21 in/s (lên-phải 45&deg;)</div>
+  <div class="math-line">&omega;<sub>AB</sub> = <span class="frac"><span class="num">v<sub>B</sub></span><span class="den">r<sub>B/A</sub></span></span> = <span class="frac"><span class="num">6,2117</span><span class="den">5,00</span></span> = 1,2423 &approx; 1,24 rad/s (CCW)</div>
 </div>`,
-            explainHtml: `<p>Cả hai kết quả đều mang dấu dương <code>(+)</code> chứng tỏ giả sử ban đầu (cả AB và BC đều quay <strong>CCW</strong>) hoàn toàn đúng.</p>`
+            explainHtml: `<p><strong>Đọc chiều quay:</strong> C ở bên phải IC và đi <strong>lên</strong> &rArr; thanh BC quay <strong>CCW</strong> quanh IC &rArr; điểm B (ở dưới-phải IC) bị kéo đi <strong>lên-phải 45&deg;</strong> &rArr; thanh AB quay <strong>CCW</strong> quanh bản lề A (mũi tên xanh cong ngược chiều kim đồng hồ trên hình!).</p>`
           },
           {
-            title: "Bước 5 — Kết luận &amp; kiểm chứng chéo hình chiếu dọc thanh BC",
+            title: "Bước 5 — Kết luận &amp; kiểm chứng hình chiếu dọc thanh BC",
             html: `<div class="math-lines">
   <div class="math-line"><strong>Đáp số:</strong> &nbsp; &omega;<sub>AB</sub> = 1,24 rad/s (CCW) &nbsp; [thêm: &omega;<sub>BC</sub> = 2,20 rad/s (CCW); &nbsp; v<sub>B</sub> = 6,21 in/s]</div>
-  <div class="math-line"><strong>Kiểm chứng:</strong> &nbsp; v<sub>B</sub>&middot;cos15&deg; = 6,2117(0,9659) = 6,000 in/s; &nbsp;&nbsp; v<sub>C</sub>&middot;sin30&deg; = 12(0,5) = 6,000 in/s (khớp!)</div>
+  <div class="math-line"><strong>Kiểm chứng dọc thanh BC:</strong> &nbsp; v<sub>B</sub>&middot;cos15&deg; = 6,2117 &times; 0,9659 = 6,000 in/s; &nbsp;&nbsp; v<sub>C</sub>&middot;sin30&deg; = 12,0 &times; 0,5 = 6,000 in/s (khớp!)</div>
 </div>`,
-            explainHtml: `<p>Góc giữa <code><span class="vec">v</span><sub>B</sub></code> (lên-phải 45&deg;) và thanh <code>BC</code> (lên-phải 30&deg;) là <code>45&deg; &minus; 30&deg; = 15&deg;</code>. Hình chiếu của <code>v<sub>B</sub></code> và <code>v<sub>C</sub></code> dọc thanh đều bằng đúng <strong>6,000 in/s</strong>!</p>`
+            explainHtml: `<p>Góc giữa <code><span class="vec">v</span><sub>B</sub></code> (lên-phải 45&deg;) và thanh BC (lên-phải 30&deg;) là <code>15&deg;</code>; hai hình chiếu dọc thanh đều bằng đúng <strong>6,000 in/s</strong>.</p>`
           }
         ],
         answer: "<span class=\"math\">&omega;<sub>AB</sub> = 1,24 rad/s (CCW) &nbsp; [&omega;<sub>BC</sub> = 2,20 rad/s (CCW)]</span>",
-        trap: "Nhầm dấu thành phần y của <span class=\"vec\">r</span><sub>B/A</sub> (B nằm thấp hơn A nên r<sub>B/A,y</sub> âm) hoặc nhầm góc 30&deg; với phương đứng."
+        trap: "Làm tròn r<sub>C/IC</sub> quá sớm (dễ ra lệch 1,25 thay vì 1,24 rad/s) hoặc nhầm chiều quay &omega;<sub>AB</sub> sang CW."
       },
       {
         id: "6-8",
@@ -1442,80 +1466,83 @@ window.TLU_KINEMATICS = [
         statement: "Cho biết thanh AB (<span class=\"math\">500 mm</span>, nghiêng 60&deg;) quay CW với <span class=\"math\">&omega;<sub>AB</sub> = 4 rad/s</span>. Thanh CB (<span class=\"math\">350 mm</span>) đang nằm ngang ở thời điểm xét. Xác định vận tốc vòng đệm C (trượt dọc thanh nghiêng 45&deg;) và vận tốc góc thanh CB.",
         steps: [
           {
-            title: "Bước 1 — Đọc đề, đổi đơn vị &amp; xác định phương v<sub>C</sub>",
+            title: "Bước 1 — Tìm vận tốc điểm B (quay quanh bản lề A)",
             html: `<div class="math-lines">
   <div class="math-line">Đổi sang mét (SI): &nbsp; L<sub>AB</sub> = 500 mm = 0,500 m; &nbsp;&nbsp; L<sub>CB</sub> = 350 mm = 0,350 m</div>
-  <div class="math-line"><span class="vec">&omega;</span><sub>AB</sub> = &minus;4,00<span class="vec">k</span> rad/s (CW); &nbsp;&nbsp; <span class="vec">r</span><sub>B/A</sub> = (0,5 cos60&deg;)<span class="vec">i</span> + (0,5 sin60&deg;)<span class="vec">j</span> = 0,2500<span class="vec">i</span> + 0,4330<span class="vec">j</span> (m)</div>
-  <div class="math-line"><span class="vec">r</span><sub>C/B</sub> = &minus;0,350<span class="vec">i</span> (m) &nbsp; (C nằm bên trái B trên thanh ngang CB)</div>
-  <div class="math-line">Vòng đệm C trượt dọc thanh nghiêng 45&deg;: &nbsp; <span class="vec">v</span><sub>C</sub> = v<sub>C</sub>(cos45&deg;<span class="vec">i</span> + sin45&deg;<span class="vec">j</span>)</div>
+  <div class="math-line">Thanh AB quay CW với &omega;<sub>AB</sub> = 4,00 rad/s: &nbsp; v<sub>B</sub> = &omega;<sub>AB</sub>&middot;r<sub>B/A</sub> = 4,00 &times; 0,500 = 2,00 m/s</div>
+  <div class="math-line">Phương &amp; chiều <span class="vec">v</span><sub>B</sub>: vuông góc AB, hướng xuống-phải (hợp phương ngang 30&deg;)</div>
 </div>`,
-            explainHtml: `<p>Ta giả sử <code>v<sub>C</sub></code> trượt <strong>lên-phải dọc thanh 45&deg;</strong> (dấu dương). Nếu giải ra âm thì kết luận ngược lại (xuống-trái).</p>`
+            explainHtml: `<p>Thanh AB nghiêng <code>60&deg;</code> và quay CW nên <code><span class="vec">v</span><sub>B</sub></code> chúc xuống-phải <code>30&deg;</code> dưới phương ngang. <em>(Lưu ý: nếu đề in gõ nhầm &omega;<sub>AB</sub> thay vì &omega;<sub>CB</sub>, cần hiểu đề hỏi vận tốc góc thanh CB.)</em></p>`
           },
           {
-            title: "Bước 2 — Tính v<sub>B</sub> &amp; lập phương trình song phẳng thanh CB",
-            html: `<p>Áp dụng công thức quay cố định cho thanh AB và chuyển động song phẳng cho thanh ngang CB:</p>
+            title: "Bước 2 — Dựng Tâm vận tốc tức thời IC của thanh CB",
+            html: `<p>Kẻ hai đường vuông góc với <span class="math"><span class="vec">v</span><sub>B</sub></span> và <span class="math"><span class="vec">v</span><sub>C</sub></span> của hai đầu thanh ngang CB:</p>
 <div class="math-lines">
-  <div class="math-line"><span class="vec">v</span><sub>B</sub> = <span class="vec">&omega;</span><sub>AB</sub>&times;<span class="vec">r</span><sub>B/A</sub> = (&minus;4<span class="vec">k</span>)&times;(0,2500<span class="vec">i</span> + 0,4330<span class="vec">j</span>) = +1,7321<span class="vec">i</span> &minus; 1,0000<span class="vec">j</span> (m/s)</div>
-  <div class="math-line"><span class="vec">v</span><sub>C</sub> = <span class="vec">v</span><sub>B</sub> + <span class="vec">&omega;</span><sub>CB</sub>&times;<span class="vec">r</span><sub>C/B</sub></div>
+  <div class="math-line">Qua B: &nbsp; đường &perp; <span class="vec">v</span><sub>B</sub> <strong>trùng ngay thanh AB</strong> (nghiêng 60&deg; xuống-trái)</div>
+  <div class="math-line">Qua C: &nbsp; vòng đệm C trượt dọc thanh 45&deg; &rArr; đường &perp; <span class="vec">v</span><sub>C</sub> nghiêng <strong>45&deg; xuống-phải</strong></div>
+  <div class="math-line">Giao điểm là <strong>Tâm IC</strong> nằm ngay phía dưới thanh CB!</div>
 </div>`,
-            explainHtml: `<p>Vì thanh CB nằm ngang (<code><span class="vec">r</span><sub>C/B</sub></code> không có thành phần y), nên số hạng <code><span class="vec">&omega;</span><sub>CB</sub>&times;<span class="vec">r</span><sub>C/B</sub></code> <strong>hoàn toàn nằm trên phương thẳng đứng (trục y)</strong> — giúp chiếu Ox giải thẳng ra <code>v<sub>C</sub></code>!</p>`
+            explainHtml: `<p>Tam giác <code>IC&ndash;B&ndash;C</code> nằm ngay phía dưới thanh ngang CB, rất trực quan khi bật lớp <strong>Trục &amp; IC</strong>.</p>`
           },
           {
-            title: "Bước 3 — Bảng kê thành phần theo 2 trục (Ox, Oy)",
+            title: "Bước 3 — Xác định 3 góc tam giác IC–B–C &amp; dùng Định lý hàm số sin",
             html: `<div class="force-table-wrap">
   <table class="force-table">
     <thead>
       <tr>
-        <th>Số hạng</th>
-        <th>Phép tính véctơ</th>
-        <th>Trục Ox (<span class="vec">i</span>)</th>
-        <th>Trục Oy (<span class="vec">j</span>)</th>
+        <th>Đỉnh</th>
+        <th>Góc trong</th>
+        <th>Cách suy ra từ hình vẽ</th>
+        <th>Cạnh đối diện</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong><span class="vec">v</span><sub>B</sub></strong></td>
-        <td>Độ lớn 2,00 m/s</td>
-        <td class="num-col">+1,7321</td>
-        <td class="num-col">&minus;1,0000</td>
+        <td><strong>C</strong></td>
+        <td class="num-col">45&deg;</td>
+        <td>Giữa thanh ngang CB và đường xuống-phải 45&deg;</td>
+        <td>r<sub>B/IC</sub></td>
       </tr>
       <tr>
-        <td><strong><span class="vec">&omega;</span><sub>CB</sub>&times;<span class="vec">r</span><sub>C/B</sub></strong></td>
-        <td>&omega;<sub>CB</sub><span class="vec">k</span>&times;(&minus;0,350<span class="vec">i</span>)</td>
-        <td class="num-col">0</td>
-        <td class="num-col">&minus;0,350&middot;&omega;<sub>CB</sub></td>
+        <td><strong>B</strong></td>
+        <td class="num-col">60&deg;</td>
+        <td>Giữa thanh ngang CB và thanh AB nghiêng 60&deg;</td>
+        <td>r<sub>C/IC</sub></td>
       </tr>
       <tr>
-        <td><strong>Vế trái <span class="vec">v</span><sub>C</sub></strong></td>
-        <td>Dọc thanh 45&deg;</td>
-        <td class="num-col">0,7071&middot;v<sub>C</sub></td>
-        <td class="num-col">0,7071&middot;v<sub>C</sub></td>
+        <td><strong>IC</strong></td>
+        <td class="num-col">75&deg;</td>
+        <td>Tổng 3 góc tam giác: 180&deg; &minus; 45&deg; &minus; 60&deg;</td>
+        <td>CB = 0,350 m</td>
       </tr>
     </tbody>
   </table>
+</div>
+<div class="math-lines">
+  <div class="math-line"><span class="frac"><span class="num">CB</span><span class="den">sin75&deg;</span></span> = <span class="frac"><span class="num">r<sub>B/IC</sub></span><span class="den">sin45&deg;</span></span> = <span class="frac"><span class="num">r<sub>C/IC</sub></span><span class="den">sin60&deg;</span></span> &nbsp; (tỷ số chung = <span class="frac"><span class="num">0,350</span><span class="den">0,96593</span></span> = 0,36235 m)</div>
+  <div class="math-line">r<sub>B/IC</sub> = 0,36235 &times; sin45&deg; = 0,25622 m; &nbsp;&nbsp; r<sub>C/IC</sub> = 0,36235 &times; sin60&deg; = 0,31380 m</div>
 </div>`,
-            explainHtml: `<p>Cũng có thể hiểu theo hình học: vì thanh CB nằm ngang không co giãn nên hình chiếu ngang <code>v<sub>Cx</sub></code> bắt buộc phải bằng <code>v<sub>Bx</sub> = 1,7321 m/s</code>.</p>`
+            explainHtml: `<p>Nhớ kiểm tra tổng 3 góc: <code>45&deg; + 60&deg; + 75&deg; = 180&deg;</code>; cạnh <code>CB = 0,350 m</code> đối diện góc lớn nhất <code>75&deg;</code> nên cũng là cạnh dài nhất trong tam giác.</p>`
           },
           {
-            title: "Bước 4 — Giải từng phương trình",
+            title: "Bước 4 — Tính &omega;<sub>CB</sub> và vận tốc vòng đệm v<sub>C</sub>",
             html: `<div class="math-lines">
-  <div class="math-line">Chiếu Ox: &nbsp; 0,7071&middot;v<sub>C</sub> = 1,7321 &rArr; v<sub>C</sub> = <span class="frac"><span class="num">1,7321</span><span class="den">0,7071</span></span> = +2,4495 &approx; 2,45 m/s (lên-phải 45&deg;)</div>
-  <div class="math-line">Chiếu Oy: &nbsp; 0,7071&middot;v<sub>C</sub> = &minus;1,0000 &minus; 0,350&middot;&omega;<sub>CB</sub></div>
-  <div class="math-line">1,7321 = &minus;1,0000 &minus; 0,350&middot;&omega;<sub>CB</sub> &rArr; &omega;<sub>CB</sub> = <span class="frac"><span class="num">&minus;2,7321</span><span class="den">0,350</span></span> = &minus;7,806 rad/s &approx; 7,81 rad/s (CW)</div>
+  <div class="math-line">&omega;<sub>CB</sub> = <span class="frac"><span class="num">v<sub>B</sub></span><span class="den">r<sub>B/IC</sub></span></span> = <span class="frac"><span class="num">2,00</span><span class="den">0,25622</span></span> = 7,8059 &approx; 7,81 rad/s (CW)</div>
+  <div class="math-line">v<sub>C</sub> = &omega;<sub>CB</sub>&middot;r<sub>C/IC</sub> = 7,8059 &times; 0,31380 = 2,4495 &approx; 2,45 m/s (lên-phải 45&deg;)</div>
 </div>`,
-            explainHtml: `<p>Số hạng <code>0,7071&middot;v<sub>C</sub> = 1,7321 m/s</code> vừa tìm ở phương trình Ox được thế thẳng vào vế trái Oy — rất gọn, tránh sai số trung gian! Đầu C đi lên mạnh trong khi đầu B đi xuống nên thanh CB quay rất nhanh theo chiều <strong>CW</strong>.</p>`
+            explainHtml: `<p><strong>Đọc chiều quay:</strong> B nằm trên-phải của IC và đi xuống-phải &rArr; thanh CB quay <strong>CW</strong> quanh IC &rArr; điểm C (ở trên-trái IC) bị kéo đi <strong>lên-phải 45&deg;</strong> dọc thanh cố định.</p>`
           },
           {
-            title: "Bước 5 — Kết luận &amp; kiểm chứng chéo",
+            title: "Bước 5 — Kết luận &amp; kiểm chứng hình chiếu dọc thanh CB",
             html: `<div class="math-lines">
   <div class="math-line"><strong>Đáp số:</strong> &nbsp; v<sub>C</sub> = 2,45 m/s (lên-phải 45&deg;); &nbsp;&nbsp; &omega;<sub>CB</sub> = 7,81 rad/s (CW)</div>
-  <div class="math-line"><strong>Kiểm chứng:</strong> &nbsp; v<sub>C</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">6</span></span> = 2,4495 m/s; &nbsp; v<sub>By</sub> &minus; 0,35(&minus;7,806) = &minus;1 + 2,7321 = +1,7321 = v<sub>Cy</sub> (khớp!)</div>
+  <div class="math-line"><strong>Kiểm chứng dọc thanh CB:</strong> &nbsp; v<sub>B</sub>&middot;cos30&deg; = 2,00 &times; 0,8660 = 1,732 m/s; &nbsp;&nbsp; v<sub>C</sub>&middot;cos45&deg; = 2,4495 &times; 0,7071 = 1,732 m/s (khớp!)</div>
 </div>`,
-            explainHtml: `<p>Hai vế phương trình véctơ khớp tuyệt đối ở cả trục Ox và trục Oy.</p>`
+            explainHtml: `<p>Thành phần ngang của cả <code>v<sub>B</sub></code> và <code>v<sub>C</sub></code> đều bằng đúng <strong>1,732 m/s</strong>, xác nhận thanh ngang CB hoàn toàn không co giãn.</p>`
           }
         ],
         answer: "<span class=\"math\">v<sub>C</sub> = 2,45 m/s (lên-phải 45&deg;); &nbsp; &omega;<sub>CB</sub> = 7,81 rad/s (CW)</span>",
-        trap: "Đặt sai dấu x của <span class=\"vec\">r</span><sub>C/B</sub> (C nằm bên trái B nên phải là &minus;0,350 i) hoặc quên đổi 500 mm, 350 mm sang mét."
+        trap: "Nhầm góc tại B là 30&deg; (góc hợp bởi thanh ngang CB và thanh AB nghiêng 60&deg; là góc so le trong = 60&deg;) hoặc quên đổi mm sang m."
       },
       {
         id: "6-9",
@@ -1617,77 +1644,75 @@ window.TLU_KINEMATICS = [
         statement: "Khi con chạy C ở vị trí như hình vẽ (<span class=\"math\">AB = 1,5 m</span> nghiêng 45&deg; lên-phải, <span class=\"math\">BC = 1,5 m</span> nghiêng 45&deg; xuống-phải, con chạy C trượt thẳng đứng), thanh nối AB quay thuận chiều kim đồng hồ với <span class=\"math\">&omega;<sub>AB</sub> = 2 rad/s</span>. Xác định vận tốc của con chạy C tại thời điểm đó.",
         steps: [
           {
-            title: "Bước 1 — Đọc đề, nhận xét góc vuông tại B &amp; lập véctơ vị trí",
+            title: "Bước 1 — Tìm vận tốc điểm B (quay quanh bản lề A)",
             html: `<div class="math-lines">
   <div class="math-line">Hệ đơn vị: SI (m, rad, s) &nbsp;|&nbsp; AB = BC = 1,50 m; &nbsp;&nbsp; &ang;ABC = 180&deg; &minus; 45&deg; &minus; 45&deg; = 90&deg;</div>
-  <div class="math-line"><span class="vec">&omega;</span><sub>AB</sub> = &minus;2,00<span class="vec">k</span> rad/s (CW); &nbsp;&nbsp; <span class="vec">r</span><sub>B/A</sub> = 1,0607<span class="vec">i</span> + 1,0607<span class="vec">j</span> (m)</div>
-  <div class="math-line"><span class="vec">r</span><sub>C/B</sub> = 1,0607<span class="vec">i</span> &minus; 1,0607<span class="vec">j</span> (m); &nbsp;&nbsp; con chạy C trượt thẳng đứng &rArr; <span class="vec">v</span><sub>C</sub> = v<sub>Cy</sub><span class="vec">j</span></div>
+  <div class="math-line">Thanh AB quay CW với &omega;<sub>AB</sub> = 2,00 rad/s: &nbsp; v<sub>B</sub> = &omega;<sub>AB</sub>&middot;r<sub>B/A</sub> = 2,00 &times; 1,50 = 3,00 m/s</div>
+  <div class="math-line">Phương &amp; chiều <span class="vec">v</span><sub>B</sub>: vuông góc AB, hướng xuống-phải 45&deg; (nằm dọc theo thanh BC!)</div>
 </div>`,
-            explainHtml: `<p>Nhận xét hình học cực hay: tam giác <code>ABC</code> vuông cân tại <code>B</code>, nên <code><span class="vec">v</span><sub>B</sub></code> (vuông góc AB) lại <strong>nằm đúng dọc theo thanh BC</strong>!</p>`
+            explainHtml: `<p>Vì <code>AB &perp; BC</code> nên mũi tên <code><span class="vec">v</span><sub>B</sub></code> (vuông góc AB) lại <strong>nằm trùng đúng dọc theo thanh BC</strong> — đây là điểm đặc biệt giúp bài giải gọn cực kỳ!</p>`
           },
           {
-            title: "Bước 2 — Lập phương trình song phẳng thanh BC &amp; tìm Tâm I",
-            html: `<p>Ta có thể giải bằng cả <strong>Tâm vận tốc tức thời I</strong> lẫn <strong>phương trình véctơ</strong>. Với Tâm I: đường vuông góc với <span class="math"><span class="vec">v</span><sub>B</sub></span> chính là đường <code>AB</code>; đường vuông góc với <span class="math"><span class="vec">v</span><sub>C</sub></span> là đường nằm ngang <code>CA</code>. Hai đường này cắt nhau ngay tại <strong>Tâm <span class="math">I &equiv; A</span></strong>!</p>
+            title: "Bước 2 — Dựng Tâm vận tốc tức thời IC của thanh BC",
+            html: `<p>Kẻ hai đường vuông góc với hai vận tốc <span class="math"><span class="vec">v</span><sub>B</sub></span> và <span class="math"><span class="vec">v</span><sub>C</sub></span> của hai đầu thanh BC:</p>
 <div class="math-lines">
-  <div class="math-line"><span class="vec">v</span><sub>B</sub> = <span class="vec">&omega;</span><sub>AB</sub>&times;<span class="vec">r</span><sub>B/A</sub>; &nbsp;&nbsp;&nbsp; <span class="vec">v</span><sub>C</sub> = <span class="vec">v</span><sub>B</sub> + <span class="vec">&omega;</span><sub>BC</sub>&times;<span class="vec">r</span><sub>C/B</sub></div>
+  <div class="math-line">Qua B: &nbsp; đường &perp; <span class="vec">v</span><sub>B</sub> <strong>chính là thanh AB</strong></div>
+  <div class="math-line">Qua C: &nbsp; con chạy C đi thẳng đứng &rArr; đường &perp; <span class="vec">v</span><sub>C</sub> là <strong>đường nằm ngang CA</strong></div>
+  <div class="math-line">Hai đường cắt nhau ngay tại bản lề <strong>A</strong> &rArr; <strong>Tâm IC &equiv; A</strong>!</div>
 </div>`,
-            explainHtml: `<p>Vì <code>I &equiv; A</code> nên tại khoảnh khắc này thanh <code>BC</code> có cùng tốc độ góc và cùng chiều quay với thanh <code>AB</code> (<code>&omega;<sub>BC</sub> = &omega;<sub>AB</sub> = 2 rad/s</code> CW)!</p>`
+            explainHtml: `<p>Khi <code>IC &equiv; A</code>, tại đúng khoảnh khắc này cả thanh BC quay tức thời quanh chính bản lề cố định A.</p>`
           },
           {
-            title: "Bước 3 — Bảng kê các thành phần theo trục Ox, Oy",
+            title: "Bước 3 — Bảng kê tam giác vuông cân A–B–C",
             html: `<div class="force-table-wrap">
   <table class="force-table">
     <thead>
       <tr>
-        <th>Số hạng</th>
-        <th>Phép tính véctơ</th>
-        <th>Trục Ox (<span class="vec">i</span>)</th>
-        <th>Trục Oy (<span class="vec">j</span>)</th>
+        <th>Yếu tố tam giác A–B–C</th>
+        <th>Giá trị</th>
+        <th>Cách suy ra</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong><span class="vec">v</span><sub>B</sub></strong></td>
-        <td>(&minus;2<span class="vec">k</span>)&times;(1,0607<span class="vec">i</span> + 1,0607<span class="vec">j</span>)</td>
-        <td class="num-col">+2,1213</td>
-        <td class="num-col">&minus;2,1213</td>
+        <td><strong>Góc tại B, A, C</strong></td>
+        <td class="num-col">90&deg;, 45&deg;, 45&deg;</td>
+        <td>Tam giác vuông cân tại B</td>
       </tr>
       <tr>
-        <td><strong><span class="vec">&omega;</span><sub>BC</sub>&times;<span class="vec">r</span><sub>C/B</sub></strong></td>
-        <td>&omega;<sub>BC</sub><span class="vec">k</span>&times;(1,0607<span class="vec">i</span> &minus; 1,0607<span class="vec">j</span>)</td>
-        <td class="num-col">+1,0607&middot;&omega;<sub>BC</sub></td>
-        <td class="num-col">+1,0607&middot;&omega;<sub>BC</sub></td>
+        <td><strong>r<sub>B/IC</sub> (= đoạn AB)</strong></td>
+        <td class="num-col">1,50 m</td>
+        <td>Đề bài cho</td>
       </tr>
       <tr>
-        <td><strong>Vế trái <span class="vec">v</span><sub>C</sub></strong></td>
-        <td>Trượt thẳng đứng</td>
-        <td class="num-col">0</td>
-        <td class="num-col">v<sub>Cy</sub></td>
+        <td><strong>r<sub>C/IC</sub> (= đoạn AC)</strong></td>
+        <td class="num-col">1,5&radic;2 = 2,1213 m</td>
+        <td>Pytago: &radic;(1,5<sup>2</sup> + 1,5<sup>2</sup>)</td>
       </tr>
     </tbody>
   </table>
 </div>`,
-            explainHtml: `<p>Nhìn cột <strong>Ox</strong> có đúng 1 ẩn <code>&omega;<sub>BC</sub></code>, giải trước rồi thay xuống cột <strong>Oy</strong> là ra ngay <code>v<sub>Cy</sub></code>.</p>`
+            explainHtml: `<p>Không cần đặt trục <code>Ox, Oy</code> hay tích có hướng — chỉ cần đọc đúng 2 khoảng cách từ <code>IC &equiv; A</code> đến <code>B</code> và <code>C</code>.</p>`
           },
           {
-            title: "Bước 4 — Giải hệ phương trình từng dòng",
+            title: "Bước 4 — Tính &omega;<sub>BC</sub> và vận tốc con chạy v<sub>C</sub>",
             html: `<div class="math-lines">
-  <div class="math-line">Chiếu Ox: &nbsp; 0 = 2,1213 + 1,0607&middot;&omega;<sub>BC</sub> &rArr; &omega;<sub>BC</sub> = &minus;2,00 rad/s (CW)</div>
-  <div class="math-line">Chiếu Oy: &nbsp; v<sub>Cy</sub> = &minus;2,1213 + 1,0607(&minus;2,00) = &minus;2,1213 &minus; 2,1213 = &minus;4,2426 &approx; &minus;4,24 m/s</div>
+  <div class="math-line">&omega;<sub>BC</sub> = <span class="frac"><span class="num">v<sub>B</sub></span><span class="den">r<sub>B/IC</sub></span></span> = <span class="frac"><span class="num">3,00</span><span class="den">1,50</span></span> = 2,00 rad/s (CW)</div>
+  <div class="math-line">v<sub>C</sub> = &omega;<sub>BC</sub>&middot;r<sub>C/IC</sub> = 2,00 &times; 1,5<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span> = 3<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span> &approx; 4,24 m/s (thẳng đứng xuống dưới)</div>
 </div>`,
-            explainHtml: `<p>Dấu âm ở <code>v<sub>Cy</sub></code> cho biết con chạy C đang đi <strong>thẳng đứng xuống dưới</strong>.</p>`
+            explainHtml: `<p><strong>Đọc chiều quay:</strong> Thanh BC quay <strong>CW</strong> quanh <code>IC &equiv; A</code>; vì C nằm bên phải A nên con chạy C bị kéo đi <strong>thẳng đứng xuống dưới</strong>.</p>`
           },
           {
-            title: "Bước 5 — Kết luận &amp; kiểm chứng bằng Tâm I &equiv; A",
+            title: "Bước 5 — Kết luận &amp; kiểm chứng hình chiếu dọc thanh BC",
             html: `<div class="math-lines">
   <div class="math-line"><strong>Đáp số:</strong> &nbsp; v<sub>C</sub> = 4,24 m/s (thẳng đứng hướng xuống); &nbsp;&nbsp; &omega;<sub>BC</sub> = 2,00 rad/s (CW)</div>
-  <div class="math-line"><strong>Kiểm chứng Tâm I &equiv; A:</strong> &nbsp; AC = 1,5<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span> = 2,1213 m &rArr; v<sub>C</sub> = &omega;<sub>BC</sub>&middot;AC = 2,00 &times; 2,1213 = 4,24 m/s (khớp!)</div>
+  <div class="math-line"><strong>Kiểm chứng dọc thanh BC:</strong> &nbsp; v<sub>B</sub> = 3,00 m/s; &nbsp;&nbsp; v<sub>C</sub>&middot;cos45&deg; = 3<span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span> &times; <span class="frac"><span class="num"><span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">2</span></span></span><span class="den">2</span></span> = 3,00 m/s (khớp!)</div>
 </div>`,
-            explainHtml: `<p>Với bài trắc nghiệm hoặc kiểm tra nhanh, chỉ cần nhìn ra <code>I &equiv; A</code> là tính ra ngay <code>v<sub>C</sub> = 2 &times; 1,5&radic;2 = 3&radic;2 &approx; 4,24 m/s</code> trong 5 giây!</p>`
+            explainHtml: `<p>Hai đầu B và C có cùng vận tốc dọc thanh <code>3,00 m/s</code>, khẳng định độ chính xác tuyệt đối.</p>`
           }
         ],
         answer: "<span class=\"math\">v<sub>C</sub> = 4,24 m/s (xuống); &nbsp; &omega;<sub>BC</sub> = 2,00 rad/s (CW)</span>",
-        trap: "Nhầm con chạy C đi lên hoặc quên r<sub>C/B,y</sub> âm khi C nằm thấp hơn B."
+        trap: "Nhầm con chạy C đi lên hoặc không nhận ra IC &equiv; A làm giải vòng vèo tốn thời gian."
       },
       {
         id: "6-11",

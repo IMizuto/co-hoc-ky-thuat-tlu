@@ -194,83 +194,87 @@ Khi điểm `M` trượt trên một vật (hệ quy chiếu di động, ví d�
 ### Bài 6-4. Cơ cấu máy tiện (con trượt `C` chạy ngang)
 **Đề bài:** Cơ cấu máy tiện có lưỡi tiện gắn vào con trượt `C` chạy ngang. Biết thanh `AB = 300 mm`, `BC = 125 mm` (nghiêng `45°` lên-trái từ `B`). Xác định vận tốc của con trượt `C` khi `θ = 60°` nếu thanh `AB` quay CW với `ω_AB = 4 rad/s`.
 
-#### Bước 1 — Đọc đề, đổi đơn vị & xác định véctơ vị trí
-- Đổi sang mét (`SI`): `L_AB = 0,300 m`, `L_BC = 0,125 m`; **ω_AB** = `-4,00·k rad/s (CW)`.
-- **r_B/A** = `(0,300·cos60°)·i + (0,300·sin60°)·j = 0,1500·i + 0,2598·j (m)`.
-- **r_C/B** = `(-0,125·cos45°)·i + (0,125·sin45°)·j = -0,08839·i + 0,08839·j (m)`.
+#### Bước 1 — Tìm vận tốc điểm `B` (quay quanh bản lề `A`)
+- Đổi sang mét (`SI`): `L_AB = 0,300 m`, `L_BC = 0,125 m`; `ω_AB = 4,00 rad/s (CW)`.
+- `v_B = ω_AB · r_B/A = 4,00 × 0,300 = 1,20 m/s`, vuông góc `AB`, hướng xuống-phải (hợp phương ngang `30°`).
 
-> **Giải thích Vì sao:** Đi từ `B` sang `C` là đi **lên trên và sang trái** góc `45°`, nên thành phần `x` của **r_C/B** mang dấu **âm**, thành phần `y` mang dấu **dương**.
+> **Giải thích Vì sao:** Thanh `AB` nghiêng `60°` và quay CW nên mũi tên `v_B` chúc xuống-phải góc `90° - 60° = 30°` dưới đường ngang. *(Nếu vở ghi vẽ nhầm `ω_AB` quay CCW thì chỉ ngược chiều mũi tên — vị trí Tâm `IC`, các góc và độ lớn không đổi.)*
 
-#### Bước 2 — Tính vận tốc khớp `B` & lập phương trình song phẳng cho `BC`
-- **v_B** = **ω_AB** × **r_B/A**; **v_C** = **v_B** + **ω_BC** × **r_C/B**.
-- Con trượt `C` bị rãnh ép chạy ngang nên **v_C** = `v_C·i` (`v_Cy = 0`).
+#### Bước 2 — Dựng Tâm vận tốc tức thời `IC` của thanh `BC`
+- Qua `B`: đường `⊥ v_B` **trùng chính thanh `AB`** (nghiêng `60°` so với phương ngang).
+- Qua `C`: con trượt `C` đi ngang ⇒ đường `⊥ v_C` là **đường thẳng đứng** qua `C`.
+- Giao điểm là **Tâm `IC`**, tạo thành tam giác **`IC–B–C`**.
 
-> **Giải thích Vì sao:** Quy tắc tích có hướng 2D: `(c·k) × (x·i + y·j) = (-c·y)·i + (c·x)·j`.
+> **Giải thích Vì sao:** Dùng thẳng hình học Tâm `IC` để khỏi phải lập hệ trục `i, j, k` và nhân tích có hướng.
 
-#### Bước 3 — Bảng kê các thành phần vận tốc theo 2 trục `(Ox, Oy)`
+#### Bước 3 — Xác định 3 góc tam giác `IC–B–C` & dùng Định lý hàm số sin
 
-| Số hạng | Phép tính véctơ | Trục `Ox (i)` | Trục `Oy (j)` |
+| Đỉnh | Góc trong | Cách suy ra | Cạnh đối diện |
 | :--- | :--- | :--- | :--- |
-| **`v_B`** | `(-4·k) × (0,1500·i + 0,2598·j)` | `+1,0392` | `-0,6000` |
-| **`ω_BC × r_C/B`** | `ω_BC·k × (-0,08839·i + 0,08839·j)` | `-0,08839·ω_BC` | `-0,08839·ω_BC` |
-| **Vế trái `v_C`** | Con trượt chạy ngang | `v_C` | `0` |
+| **`IC`** | `30°` | `90° - 60°` (đứng với `AB`) | `BC = 0,125 m` |
+| **`C`** | `45°` | Đứng với thanh `CB` (`45°`) | `r_B/IC` |
+| **`B`** | `105°` | `180° - 30° - 45°` | `r_C/IC` |
 
-> **Giải thích Vì sao:** Cột **`Oy`** chỉ chứa đúng **1 ẩn** `ω_BC` nên giải ra trước, sau đó thế sang cột **`Ox`** lấy ngay `v_C`.
+- `BC / sin30° = r_B/IC / sin45° = r_C/IC / sin105°` (tỷ số chung `= 0,125 / 0,5 = 0,250 m`).
+- `r_B/IC = 0,250 × sin45° = 0,17678 m`; `r_C/IC = 0,250 × sin105° = 0,24148 m`.
 
-#### Bước 4 — Giải hệ 2 phương trình từng dòng
-- Chiếu `Oy`: `0 = -0,6000 - 0,08839·ω_BC ⇒ ω_BC = -6,788 rad/s (CW)`.
-- Chiếu `Ox`: `v_C = 1,0392 - 0,08839(-6,788) = 1,0392 + 0,6000 = +1,6392 ≈ 1,64 m/s`.
+> **Giải thích Vì sao:** Tổng 3 góc đúng `30° + 45° + 105° = 180°`.
 
-> **Giải thích Vì sao:** Thế thẳng `-0,08839·ω_BC = +0,6000` từ phương trình `Oy` sang `Ox` giúp tránh sai số làm tròn trung gian. Dấu dương xác nhận `C` chạy **sang phải**.
+#### Bước 4 — Tính `ω_BC` và vận tốc con trượt `v_C`
+- `ω_BC = v_B / r_B/IC = 1,20 / 0,17678 = 6,7882 ≈ 6,79 rad/s (CW)`.
+- `v_C = ω_BC · r_C/IC = 6,7882 × 0,24148 = 1,6392 ≈ 1,64 m/s` (sang phải).
 
-#### Bước 5 — Kết luận & kiểm chứng chéo hình chiếu dọc thanh `BC`
-- **Kiểm chứng:** `(v_C - v_B)·u_BC = (1,6392 - 1,0392)(-0,7071) + (0 + 0,6000)(0,7071) = 0` (khớp).
+> **Giải thích Vì sao:** `B` nằm trên-phải `IC` mà `v_B` đi xuống-phải ⇒ thanh `BC` quay **CW quanh `IC`** ⇒ `C` (ở trên `IC`) chạy **sang phải**.
 
-> **Giải thích Vì sao:** Tích vô hướng bằng `0` chứng minh hai đầu `B` và `C` giữ nguyên khoảng cách cứng `125 mm`.
+#### Bước 5 — Kết luận & kiểm chứng hình chiếu dọc thanh `BC`
+- **Kiểm chứng:** `v_B·cos15° = 1,20 × 0,9659 = 1,159 m/s`; `v_C·cos45° = 1,6392 × 0,7071 = 1,159 m/s` (khớp).
+
+> **Giải thích Vì sao:** Hai hình chiếu dọc thanh `BC` bằng nhau chứng tỏ thanh không co giãn.
 
 **Đáp số:** `v_C = 1,64 m/s` (hướng ngang sang phải); `ω_BC = 6,79 rad/s (CW)`.
 
-> **Bẫy cần tránh:** Đặt sai dấu `x` của **r_C/B** (`C` bên trái `B` nên âm) hoặc quên đổi `mm` sang `m`.
+> **Bẫy cần tránh:** Nhầm góc tại `IC` là `60°` (phải là `90° - 60° = 30°`) hoặc quên đổi `mm` sang `m`.
 
 ---
 
 ### Bài 6-5. Cơ cấu con trượt trên rãnh nghiêng `45°` (Hibbeler 16-56)
 **Đề bài:** Con trượt `C` chuyển động lên phía trên rãnh nghiêng `45°` với vận tốc `v_C = 4 ft/s`. Biết `AB = 1 ft` (thẳng đứng) và `BC = 1 ft` (nằm ngang). Xác định vận tốc góc của thanh `AB`, thanh `BC` và vận tốc điểm `B` tại vị trí hình 16-56.
 
-#### Bước 1 — Đọc đề, chốt hệ đơn vị Anh & phân tích véctơ `v_C`
+#### Bước 1 — Đọc đề & xác định phương `v_B`, `v_C`
 - Hệ đơn vị: `US (ft, s)`. `L_AB = 1,00 ft` (đứng), `L_BC = 1,00 ft` (ngang).
-- **r_B/A** = `1·j`, **r_C/B** = `1·i`; **v_C** = `(4·cos45°)·i + (4·sin45°)·j = 2,828·i + 2,828·j (ft/s)`.
+- `v_C = 4,00 ft/s` đi lên-phải dọc rãnh `45°`; `v_B ⊥ AB` nên **nằm ngang**.
 
-> **Giải thích Vì sao:** Toàn bộ dữ kiện đã ở đơn vị `ft` và `ft/s`, không có gia tốc trọng trường `g`, nên giữ nguyên hệ `ft`.
+> **Giải thích Vì sao:** Toàn bộ dữ kiện đã ở đơn vị `ft` và `ft/s`, giữ nguyên hệ Anh.
 
-#### Bước 2 — Xác định phương `v_B` & lập phương trình song phẳng thanh `BC`
-- Thanh `AB` dựng thẳng đứng ⇒ **v_B** = `v_B·i` (`= -ω_AB·i`, nằm ngang).
-- **v_C** = **v_B** + **ω_BC** × **r_C/B** = `v_B·i + ω_BC·j`.
+#### Bước 2 — Dựng Tâm vận tốc tức thời `IC` của thanh `BC`
+- Qua `B`: đường `⊥ v_B` là **đường thẳng đứng kéo dài `AB`**.
+- Qua `C`: đường `⊥ v_C` nghiêng **`45°` lên-trái** (vuông góc rãnh).
+- Giao điểm là **Tâm `IC`** ngay phía trên `B`.
 
-> **Giải thích Vì sao:** Hai thanh vuông góc (`AB` đứng, `BC` ngang) làm phương trình tự tách hoàn toàn thành 2 phương trình độc lập `Ox`, `Oy`.
+> **Giải thích Vì sao:** Góc tại `B` bằng `90°` nên `Δ IC–B–C` là **tam giác vuông cân**, tính trực tiếp không cần hàm sin.
 
-#### Bước 3 — Bảng kê phương trình vận tốc từng khâu
+#### Bước 3 — Bảng kê tam giác vuông cân `IC–B–C`
 
-| Điểm / Số hạng | Biểu thức véctơ | Trục `Ox (i)` | Trục `Oy (j)` |
-| :--- | :--- | :--- | :--- |
-| **`v_B`** | `v_B·i` (`= -ω_AB·i`) | `v_B` | `0` |
-| **`ω_BC × r_C/B`** | `ω_BC·k × (1·i)` | `0` | `+ω_BC` |
-| **Tổng `v_C`** | `4 ft/s` góc `45°` | `+2,828` | `+2,828` |
+| Yếu tố `Δ IC–B–C` | Giá trị | Cách suy ra |
+| :--- | :--- | :--- |
+| **Góc `B, C, IC`** | `90°, 45°, 45°` | Tam giác vuông cân tại `B` |
+| **Cạnh `BC`** | `1,00 ft` | Đề bài cho |
+| **`r_B/IC`** | `1,00 ft` | `BC·tan45° = 1,00 ft` |
+| **`r_C/IC`** | `√2 = 1,4142 ft` | Pytago `√(1² + 1²)` |
 
-> **Giải thích Vì sao:** `v_B` hướng sang phải (`+i`) quanh bản lề `A` ở phía dưới ⇒ thanh `AB` phải quay **CW**.
+> **Giải thích Vì sao:** Cả bài chỉ dùng `1` và `√2` — đúng tinh thần lời giải trên lớp.
 
-#### Bước 4 — Giải trực tiếp từng ẩn số
-- Cân bằng `Ox`: `v_B = 2,828 ≈ 2,83 ft/s` (ngang sang phải).
-- Từ thanh `AB`: `ω_AB = -v_B / L_AB = -2,828 / 1,00 = -2,83 rad/s ⇒ 2,83 rad/s (CW)`.
-- Cân bằng `Oy`: `ω_BC = +2,828 / 1,00 = +2,83 rad/s (CCW)`.
+#### Bước 4 — Tính `ω_BC`, `v_B` và `ω_AB`
+- `ω_BC = v_C / r_C/IC = 4,00 / √2 = 2√2 ≈ 2,83 rad/s (CCW)`.
+- `v_B = ω_BC · r_B/IC = 2√2 × 1,00 = 2√2 ≈ 2,83 ft/s` (ngang sang phải).
+- `ω_AB = v_B / r_B/A = 2√2 / 1,00 = 2√2 ≈ 2,83 rad/s (CW)`.
 
-> **Giải thích Vì sao:** Vì `C` đi lên trong khi `B` đi ngang, thanh ngang `BC` bị nhấc đầu phải lên nên chắc chắn quay **CCW**.
+> **Giải thích Vì sao:** `C` ở dưới-phải `IC` đi lên-phải ⇒ `BC` quay **CCW** quanh `IC` ⇒ `B` đi sang phải ⇒ `AB` quay **CW** quanh `A`.
 
-#### Bước 5 — Kết luận & kiểm chứng bằng Tâm `I` của thanh `BC`
-- **Kiểm chứng Tâm `I`:** Đường `⊥ v_B` là `x = 0`; đường `⊥ v_C` qua `C(1; 1)` góc `-45°` cắt `x = 0` tại `I(0; 2 ft)`.
-- `r_C/I = √2 ft ⇒ ω_BC = 4 / √2 = 2√2 = 2,828 rad/s`; `v_B = ω_BC·BI = 2,828 × 1 = 2,83 ft/s` (khớp).
+#### Bước 5 — Kết luận & kiểm chứng hình chiếu dọc thanh `BC`
+- **Kiểm chứng:** `v_B = 2√2 ft/s`; `v_C·cos45° = 4 × (√2/2) = 2√2 ft/s` (khớp).
 
-> **Giải thích Vì sao:** Tâm `I` khẳng định lại kết quả đẹp `2√2 ≈ 2,83` cho cả ba đại lượng.
+> **Giải thích Vì sao:** Hai đầu `B` và `C` có cùng hình chiếu vận tốc dọc thanh `BC`.
 
 **Đáp số:** `v_B = 2,83 ft/s` (sang phải); `ω_AB = 2,83 rad/s (CW)`; `ω_BC = 2,83 rad/s (CCW)`.
 
@@ -281,130 +285,136 @@ Khi điểm `M` trượt trên một vật (hệ quy chiếu di động, ví d�
 ### Bài 6-6. Đĩa lăn không trượt giữa hai tấm ngược chiều
 **Đề bài:** Đĩa có bán kính `r` được giới hạn lăn không trượt tại hai điểm tiếp xúc `A` (trên) và `B` (dưới). Tấm trên chuyển động sang trái với vận tốc `v`, tấm dưới chuyển động sang phải với vận tốc `2v`. Xác định vận tốc góc `ω` của đĩa.
 
-#### Bước 1 — Đọc đề, chọn hệ trục & ghi nhận bài toán chữ
-- Hệ trục `Oxy`: `+x` sang phải (`i`), `+y` lên (`j`), quay CCW là `+k`.
-- **v_A** = `-v·i` (sang trái); **v_B** = `+2v·i` (sang phải); **r_B/A** = `-2r·j`.
+#### Bước 1 — Ghi nhận vận tốc tại 2 điểm tiếp xúc `A` và `B`
+- `v_A = v` (ngang sang trái); `v_B = 2v` (ngang sang phải).
+- Tổng khoảng cách trên đường kính: `r_A/IC + r_B/IC = 2r`.
 
-> **Giải thích Vì sao:** Không trượt tại `A` và `B` nghĩa là vận tốc của điểm vành đĩa trùng đúng với vận tốc của tấm tiếp xúc tương ứng.
+> **Giải thích Vì sao:** Không trượt nên vận tốc điểm vành trùng vận tốc tấm phẳng; hai véctơ ngược chiều nhau nên đĩa quay **CCW**.
 
-#### Bước 2 — Lập phương trình vận tốc song phẳng nối `A` và `B`
-- **v_B** = **v_A** + **ω** × **r_B/A** = `(-v·i) + (ω·k) × (-2r·j) = (-v + 2r·ω)·i`.
+#### Bước 2 — Dựng Tâm `IC` bằng cách nối 2 đầu mút véctơ `v_A, v_B`
+- Nối đầu mút `v_A` với đầu mút `v_B` cắt đường kính `AB` tại **Tâm `IC`** (`v_IC = 0`).
+- Cộng hai phương trình `v_A = ω·r_A/IC` và `v_B = ω·r_B/IC`: `v_A + v_B = ω(r_A/IC + r_B/IC) = 2r·ω`.
 
-> **Giải thích Vì sao:** Chú ý dấu tích có hướng: `k × (-j) = +i`, nên vế phải là `(-v + 2r·ω)·i`.
+> **Giải thích Vì sao:** Cộng thẳng 2 vế để khử hai ẩn bán kính, chỉ còn lại đường kính `2r` — cực gọn!
 
 #### Bước 3 — Bảng kê phân bố vận tốc tuyến tính trên đường kính `AB`
 
-| Điểm | Khoảng cách từ `B` | Vận tốc `v_x` | Nhận xét |
+| Điểm | Khoảng cách tới `IC` | Vận tốc | Chiều |
 | :--- | :--- | :--- | :--- |
-| **`A` (đỉnh trên)** | `2r` | `-v` (trái) | Tiếp xúc tấm trên |
-| **`I` (Tâm IC)** | `4r/3` | `0` | Cách `A` đoạn `2r/3` |
-| **`O` (tâm đĩa)** | `r` | `+v/2` (phải) | Trung bình cộng `(v_A+v_B)/2` |
-| **`B` (đáy dưới)** | `0` | `+2v` (phải) | Tiếp xúc tấm dưới |
+| **`A` (đỉnh trên)** | `r_A/IC = 2r/3` | `v` | Sang trái |
+| **`IC` (tâm tức thời)** | `0` | `0` | Đứng yên tức thời |
+| **`O` (tâm đĩa)** | `r/3` | `v/2` | Sang phải |
+| **`B` (đáy dưới)** | `r_B/IC = 4r/3` | `2v` | Sang phải |
 
-> **Giải thích Vì sao:** Vì `abs(v_B) = 2·abs(v_A)` và ngược chiều, Tâm `I` nằm lệch lên trên tâm đĩa `O`, chia đường kính `2r` theo tỷ lệ `1 : 2`.
+> **Giải thích Vì sao:** Tam giác đồng dạng cho `r_A/IC / r_B/IC = v / (2v) = 1/2`, nên `IC` chia `2r` thành `2r/3` và `4r/3`.
 
-#### Bước 4 — Giải phương trình tìm `ω` và `v_O`
-- Chiếu `Ox`: `2v = -v + 2r·ω ⇒ 2r·ω = 3v ⇒ ω = 3v / (2r)` (**CCW**).
-- Mở rộng: vận tốc tâm `O` là `v_O = (-v + 2v)/2 = +v/2` (sang phải).
+#### Bước 4 — Thế số tìm `ω` và chiều quay
+- `v + 2v = 2r·ω ⇒ 3v = 2r·ω ⇒ ω = 3v / (2r)` (**CCW**).
+- Mở rộng: `v_O = ω·r_O/IC = (3v/2r)·(r/3) = v/2` (sang phải).
 
-> **Giải thích Vì sao:** Khi hai điểm trên đường kính chạy **ngược chiều**, hiệu vận tốc bằng tổng độ lớn `2v + v = 3v`, rồi chia cho đường kính `2r`.
+> **Giải thích Vì sao:** Hai đầu ngược chiều nên phải **cộng độ lớn** `v + 2v = 3v` rồi chia cho đường kính `2r`.
 
-#### Bước 5 — Kết luận & kiểm chứng bằng Tâm `I`
-- **Kiểm chứng tam giác đồng dạng:** `v / (2r/3) = 3v / (2r) = 2v / (4r/3)` (khớp tuyệt đối).
+#### Bước 5 — Kết luận & kiểm chứng chéo hai tỷ lệ
+- **Kiểm chứng:** `v / (2r/3) = 3v / (2r) = 2v / (4r/3)` (khớp tuyệt đối).
 
-> **Giải thích Vì sao:** Hai tỷ lệ `v_A / r_A/I` và `v_B / r_B/I` đều cho đúng `3v/(2r)`.
+> **Giải thích Vì sao:** Hai tỷ lệ `v_A / r_A/IC` và `v_B / r_B/IC` đều cho đúng `3v/(2r)`.
 
-**Đáp số:** `ω = 3v / (2r)` (**CCW**) *(mở rộng: `v_O = v/2` sang phải; `y_I/B = 4r/3`)*.
+**Đáp số:** `ω = 3v / (2r)` (**CCW**) *(mở rộng: `v_O = v/2` sang phải; `r_A/IC = 2r/3`, `r_B/IC = 4r/3`)*.
 
-> **Bẫy cần tránh:** Trừ nhầm `(2v - v)/(2r) = v/(2r)` vì quên `v_A` hướng sang trái mang dấu âm.
+> **Bẫy cần tránh:** Trừ nhầm `(2v - v)/(2r) = v/(2r)` vì quên `v_A` và `v_B` ngược chiều.
 
 ---
 
 ### Bài 6-7. Cơ cấu thanh gãy khúc (Hibbeler 16-92)
 **Đề bài:** Xác định vận tốc góc của thanh `AB` tại vị trí như hình 16-92 (`AB = 5 in.` nghiêng `45°` xuống-phải từ `A`; `BC = 4 in.` nghiêng `30°` lên-phải từ `B`), nếu con trượt `C` chuyển động thẳng đứng lên trên với `v_C = 12 in/s`.
 
-#### Bước 1 — Đọc đề, chốt hệ đơn vị & véctơ vị trí các thanh
-- Hệ đơn vị: `US (in., s)`. **v_C** = `+12,0·j (in/s)`.
-- **r_B/A** = `(5·sin45°)·i - (5·cos45°)·j = 3,536·i - 3,536·j (in.)`.
-- **r_C/B** = `(4·cos30°)·i + (4·sin30°)·j = 3,464·i + 2,000·j (in.)`.
+#### Bước 1 — Đọc đề & xác định phương `v_B`, `v_C`
+- Hệ đơn vị: `US (in., s)`. `AB = 5,00 in.` (nghiêng `45°` xuống-phải), `BC = 4,00 in.` (nghiêng `30°` lên-phải).
+- Con trượt `C`: `v_C = 12,0 in/s` thẳng đứng hướng lên; `v_B ⊥ AB`.
 
-> **Giải thích Vì sao:** Góc `45°` đo với phương đứng (`sin45° = cos45° = 0,7071`), còn góc `30°` đo với phương ngang (`cos30°` cho `x`, `sin30°` cho `y`).
+> **Giải thích Vì sao:** Giữ nguyên đơn vị `in.` và `in/s` xuyên suốt bài.
 
-#### Bước 2 — Lập chuỗi phương trình véctơ từ `A` qua `B` tới `C`
-- Giả sử cả hai thanh đều quay CCW dương: **v_B** = **ω_AB** × **r_B/A** = `3,536·ω_AB·i + 3,536·ω_AB·j`.
-- **v_C** = **v_B** + **ω_BC** × **r_C/B** = `12,0·j`.
+#### Bước 2 — Dựng Tâm vận tốc tức thời `IC` của thanh `BC`
+- Qua `B`: đường `⊥ v_B` **trùng đúng thanh `AB`** (đi lên-trái góc `45°`).
+- Qua `C`: con trượt đi đứng ⇒ đường `⊥ v_C` là **đường nằm ngang** qua `C`.
+- Giao điểm là **Tâm `IC`** nằm ngay **giữa đoạn `AB`**.
 
-> **Giải thích Vì sao:** Ở thanh `AB`, vì `y = -3,536` âm nên `-ω_AB·y = +3,536·ω_AB` dương.
+> **Giải thích Vì sao:** Nối `IC–B–C` tạo thành tam giác `45°–105°–30°`, giải gọn bằng Định lý hàm số sin.
 
-#### Bước 3 — Bảng kê hệ phương trình 2 ẩn `(ω_AB, ω_BC)`
+#### Bước 3 — Xác định 3 góc tam giác `IC–B–C` & dùng Định lý hàm số sin
 
-| Số hạng | Trục `Ox (i)` | Trục `Oy (j)` |
-| :--- | :--- | :--- |
-| **`v_B`** | `+3,536·ω_AB` | `+3,536·ω_AB` |
-| **`ω_BC × r_C/B`** | `-2,000·ω_BC` | `+3,464·ω_BC` |
-| **Vế trái `v_C`** | `0` | `+12,0` |
+| Đỉnh | Góc trong | Cách suy ra | Cạnh đối diện |
+| :--- | :--- | :--- | :--- |
+| **`IC`** | `45°` | Đường ngang `⊥ v_C` với thanh `AB` (`45°`) | `BC = 4,00 in.` |
+| **`C`** | `30°` | Đường ngang `⊥ v_C` với thanh `BC` (`30°`) | `r_B/IC` |
+| **`B`** | `105°` | `180° - 45° - 30°` | `r_C/IC` |
 
-> **Giải thích Vì sao:** Lấy phương trình **`Oy` trừ phương trình `Ox`** là triệt tiêu ngay `3,536·ω_AB` trong 1 dòng, ra luôn `ω_BC`.
+- `BC / sin45° = r_C/IC / sin105° = r_B/IC / sin30°` (tỷ số chung `= 4,00 / 0,70711 = 5,6569 in.`).
+- `r_C/IC = 5,6569 × sin105° = 5,4641 in.`; `r_B/IC = 5,6569 × sin30° = 2,8284 in.`.
 
-#### Bước 4 — Khử ẩn & giải từng dòng
-- `(1) Ox`: `3,5355·ω_AB - 2,0000·ω_BC = 0`
-- `(2) Oy`: `3,5355·ω_AB + 3,4641·ω_BC = 12,0`
-- Lấy `(2) - (1)`: `5,4641·ω_BC = 12,0 ⇒ ω_BC = +2,196 ≈ 2,20 rad/s (CCW)`.
-- Thế vào `(1)`: `ω_AB = (2,0000 × 2,1962) / 3,5355 = +1,2423 ≈ 1,24 rad/s (CCW)`.
+> **Giải thích Vì sao:** Giữ 4 chữ số thập phân ở bước trung gian để tránh sai lệch `1,25` khi làm tròn sớm.
 
-> **Giải thích Vì sao:** Cả hai kết quả đều mang dấu dương `(+)` chứng tỏ giả sử cả hai thanh quay **CCW** hoàn toàn đúng.
+#### Bước 4 — Tính `ω_BC`, `v_B` và `ω_AB`
+- `ω_BC = v_C / r_C/IC = 12,0 / 5,4641 = 2,1962 ≈ 2,20 rad/s (CCW)`.
+- `v_B = ω_BC · r_B/IC = 2,1962 × 2,8284 = 6,2117 ≈ 6,21 in/s` (lên-phải `45°`).
+- `ω_AB = v_B / r_B/A = 6,2117 / 5,00 = 1,2423 ≈ 1,24 rad/s (CCW)`.
 
-#### Bước 5 — Kết luận & kiểm chứng chéo hình chiếu dọc thanh `BC`
-- **Kiểm chứng:** `v_B = 6,2117 in/s`, hợp góc `15°` với `BC` ⇒ `v_B·cos15° = 6,000 in/s`; `v_C·sin30° = 12(0,5) = 6,000 in/s` (khớp).
+> **Giải thích Vì sao:** `C` ở bên phải `IC` đi lên ⇒ `BC` quay **CCW** quanh `IC` ⇒ `B` đi lên-phải `45°` ⇒ `AB` quay **CCW** quanh `A`.
+
+#### Bước 5 — Kết luận & kiểm chứng hình chiếu dọc thanh `BC`
+- **Kiểm chứng:** `v_B·cos15° = 6,2117 × 0,9659 = 6,000 in/s`; `v_C·sin30° = 12,0 × 0,5 = 6,000 in/s` (khớp).
 
 > **Giải thích Vì sao:** Hình chiếu vận tốc hai đầu `B` và `C` dọc theo phương thanh `BC` đều bằng đúng `6,000 in/s`.
 
 **Đáp số:** `ω_AB = 1,24 rad/s (CCW)` *(thêm: `ω_BC = 2,20 rad/s (CCW)`)*.
 
-> **Bẫy cần tránh:** Nhầm dấu thành phần `y` của **r_B/A** (`B` thấp hơn `A` nên âm) hoặc nhầm góc `30°` với phương đứng.
+> **Bẫy cần tránh:** Làm tròn `r_C/IC` quá sớm (ra lệch `1,25` thay vì `1,24`) hoặc nhầm chiều quay `ω_AB` sang CW.
 
 ---
 
 ### Bài 6-8. Vòng đệm `C` trượt trên thanh cố định nghiêng `45°`
 **Đề bài:** Cho biết thanh `AB` (`500 mm`, nghiêng `60°`) quay CW với `ω_AB = 4 rad/s`. Thanh `CB` (`350 mm`) đang nằm ngang ở thời điểm xét. Xác định vận tốc vòng đệm `C` (trượt dọc thanh nghiêng `45°`) và vận tốc góc thanh `CB`.
 
-#### Bước 1 — Đọc đề, đổi đơn vị & xác định phương `v_C`
-- Đổi sang mét (`SI`): `L_AB = 0,500 m`, `L_CB = 0,350 m`; **ω_AB** = `-4,00·k rad/s (CW)`.
-- **r_B/A** = `0,2500·i + 0,4330·j (m)`; **r_C/B** = `-0,350·i (m)`.
-- Vòng đệm `C` trượt dọc thanh nghiêng `45°`: **v_C** = `v_C·(cos45°·i + sin45°·j)`.
+#### Bước 1 — Tìm vận tốc điểm `B` (quay quanh bản lề `A`)
+- Đổi sang mét (`SI`): `L_AB = 0,500 m`, `L_CB = 0,350 m`.
+- `v_B = ω_AB · r_B/A = 4,00 × 0,500 = 2,00 m/s`, vuông góc `AB`, hướng xuống-phải (hợp phương ngang `30°`).
 
-> **Giải thích Vì sao:** Giả sử `v_C` trượt **lên-phải dọc thanh `45°`**; nếu giải ra âm thì đổi ngược chiều xuống-trái.
+> **Giải thích Vì sao:** Thanh `AB` nghiêng `60°` quay CW nên `v_B` chúc xuống-phải `30°`. *(Lưu ý: nếu đề in gõ nhầm `ω_AB` thay vì `ω_CB`, cần hiểu đề hỏi vận tốc góc thanh `CB`.)*
 
-#### Bước 2 — Tính `v_B` & lập phương trình song phẳng thanh `CB`
-- **v_B** = `(-4·k) × (0,2500·i + 0,4330·j) = +1,7321·i - 1,0000·j (m/s)`.
-- **v_C** = **v_B** + **ω_CB** × **r_C/B**.
+#### Bước 2 — Dựng Tâm vận tốc tức thời `IC` của thanh `CB`
+- Qua `B`: đường `⊥ v_B` **trùng ngay thanh `AB`** (nghiêng `60°` xuống-trái).
+- Qua `C`: vòng đệm `C` trượt dọc thanh `45°` ⇒ đường `⊥ v_C` nghiêng **`45°` xuống-phải**.
+- Giao điểm là **Tâm `IC`** nằm ngay phía dưới thanh `CB`.
 
-> **Giải thích Vì sao:** Vì thanh `CB` nằm ngang nên **ω_CB** × **r_C/B** hoàn toàn nằm trên trục `y`, giúp chiếu `Ox` giải thẳng ra `v_C`.
+> **Giải thích Vì sao:** Dựng thẳng tam giác `IC–B–C` bên dưới thanh ngang `CB` giúp nhìn rõ 3 góc chỉ trong 1 cái liếc.
 
-#### Bước 3 — Bảng kê thành phần theo 2 trục `(Ox, Oy)`
+#### Bước 3 — Xác định 3 góc tam giác `IC–B–C` & dùng Định lý hàm số sin
 
-| Số hạng | Phép tính véctơ | Trục `Ox (i)` | Trục `Oy (j)` |
+| Đỉnh | Góc trong | Cách suy ra | Cạnh đối diện |
 | :--- | :--- | :--- | :--- |
-| **`v_B`** | Độ lớn `2,00 m/s` | `+1,7321` | `-1,0000` |
-| **`ω_CB × r_C/B`** | `ω_CB·k × (-0,350·i)` | `0` | `-0,350·ω_CB` |
-| **Vế trái `v_C`** | Dọc thanh `45°` | `0,7071·v_C` | `0,7071·v_C` |
+| **`C`** | `45°` | Thanh ngang `CB` với đường xuống-phải `45°` | `r_B/IC` |
+| **`B`** | `60°` | Thanh ngang `CB` với thanh `AB` (`60°`) | `r_C/IC` |
+| **`IC`** | `75°` | `180° - 45° - 60°` | `CB = 0,350 m` |
 
-> **Giải thích Vì sao:** Có thể hiểu trực quan: thanh ngang `CB` không co giãn nên `v_Cx` bắt buộc bằng `v_Bx = 1,7321 m/s`.
+- `CB / sin75° = r_B/IC / sin45° = r_C/IC / sin60°` (tỷ số chung `= 0,350 / 0,96593 = 0,36235 m`).
+- `r_B/IC = 0,36235 × sin45° = 0,25622 m`; `r_C/IC = 0,36235 × sin60° = 0,31380 m`.
 
-#### Bước 4 — Giải từng phương trình
-- Chiếu `Ox`: `0,7071·v_C = 1,7321 ⇒ v_C = 2,4495 ≈ 2,45 m/s` (lên-phải `45°`).
-- Chiếu `Oy`: `1,7321 = -1,0000 - 0,350·ω_CB ⇒ ω_CB = -2,7321 / 0,350 = -7,806 ≈ -7,81 rad/s (CW)`.
+> **Giải thích Vì sao:** Tổng 3 góc đúng `45° + 60° + 75° = 180°`.
 
-> **Giải thích Vì sao:** Thế thẳng `0,7071·v_C = 1,7321` từ `Ox` sang `Oy` rất gọn; đầu `C` đi lên mạnh trong khi đầu `B` đi xuống nên thanh `CB` quay nhanh theo chiều **CW**.
+#### Bước 4 — Tính `ω_CB` và vận tốc vòng đệm `v_C`
+- `ω_CB = v_B / r_B/IC = 2,00 / 0,25622 = 7,8059 ≈ 7,81 rad/s (CW)`.
+- `v_C = ω_CB · r_C/IC = 7,8059 × 0,31380 = 2,4495 ≈ 2,45 m/s` (lên-phải `45°`).
 
-#### Bước 5 — Kết luận & kiểm chứng chéo
-- **Kiểm chứng:** `v_C = √6 = 2,4495 m/s`; `v_By - 0,35(-7,806) = -1 + 2,7321 = +1,7321 = v_Cy` (khớp).
+> **Giải thích Vì sao:** `B` nằm trên-phải `IC` đi xuống-phải ⇒ `CB` quay **CW** quanh `IC` ⇒ `C` (ở trên-trái `IC`) đi **lên-phải `45°`**.
 
-> **Giải thích Vì sao:** Cả hai thành phần `Ox` và `Oy` của phương trình véctơ đều trùng khớp tuyệt đối.
+#### Bước 5 — Kết luận & kiểm chứng hình chiếu dọc thanh `CB`
+- **Kiểm chứng:** `v_B·cos30° = 2,00 × 0,8660 = 1,732 m/s`; `v_C·cos45° = 2,4495 × 0,7071 = 1,732 m/s` (khớp).
+
+> **Giải thích Vì sao:** Thành phần ngang của cả `v_B` và `v_C` đều bằng `1,732 m/s`.
 
 **Đáp số:** `v_C = 2,45 m/s` (lên-phải `45°`); `ω_CB = 7,81 rad/s (CW)`.
 
-> **Bẫy cần tránh:** Đặt sai dấu `x` của **r_C/B** (`C` nằm bên trái `B` nên phải là `-0,350·i`) hoặc quên đổi `mm` sang `m`.
+> **Bẫy cần tránh:** Nhầm góc tại `B` là `30°` (phải là `60°` so le trong) hoặc quên đổi `mm` sang `m`.
 
 ---
 
@@ -451,45 +461,46 @@ Khi điểm `M` trượt trên một vật (hệ quy chiếu di động, ví d�
 
 ---
 
-### Bài 6-10. Cơ cấu thanh vuông góc (Tâm `I` trùng bản lề `A`)
+### Bài 6-10. Cơ cấu thanh vuông góc (Tâm `IC` trùng bản lề `A`)
 **Đề bài:** Khi con chạy `C` ở vị trí như hình vẽ (`AB = 1,5 m` nghiêng `45°` lên-phải, `BC = 1,5 m` nghiêng `45°` xuống-phải, con chạy `C` trượt thẳng đứng), thanh nối `AB` quay CW với `ω_AB = 2 rad/s`. Xác định vận tốc của con chạy `C` tại thời điểm đó.
 
-#### Bước 1 — Đọc đề, nhận xét góc vuông tại `B` & lập véctơ vị trí
+#### Bước 1 — Tìm vận tốc điểm `B` (quay quanh bản lề `A`)
 - Hệ đơn vị: `SI (m, rad, s)`. `AB = BC = 1,50 m`, góc `ABC = 90°`.
-- **ω_AB** = `-2,00·k rad/s (CW)`; **r_B/A** = `1,0607·i + 1,0607·j`; **r_C/B** = `1,0607·i - 1,0607·j (m)`.
+- `v_B = ω_AB · r_B/A = 2,00 × 1,50 = 3,00 m/s`, vuông góc `AB`, hướng xuống-phải `45°`.
 
-> **Giải thích Vì sao:** Tam giác `ABC` vuông cân tại `B`, nên **v_B** (vuông góc `AB`) lại nằm đúng dọc theo thanh `BC`!
+> **Giải thích Vì sao:** Vì `AB ⊥ BC` nên véctơ `v_B` (vuông góc `AB`) **nằm trùng đúng dọc theo thanh `BC`**!
 
-#### Bước 2 — Lập phương trình song phẳng thanh `BC` & tìm Tâm `I`
-- Đường `⊥ v_B` chính là đường `AB`; đường `⊥ v_C` là đường nằm ngang `CA` ⇒ cắt nhau ngay tại **Tâm `I ≡ A`**.
-- **v_B** = **ω_AB** × **r_B/A**; **v_C** = **v_B** + **ω_BC** × **r_C/B** (`v_C = v_Cy·j`).
+#### Bước 2 — Dựng Tâm vận tốc tức thời `IC` của thanh `BC`
+- Qua `B`: đường `⊥ v_B` **chính là thanh `AB`**.
+- Qua `C`: con chạy `C` đi thẳng đứng ⇒ đường `⊥ v_C` là **đường nằm ngang `CA`**.
+- Hai đường cắt nhau ngay tại bản lề **`A`** ⇒ **`IC ≡ A`**!
 
-> **Giải thích Vì sao:** Vì `I ≡ A` nên tại khoảnh khắc này thanh `BC` quay đúng bằng tốc độ góc của `AB` (`ω_BC = 2 rad/s` CW).
+> **Giải thích Vì sao:** Trường hợp đặc biệt siêu đẹp: khi `IC ≡ A`, tại khoảnh khắc này cả thanh `BC` quay tức thời quanh chính bản lề `A`.
 
-#### Bước 3 — Bảng kê các thành phần theo trục `Ox, Oy`
+#### Bước 3 — Bảng kê tam giác vuông cân `A–B–C`
 
-| Số hạng | Phép tính véctơ | Trục `Ox (i)` | Trục `Oy (j)` |
-| :--- | :--- | :--- | :--- |
-| **`v_B`** | `(-2·k) × (1,0607·i + 1,0607·j)` | `+2,1213` | `-2,1213` |
-| **`ω_BC × r_C/B`** | `ω_BC·k × (1,0607·i - 1,0607·j)` | `+1,0607·ω_BC` | `+1,0607·ω_BC` |
-| **Vế trái `v_C`** | Trượt thẳng đứng | `0` | `v_Cy` |
+| Yếu tố `Δ A–B–C` | Giá trị | Cách suy ra |
+| :--- | :--- | :--- |
+| **Góc `B, A, C`** | `90°, 45°, 45°` | Tam giác vuông cân tại `B` |
+| **`r_B/IC` (`= AB`)** | `1,50 m` | Đề bài cho |
+| **`r_C/IC` (`= AC`)** | `1,5√2 = 2,1213 m` | Pytago `√(1,5² + 1,5²)` |
 
-> **Giải thích Vì sao:** Cột **`Ox`** chỉ có 1 ẩn `ω_BC`, giải trước rồi thay xuống cột **`Oy`** ra ngay `v_Cy`.
+> **Giải thích Vì sao:** Không cần đặt bất kỳ trục `Ox, Oy` nào — chỉ đọc đúng 2 khoảng cách từ `IC ≡ A` tới `B` và `C`.
 
-#### Bước 4 — Giải hệ phương trình từng dòng
-- Chiếu `Ox`: `0 = 2,1213 + 1,0607·ω_BC ⇒ ω_BC = -2,00 rad/s (CW)`.
-- Chiếu `Oy`: `v_Cy = -2,1213 + 1,0607(-2,00) = -4,2426 ≈ -4,24 m/s`.
+#### Bước 4 — Tính `ω_BC` và vận tốc con chạy `v_C`
+- `ω_BC = v_B / r_B/IC = 3,00 / 1,50 = 2,00 rad/s (CW)`.
+- `v_C = ω_BC · r_C/IC = 2,00 × 1,5√2 = 3√2 ≈ 4,24 m/s` (thẳng đứng xuống dưới).
 
-> **Giải thích Vì sao:** Dấu âm ở `v_Cy` cho biết con chạy `C` đang đi **thẳng đứng xuống dưới**.
+> **Giải thích Vì sao:** Thanh `BC` quay **CW** quanh `IC ≡ A`, mà `C` nằm ở bên phải `A` nên con chạy `C` bị kéo **thẳng đứng xuống dưới**.
 
-#### Bước 5 — Kết luận & kiểm chứng bằng Tâm `I ≡ A`
-- **Kiểm chứng Tâm `I ≡ A`:** `AC = 1,5√2 = 2,1213 m ⇒ v_C = ω_BC·AC = 2,00 × 2,1213 = 4,24 m/s` (khớp).
+#### Bước 5 — Kết luận & kiểm chứng hình chiếu dọc thanh `BC`
+- **Kiểm chứng:** `v_B = 3,00 m/s`; `v_C·cos45° = 3√2 × (√2/2) = 3,00 m/s` (khớp tuyệt đối).
 
-> **Giải thích Vì sao:** Khi nhận ra `I ≡ A`, bài này giải trắc nghiệm chỉ mất 5 giây: `v_C = 2 × 1,5√2 = 3√2 ≈ 4,24 m/s`.
+> **Giải thích Vì sao:** Hai đầu `B` và `C` có cùng vận tốc dọc thanh `3,00 m/s`.
 
 **Đáp số:** `v_C = 4,24 m/s` (thẳng đứng hướng xuống); `ω_BC = 2,00 rad/s (CW)`.
 
-> **Bẫy cần tránh:** Nhầm con chạy `C` đi lên hoặc quên `r_C/B,y` âm khi `C` thấp hơn `B`.
+> **Bẫy cần tránh:** Nhầm con chạy `C` đi lên hoặc không nhận ra `IC ≡ A` làm giải vòng vèo tốn thời gian.
 
 ---
 
