@@ -675,13 +675,34 @@
         break;
       case "C5-6":
         body = `
-          <line x1="60" y1="245" x2="470" y2="245" stroke="#486581" stroke-width="2"/>
-          <rect x="420" y="45" width="24" height="200" fill="#CBD5E1" stroke="#334E68" stroke-width="1.5"/>
-          <circle cx="110" cy="215" r="5" fill="#102A43"/><text x="72" y="218" font-size="11.5">C(0,3)</text>
-          <path d="M 110 215 Q 260 65 420 118" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="5 3"/>
-          <circle cx="420" cy="118" r="5" fill="#0F766E"/><text x="452" y="122" font-size="12" font-weight="700" fill="#0F766E">h = 12,9 ft</text>
-          ${vec(110, 215, 190, 148, "blue", "vC=48 ft/s (40\u00B0)", 135, 138)}
-          ${hints ? `<text x="245" y="264" font-size="11.5" font-weight="700" fill="#D97706">x = 15 ft | Dùng g = 32,2 ft/s\u00B2</text>` : ""}
+          <line x1="45" y1="240" x2="495" y2="240" stroke="#486581" stroke-width="2"/>
+          <rect x="410" y="38" width="24" height="202" fill="#CBD5E1" stroke="#334E68" stroke-width="1.6"/>
+          <line x1="82" y1="204" x2="110" y2="204" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+          ${dimLine(82, 204, 82, 240, "3 ft", 64, 226, "#486581")}
+          ${dimLine(110, 264, 410, 264, "x = 15 ft", 260, 260, "#486581")}
+          <line x1="110" y1="204" x2="220" y2="204" stroke="#627D98" stroke-width="1.2" stroke-dasharray="4 3"/>
+          ${angleArc(110, 204, 46, 0, 40, "amber", "40\u00B0", 169, 192)}
+          <path d="M 110 204 Q 260 78 410 114" fill="none" stroke="#1D4ED8" stroke-width="2.4" stroke-dasharray="5 3"/>
+          ${vec(110, 204, 185, 141, "blue", "vC = 48 ft/s", 142, 126)}
+          <circle cx="110" cy="204" r="4.5" fill="#102A43"/>
+          <text x="102" y="192" text-anchor="end" font-size="11.5" font-weight="700" fill="#102A43">C(0; 3)</text>
+          <circle cx="410" cy="114" r="4.5" fill="#0F766E"/>
+          <text x="402" y="100" text-anchor="end" font-size="11.5" font-weight="700" fill="#0F766E">A(15; 12,9)</text>
+          <line x1="434" y1="114" x2="452" y2="114" stroke="#0F766E" stroke-width="1" stroke-dasharray="3 2"/>
+          ${dimLine(452, 114, 452, 240, "h = 12,9 ft", 500, 181, "#0F766E")}
+          ${axes ? `<line x1="76" y1="240" x2="508" y2="240" stroke="#334E68" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+                    <text x="514" y="244" font-size="12" font-weight="700" fill="#334E68">+x</text>
+                    <line x1="110" y1="254" x2="110" y2="32" stroke="#334E68" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+                    <text x="117" y="38" font-size="12" font-weight="700" fill="#334E68">+y</text>
+                    <circle cx="110" cy="240" r="4" fill="#0F766E"/>
+                    <text x="103" y="257" text-anchor="end" font-size="11.5" font-weight="700" fill="#0F766E">O(0; 0)</text>` : ""}
+          ${fbd ? `<line x1="185" y1="141" x2="185" y2="204" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3 3"/>
+                   <line x1="185" y1="141" x2="110" y2="141" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3 3"/>
+                   ${vec(110, 204, 185, 204, "teal", "vCx = 36,8", 188, 219, true)}
+                   ${vec(110, 204, 110, 141, "teal", "", 0, 0, true)}
+                   <text x="102" y="152" text-anchor="end" font-size="11.5" font-weight="700" fill="#0F766E">vCy = 30,9</text>
+                   ${vec(305, 40, 305, 84, "red", "g = 32,2 ft/s\u00B2", 315, 66)}` : ""}
+          ${hints ? `<text x="280" y="290" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">ax = 0, ay = \u221232,2 ft/s\u00B2 | t = 15 / 36,77 = 0,408 s | y = 3 + 30,85t \u2212 16,1t\u00B2</text>` : ""}
         `;
         break;
       case "C5-7":
