@@ -5,28 +5,59 @@ window.TLU_STATICS = [
     title: "Khái niệm Cơ bản, Tiên đề Tĩnh học & Hệ đơn vị",
     subtitle: "Nền tảng lý thuyết, quy đổi SI \u2194 Hệ Anh (US) & 5 bài tập bổ sung",
     theoryHtml: `
-      <h3>1. Các khái niệm &amp; Định luật nền tảng</h3>
-      <ul>
-        <li><strong>Chất điểm:</strong> Vật có khối lượng nhưng kích thước không đáng kể (ví dụ: nút dây cáp, điểm treo vật).</li>
-        <li><strong>Vật rắn tuyệt đối:</strong> Khoảng cách giữa hai điểm bất kỳ không đổi dưới tác dụng lực.</li>
-        <li><strong>Định luật II Newton:</strong> <span class="math"><span class="vec">F</span> = m&middot;<span class="vec">a</span></span>. Trọng lượng gần mặt đất: <span class="math">W = m&middot;g</span> với <strong>g = 9,81 m/s<sup>2</sup></strong> (SI) hoặc <strong>g = 32,2 ft/s<sup>2</sup></strong> (US).</li>
-        <li><strong>Vạn vật hấp dẫn:</strong> <span class="math">F = G&middot;<span class="frac"><span class="num">m<sub>1</sub>&middot;m<sub>2</sub></span><span class="den">r<sup>2</sup></span></span></span>, với <span class="math">G = 66,73 &times; 10<sup>&minus;12</sup> m<sup>3</sup>/(kg&middot;s<sup>2</sup>)</span>.</li>
-        <li><strong>5 Tiên đề Tĩnh học:</strong> (1) Hai lực cân bằng; (2) Thêm/bớt hệ lực cân bằng &rarr; nguyên lý trượt lực; (3) Hình bình hành lực <span class="math">F<sub>R</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> + 2F<sub>1</sub>F<sub>2</sub>cos&phi;</span></span></span>; (4) Tác dụng &amp; phản tác dụng; (5) Hóa rắn.</li>
-      </ul>
-      <h3>2. Bảng đổi đơn vị SI &harr; Hệ Anh &amp; Quy tắc làm tròn</h3>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Đại lượng</th><th>SI</th><th>Hệ Anh (US)</th><th>Hệ số quy đổi chuẩn</th></tr></thead>
-          <tbody>
-            <tr><td>Chiều dài</td><td>m, mm</td><td>ft, in, mi</td><td>1 ft = 12 in = 0,3048 m; 1 mi = 5280 ft</td></tr>
-            <tr><td>Lực</td><td>N, kN</td><td>lb, kip</td><td>1 lb = 4,44822 N; 1 kip = 1000 lb</td></tr>
-            <tr><td>Khối lượng</td><td>kg, tấn</td><td>slug</td><td>1 slug = 14,5939 kg</td></tr>
-            <tr><td>Mômen</td><td>N&middot;m</td><td>lb&middot;ft</td><td>1 lb&middot;ft = 1,35582 N&middot;m</td></tr>
-            <tr><td>Áp suất</td><td>Pa, kPa</td><td>lb/ft<sup>2</sup>, psi</td><td>1 lb/ft<sup>2</sup> = 47,8803 Pa; 1 psi = 6,895 kPa</td></tr>
-          </tbody>
-        </table>
+      <div class="lecture-section">
+        <h3>1. Bức tranh tổng quan &amp; Bản chất vật lý</h3>
+        <p>Chương 1 là <strong>bộ ngôn ngữ chung</strong> trước khi tính toán bất kỳ bài Cơ học nào. Trong thực tế, một chiếc cầu hay dầm thép có kích thước hàng chục mét, nhưng khi ta chỉ quan tâm sợi dây cáp giao nhau tại một vòng khuyên thì xem cả vòng khuyên là một <strong>chất điểm</strong> (bỏ qua kích thước, giữ nguyên khối lượng) sẽ giúp giải bài nhẹ đi rất nhiều. Ngược lại, nếu lực làm dầm có xu hướng quay hoặc uốn thì bắt buộc xem nó là <strong>vật rắn tuyệt đối</strong> (khoảng cách hai điểm bất kỳ không đổi).</p>
+        <div class="lecture-callout">
+          <strong>Vì sao phải tách rõ Khối lượng (m) và Trọng lượng (W)?</strong> Khối lượng là &ldquo;độ ì&rdquo; của vật, mang đi đâu cũng không đổi. Trọng lượng là <em>lực hút</em> của Trái Đất tác dụng lên vật đó (<span class="math">W = m&middot;g</span>). Trong hệ Anh (US), <strong>lb</strong> bản thân đã là đơn vị <em>lực</em> — tuyệt đối không nhân thêm <span class="math">32,2</span>!
+        </div>
       </div>
-      <p><strong>Quy tắc làm tròn:</strong> Giữ ít nhất 4&ndash;5 chữ số có nghĩa ở bước trung gian; kết quả cuối làm tròn <strong>3 chữ số có nghĩa</strong>.</p>
+
+      <div class="lecture-section">
+        <h3>2. Giải mã Thông số, Ký hiệu &amp; Hệ đơn vị</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Ký hiệu</th><th>Tên gọi</th><th>Đơn vị (SI / US)</th><th>Ý nghĩa &amp; Hệ số quy đổi</th></tr></thead>
+            <tbody>
+              <tr><td><strong>m</strong></td><td>Khối lượng</td><td>kg (1 tấn = 1000 kg) / slug</td><td>Lượng vật chất; 1 slug = 14,5939 kg</td></tr>
+              <tr><td><strong>W</strong></td><td>Trọng lượng</td><td>N, kN / lb, kip</td><td>Lực hút Trái Đất hướng xuống; 1 lb = 4,44822 N; 1 kip = 1000 lb</td></tr>
+              <tr><td><strong>g</strong></td><td>Gia tốc trọng trường</td><td>9,81 m/s<sup>2</sup> / 32,2 ft/s<sup>2</sup></td><td>Hằng số chuẩn Hibbeler &amp; TLU gần mặt đất</td></tr>
+              <tr><td><strong>G</strong></td><td>Hằng số hấp dẫn</td><td>66,73 &times; 10<sup>&minus;12</sup> m<sup>3</sup>/(kg&middot;s<sup>2</sup>)</td><td>Dùng cho định luật vạn vật hấp dẫn giữa hai vật</td></tr>
+              <tr><td><strong>r</strong></td><td>Khoảng cách tâm</td><td>m / ft</td><td>Khoảng cách giữa hai tâm khối lượng (bình phương ở mẫu)</td></tr>
+              <tr><td><strong>p</strong></td><td>Áp suất</td><td>Pa, kPa / lb/ft<sup>2</sup>, psi</td><td>1 lb/ft<sup>2</sup> = 47,88 Pa; 1 psi = 6,895 kPa</td></tr>
+              <tr><td><strong>F<sub>R</sub>, &phi;, &alpha;</strong></td><td>Hợp lực &amp; góc</td><td>N (lb) và độ (&deg;)</td><td>&phi; là góc kẹp chung gốc; &alpha; là góc giữa F<sub>R</sub> và F<sub>1</sub></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lecture-section">
+        <h3>3. Giảng giải các Quy luật &amp; Ví dụ số nhanh</h3>
+        <ul>
+          <li><strong>Đổi đơn vị bằng phân số khử:</strong> Nhân liên tiếp các phân số bằng 1 sao cho đơn vị cũ triệt tiêu hoàn toàn. Chú ý bậc lũy thừa: đổi <span class="math">ft<sup>2</sup> &rarr; m<sup>2</sup></span> bắt buộc bình phương <span class="math">(0,3048)<sup>2</sup></span>.</li>
+          <li><strong>Vạn vật hấp dẫn:</strong> <span class="math">F = G&middot;<span class="frac"><span class="num">m<sub>1</sub>m<sub>2</sub></span><span class="den">r<sup>2</sup></span></span></span>. Giữa hai quả cầu bình thường trong phòng thí nghiệm, lực hút chỉ cỡ micro-Newton (rất nhỏ so với trọng lượng Trái Đất hút chúng).</li>
+          <li><strong>5 Tiên đề Tĩnh học:</strong> (1) Hai lực cân bằng phải cùng giá, ngược chiều, cùng độ lớn; (2) <em>Nguyên lý trượt lực</em>: được trượt lực dọc theo đường tác dụng của nó trên vật rắn; (3) <em>Quy tắc hình bình hành</em>: cộng 2 lực chung gốc; (4) Tác dụng &amp; phản tác dụng; (5) Hóa rắn.</li>
+          <li><strong>Hình bình hành &amp; Định lý Hàm Cos / Sin:</strong> Khi đặt chung gốc (góc kẹp <span class="math">&phi;</span>) dùng dấu cộng: <span class="math">F<sub>R</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> + 2F<sub>1</sub>F<sub>2</sub>cos&phi;</span></span></span>. Khi vẽ nối đuôi thành tam giác lực (góc đối diện <span class="math">C = 180&deg; &minus; &phi;</span>) dùng dấu trừ: <span class="math">c<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup> &minus; 2ab&middot;cosC</span> (hai công thức cho đúng một đáp số vì <span class="math">cos(180&deg; &minus; &phi;) = &minus;cos&phi;</span>).</li>
+        </ul>
+        <div class="lecture-example">
+          <strong>Ví dụ nhanh (phân biệt kg và lb):</strong> Một kiện hàng ghi <span class="math">m = 30 kg</span> thì trọng lượng là <span class="math">W = 30 &times; 9,81 = 294,3 N &asymp; 294 N</span>. Một bao cát ghi <span class="math">W = 400 lb</span> thì đó đã là lực; muốn tìm khối lượng phải <em>chia</em> cho g: <span class="math">m = 400 / 32,2 = 12,42 slug &asymp; 12,4 slug</span>.
+        </div>
+      </div>
+
+      <div class="lecture-section">
+        <h3>4. Quy trình nhận dạng &amp; Bẫy mất điểm Chương 1</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Dạng đề</th><th>Cách xử lý chuẩn</th><th>Luyện ngay</th></tr></thead>
+            <tbody>
+              <tr><td>Đổi đơn vị hỗn hợp</td><td>Tách đơn vị tử/mẫu &rarr; khử từng bậc lũy thừa</td><td>Bài 1-1, 1-2</td></tr>
+              <tr><td>Hai lực đồng quy</td><td>Dựng hình bình hành &rarr; hàm Cos tìm độ lớn, hàm Sin tìm góc</td><td>Bài 1-4</td></tr>
+              <tr><td>Tách lực theo 2 trục xiên u, v</td><td>Dựng tam giác lực khép kín &rarr; định lý hàm Sin</td><td>Bài 1-5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Quy tắc làm tròn &amp; Bẫy hay gặp:</strong> Giữ 4&ndash;5 chữ số có nghĩa ở bước trung gian, đáp số cuối làm tròn <strong>3 chữ số có nghĩa</strong>. Hay sai nhất: (1) nhân <span class="math">32,2</span> vào đơn vị <span class="math">lb</span>; (2) quên bình phương <span class="math">0,3048</span> khi đổi <span class="math">ft<sup>2</sup></span>; (3) nhầm dấu cộng/trừ giữa góc kẹp <span class="math">&phi;</span> và góc trong tam giác <span class="math">180&deg; &minus; &phi;</span>.</p>
+      </div>
     `,
     problems: [
       {
@@ -480,25 +511,69 @@ window.TLU_STATICS = [
     title: "Véctơ Lực, Mômen Lực & Ngẫu Lực",
     subtitle: "Trọn bộ 10 bài tập PDF (2-1 \u2192 2-10) chuẩn đề cương TLU",
     theoryHtml: `
-      <h3>1. Chiếu lực &amp; Bảng góc phần tư (Tránh sai arctan)</h3>
-      <p>Với <span class="math">F<sub>Rx</sub> = &sum;F<sub>x</sub></span>, <span class="math">F<sub>Ry</sub> = &sum;F<sub>y</sub></span>, độ lớn <span class="math">F<sub>R</sub> = <span class="sqrt"><span class="sqrt-sign">&radic;</span><span class="sqrt-body">F<sub>Rx</sub><sup>2</sup> + F<sub>Ry</sub><sup>2</sup></span></span></span>. Gọi <span class="math">&alpha; = arctan(|F<sub>Ry</sub>/F<sub>Rx</sub>|)</span>:</p>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead><tr><th>Góc phần tư</th><th>Dấu (F<sub>Rx</sub>, F<sub>Ry</sub>)</th><th>Góc &theta; (CCW từ +x)</th></tr></thead>
-          <tbody>
-            <tr><td>I</td><td>(+, +)</td><td><span class="math">&theta; = &alpha;</span></td></tr>
-            <tr><td>II</td><td>(&minus;, +)</td><td><span class="math">&theta; = 180&deg; &minus; &alpha;</span></td></tr>
-            <tr><td>III</td><td>(&minus;, &minus;)</td><td><span class="math">&theta; = 180&deg; + &alpha;</span></td></tr>
-            <tr><td>IV</td><td>(+, &minus;)</td><td><span class="math">&theta; = 360&deg; &minus; &alpha;</span> (hoặc góc CW bằng <span class="math">&alpha;</span>)</td></tr>
-          </tbody>
-        </table>
+      <div class="lecture-section">
+        <h3>1. Bức tranh tổng quan &amp; Bản chất vật lý</h3>
+        <p>Khi có 3, 4 hoặc nhiều lực cùng tác dụng, vẽ hình bình hành lặp đi lặp lại rất rối. Giải pháp của kỹ sư là <strong>chiếu mọi lực lên hai trục vuông góc Oxy</strong> (như phân tách mọi bước đi xiên thành &ldquo;đi ngang bao nhiêu, đi dọc bao nhiêu&rdquo;), cộng đại số từng cột rồi ghép lại thành một hợp lực duy nhất <span class="math">F<sub>R</sub></span>. Ngoài tác dụng kéo/đẩy (gây tịnh tiến), lực còn gây <strong>tác dụng quay</strong> quanh một trục — đại lượng đo xu hướng quay đó chính là <strong>Mômen M<sub>O</sub></strong>.</p>
+        <div class="lecture-callout">
+          <strong>Ngẫu lực là gì?</strong> Hãy tưởng tượng hai tay bạn vặn vô-lăng: hai lực bằng nhau, song song và ngược chiều. Chúng triệt tiêu nhau khi cộng lực (<span class="math">&sum;F = 0</span>) nên không kéo vô-lăng đi chỗ khác, nhưng <em>cộng dồn</em> để tạo quay thuần túy (<span class="math">M<sub>C</sub> = F&middot;d</span>). Vì thế mômen ngẫu là <strong>véctơ tự do</strong>: đặt ở điểm nào trên vật hay lấy mômen quanh tâm nào cũng cho đúng một giá trị!
+        </div>
       </div>
-      <h3>2. Tam giác tỷ lệ, Varignon &amp; Ngẫu lực</h3>
-      <ul>
-        <li><strong>Tam giác tỷ lệ (a, b, c):</strong> Chiếu ngang nhân <span class="math">a/c</span>, chiếu đứng nhân <span class="math">b/c</span> (không cần bấm arctan).</li>
-        <li><strong>Định lý Varignon (Quy ước CCW là +):</strong> <span class="math">M<sub>O</sub>(<span class="vec">F</span>) = &Delta;x&middot;F<sub>y</sub> &minus; &Delta;y&middot;F<sub>x</sub></span> với <span class="math">&Delta;x = x &minus; x<sub>O</sub>, &Delta;y = y &minus; y<sub>O</sub></span>.</li>
-        <li><strong>Ngẫu lực:</strong> <span class="math">M = F&middot;d</span> là <strong>véctơ tự do</strong> — không phụ thuộc tâm lấy mômen và đặt ở đâu trên vật cũng như nhau.</li>
-      </ul>
+
+      <div class="lecture-section">
+        <h3>2. Giải mã Thông số, Ký hiệu &amp; Quy ước dấu</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Ký hiệu</th><th>Tên gọi</th><th>Đơn vị (SI / US)</th><th>Ý nghĩa &amp; Quy ước dấu</th></tr></thead>
+            <tbody>
+              <tr><td><strong>F<sub>x</sub>, F<sub>y</sub></strong></td><td>Hình chiếu lực</td><td>N, kN / lb, kip</td><td>+x sang phải, +y hướng lên; ngược chiều mũi tên trục mang dấu (&minus;)</td></tr>
+              <tr><td><strong>F<sub>Rx</sub>, F<sub>Ry</sub></strong></td><td>Tổng hình chiếu</td><td>N, kN / lb, kip</td><td><span class="math">F<sub>Rx</sub> = &sum;F<sub>x</sub></span>, <span class="math">F<sub>Ry</sub> = &sum;F<sub>y</sub></span></td></tr>
+              <tr><td><strong>a&ndash;b&ndash;c</strong></td><td>Tam giác tỷ lệ</td><td>Không đơn vị</td><td>a: ngang, b: đứng, c: huyền (3-4-5, 5-12-13, 1-1-&radic;2)</td></tr>
+              <tr><td><strong>&alpha;, &theta;, &phi;<sub>x'</sub></strong></td><td>Các góc phương</td><td>độ (&deg;)</td><td>&alpha; = góc nhọn phụ arctan; &theta; đo CCW từ +x; &phi;<sub>x'</sub> đo từ trục nghiêng x'</td></tr>
+              <tr><td><strong>&Delta;x, &Delta;y</strong></td><td>Tọa độ tương đối</td><td>m / ft</td><td><span class="math">&Delta;x = x &minus; x<sub>O</sub></span>, <span class="math">&Delta;y = y &minus; y<sub>O</sub></span> (điểm đặt <em>trừ</em> tâm O)</td></tr>
+              <tr><td><strong>M<sub>O</sub>, M<sub>C</sub></strong></td><td>Mômen &amp; Ngẫu lực</td><td>N&middot;m / lb&middot;ft</td><td>Ngược chiều kim đồng hồ (<strong>CCW</strong>) là dương (+); cùng chiều (<strong>CW</strong>) là âm (&minus;)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lecture-section">
+        <h3>3. Giảng giải 3 Kỹ thuật cốt lõi &amp; Ví dụ nhanh</h3>
+        <p><strong>(a) Chiếu lực &amp; Bảng góc phần tư (tránh bẫy arctan):</strong> Gọi <span class="math">&alpha; = arctan(|F<sub>Ry</sub>/F<sub>Rx</sub>|)</span> là góc nhọn luôn nằm trong <span class="math">(0&deg;, 90&deg;)</span>. Máy tính bỏ túi <em>không biết</em> véctơ nằm ở góc phần tư nào nên bạn bắt buộc nhìn dấu <span class="math">(F<sub>Rx</sub>, F<sub>Ry</sub>)</span> để đổi sang góc <span class="math">&theta;</span> đo CCW từ <span class="math">+x</span>:</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Góc phần tư</th><th>Dấu (F<sub>Rx</sub>, F<sub>Ry</sub>)</th><th>Góc &theta; (CCW từ +x)</th></tr></thead>
+            <tbody>
+              <tr><td>I (lên-phải)</td><td>(+, +)</td><td><span class="math">&theta; = &alpha;</span></td></tr>
+              <tr><td>II (lên-trái)</td><td>(&minus;, +)</td><td><span class="math">&theta; = 180&deg; &minus; &alpha;</span></td></tr>
+              <tr><td>III (xuống-trái)</td><td>(&minus;, &minus;)</td><td><span class="math">&theta; = 180&deg; + &alpha;</span></td></tr>
+              <tr><td>IV (xuống-phải)</td><td>(+, &minus;)</td><td><span class="math">&theta; = 360&deg; &minus; &alpha;</span> (hoặc góc CW bằng <span class="math">&alpha;</span>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>(b) Tam giác tỷ lệ:</strong> Thay vì bấm <span class="math">arctan(3/4)</span> rồi lấy <span class="math">sin, cos</span> (vừa chậm vừa sai số làm tròn), hãy nhân thẳng phân số: <span class="math">|F<sub>x</sub>| = F&middot;(a/c)</span> và <span class="math">|F<sub>y</sub>| = F&middot;(b/c)</span>.</li>
+          <li><strong>(c) Định lý Varignon (tính mômen bằng tọa độ):</strong> Với lực xiên, tìm tay đòn vuông góc <span class="math">d</span> rất khó. Hãy tách lực thành <span class="math">(F<sub>x</sub>, F<sub>y</sub>)</span> rồi áp công thức tự động cho đúng dấu: <span class="math">M<sub>O</sub> = &Delta;x&middot;F<sub>y</sub> &minus; &Delta;y&middot;F<sub>x</sub></span>. Tại sao có dấu trừ trước <span class="math">&Delta;y&middot;F<sub>x</sub></span>? Vì nếu điểm đặt ở <em>trên</em> tâm O (<span class="math">&Delta;y &gt; 0</span>) mà lực kéo sang <em>phải</em> (<span class="math">F<sub>x</sub> &gt; 0</span>), nó sẽ quay vật cùng chiều kim đồng hồ (CW &rarr; dấu âm!).</li>
+        </ul>
+        <div class="lecture-example">
+          <strong>Ví dụ nhanh (Varignon &amp; góc phần tư):</strong> Nếu <span class="math">F<sub>Rx</sub> = &minus;103 lb, F<sub>Ry</sub> = &minus;42,6 lb</span> (cả hai âm &rArr; góc phần tư III), máy tính cho <span class="math">&alpha; = arctan(42,6/103) = 22,5&deg;</span>. Góc đúng phải là <span class="math">&theta; = 180&deg; + 22,5&deg; = 202&deg;</span> (xem <em>Bài 2-3</em>).
+        </div>
+      </div>
+
+      <div class="lecture-section">
+        <h3>4. Quy trình nhận dạng &amp; Bẫy mất điểm Chương 2</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Đề bài hỏi</th><th>Công thức ưu tiên</th><th>Luyện ngay</th></tr></thead>
+            <tbody>
+              <tr><td>Tìm góc để F<sub>R</sub> dọc +x</td><td>Đặt &sum;F<sub>y</sub> = 0 giải góc &rarr; thế vào &sum;F<sub>x</sub></td><td>Bài 2-1</td></tr>
+              <tr><td>Tổng hợp 3 lực, đo góc CCW/CW/x'</td><td>Lập bảng chiếu Oxy &rarr; kiểm góc phần tư &rarr; đổi gốc đo</td><td>Bài 2-2 &rarr; 2-5</td></tr>
+              <tr><td>Mômen lực xiên / tìm ẩn lực</td><td>Tách (F<sub>x</sub>, F<sub>y</sub>) &rarr; Varignon M<sub>O</sub> = &Delta;x&middot;F<sub>y</sub> &minus; &Delta;y&middot;F<sub>x</sub></td><td>Bài 2-6, 2-7</td></tr>
+              <tr><td>Tổng hợp &amp; bất biến ngẫu lực</td><td>Cộng đại số M<sub>C</sub> = F&middot;d; kiểm tra quanh 2 tâm O, A</td><td>Bài 2-8 &rarr; 2-10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Bẫy hay gặp:</strong> (1) Nhầm góc đo từ trục đứng <span class="math">y</span> thành <span class="math">cos</span> cho <span class="math">F<sub>x</sub></span> (luôn nhớ: <em>kề cos, đối sin</em>); (2) Quên cộng/trừ <span class="math">180&deg;</span> khi <span class="math">F<sub>Rx</sub> &lt; 0</span>; (3) Dùng khoảng cách <em>song song</em> với lực làm tay đòn (tay đòn phải <strong>vuông góc</strong> với giá lực).</p>
+      </div>
     `,
     problems: [
       {
@@ -1429,13 +1504,59 @@ window.TLU_STATICS = [
     title: "Cân bằng Chất điểm & Vật rắn (Vẽ FBD)",
     subtitle: "Hướng dẫn FBD, 20 liên kết & trọn bộ 10 bài tập PDF (3-1 \u2192 3-10)",
     theoryHtml: `
-      <h3>1. Phương trình cân bằng &amp; Quy trình FBD 4 bước</h3>
-      <ul>
-        <li><strong>Chất điểm 2D:</strong> <span class="math">&sum;F<sub>x</sub> = 0, &sum;F<sub>y</sub> = 0</span> (tối đa 2 ẩn/nút).</li>
-        <li><strong>Vật rắn 2D:</strong> <span class="math">&sum;F<sub>x</sub> = 0, &sum;F<sub>y</sub> = 0, &sum;M<sub>O</sub> = 0</span> (tối đa 3 ẩn).</li>
-        <li><strong>Vẽ FBD 4 bước:</strong> (1) Tách vật; (2) Điền tải ngoài &amp; trọng lượng W = m&middot;g; (3) Thay liên kết bằng ẩn đúng phương (xem mục <em>20 Loại Liên kết</em>); (4) Đặt tâm mômen tại khớp nhiều ẩn nhất.</li>
-      </ul>
-      <p><strong>Mẹo dấu âm (&minus;):</strong> Nếu ẩn phản lực ra dấu âm, giữ nguyên giá trị tuyệt đối và kết luận <em>chiều thực ngược với chiều đã giả sử trên FBD</em>.</p>
+      <div class="lecture-section">
+        <h3>1. Bức tranh tổng quan &amp; Bản chất vật lý</h3>
+        <p>Một chiếc dầm, biển báo hay hệ dây treo đứng yên vì mọi xu hướng <strong>kéo đi</strong> và mọi xu hướng <strong>làm quay</strong> đều đã bị triệt tiêu hoàn toàn bởi các gối đỡ. Do đó, bài toán Chương 3 thực chất chỉ xoay quanh một kỹ năng sống còn: <strong>vẽ đúng Sơ đồ vật tự do (FBD)</strong>. Bạn không thể &ldquo;giải phương trình đúng&rdquo; từ một hình vẽ thiếu lực hoặc sai phương phản lực.</p>
+        <div class="lecture-callout">
+          <strong>Nguyên tắc vàng khi đặt phản lực:</strong> Chuyển động nào bị liên kết <em>chặn lại</em> thì tại đó sẽ sinh ra đúng 1 ẩn phản lực chống lại chuyển động đó. Con lăn chỉ chặn lún xuống sàn &rarr; 1 ẩn vuông góc sàn. Khớp bản lề chặn cả đi ngang lẫn đi dọc nhưng cho phép quay &rarr; 2 ẩn lực. Ngàm cứng chặn cả 3 &rarr; 3 ẩn (2 lực + 1 mômen).
+        </div>
+      </div>
+
+      <div class="lecture-section">
+        <h3>2. Giải mã Thông số, Ký hiệu &amp; Loại Liên kết thường gặp</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Ký hiệu</th><th>Tên gọi</th><th>Số ẩn (2D)</th><th>Phương &amp; Quy ước dấu</th></tr></thead>
+            <tbody>
+              <tr><td><strong>T</strong></td><td>Lực căng dây cáp</td><td>1 ẩn lực</td><td>Luôn kéo ra xa nút/vật dọc dây; qua puli nhẵn T hai nhánh bằng nhau</td></tr>
+              <tr><td><strong>N<sub>A</sub></strong></td><td>Con lăn / con chạy / mặt nhẵn</td><td>1 ẩn lực</td><td>Vuông góc (&perp;) với mặt tựa hoặc thanh trượt; trên dốc 30&deg; thì nghiêng 30&deg; với đứng</td></tr>
+              <tr><td><strong>A<sub>x</sub>, A<sub>y</sub></strong></td><td>Khớp bản lề (pin)</td><td>2 ẩn lực</td><td>Giả sử +x phải, +y lên; ra âm thì kết luận ngược chiều giả sử</td></tr>
+              <tr><td><strong>A<sub>x</sub>, A<sub>y</sub>, M<sub>A</sub></strong></td><td>Ngàm cứng (fixed)</td><td>3 ẩn (2 lực + 1 M)</td><td>Thêm ngẫu mômen chống quay M<sub>A</sub>; quy ước CCW (+)</td></tr>
+              <tr><td><strong>&sum;F<sub>x</sub>, &sum;F<sub>y</sub>, &sum;M<sub>O</sub></strong></td><td>3 phương trình cân bằng</td><td>Giải tối đa 3 ẩn</td><td>Chất điểm chỉ có 2 phương trình (&sum;F<sub>x</sub> = 0, &sum;F<sub>y</sub> = 0)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="lecture-section">
+        <h3>3. Quy trình 4 bước vẽ FBD &amp; Mẹo chọn tâm mômen</h3>
+        <ol>
+          <li><strong>Tách vật / Chọn nút:</strong> Tưởng tượng cắt bỏ mọi dây, tường, sàn. Với hệ dây (<em>Bài 3-1, 3-2</em>), chọn nút nào có <strong>nhiều nhất 2 ẩn</strong> để giải trước rồi truyền lực sang nút kế tiếp.</li>
+          <li><strong>Điền tải ngoài &amp; trọng lượng:</strong> Ghi đủ các lực đề cho, ngẫu lực tập trung (nếu có) và <span class="math">W = m&middot;g</span> nếu đề cho khối lượng <span class="math">kg</span>.</li>
+          <li><strong>Thay liên kết bằng ẩn phản lực:</strong> Xem mục <em>20 Loại Liên kết</em> nếu gặp liên kết lạ (con chạy trên rãnh nghiêng, thanh nối 2 khớp...).</li>
+          <li><strong>Chọn tâm lấy mômen thông minh:</strong> Luôn lấy <span class="math">&sum;M = 0</span> tại <strong>khớp có nhiều ẩn nhất</strong> (thường là khớp A hoặc B). Khi đó các ẩn tại tâm có tay đòn <span class="math">d = 0</span> tự động biến mất, phương trình chỉ còn đúng 1 ẩn!</li>
+        </ol>
+        <div class="lecture-example">
+          <strong>Ví dụ nhanh (xử lý ngẫu lực &amp; dấu âm):</strong> Ngẫu lực <span class="math">600 lb&middot;ft CW</span> cộng thẳng <span class="math">&minus;600</span> vào phương trình <span class="math">&sum;M = 0</span> (<strong>không</strong> nhân với cánh tay đòn và <strong>không</strong> đưa vào <span class="math">&sum;F<sub>x</sub>, &sum;F<sub>y</sub></span>!). Nếu giải ra <span class="math">A<sub>y</sub> = &minus;129 lb</span>, nghĩa là phản lực thực có độ lớn <span class="math">129 lb</span> và hướng <em>xuống dưới</em> (ngược chiều lên trên đã giả sử).
+        </div>
+      </div>
+
+      <div class="lecture-section">
+        <h3>4. Quy trình nhận dạng &amp; Bẫy mất điểm Chương 3</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Dạng kết cấu</th><th>Thứ tự phương trình tối ưu</th><th>Luyện ngay</th></tr></thead>
+            <tbody>
+              <tr><td>Hệ dây treo nhiều nút</td><td>Giải nút &le; 2 ẩn trước &rarr; &sum;F<sub>x</sub> = 0, &sum;F<sub>y</sub> = 0</td><td>Bài 3-1, 3-2</td></tr>
+              <tr><td>Ròng rọc nhẵn</td><td>Cùng 1 sợi dây &rArr; cùng độ lớn lực căng T</td><td>Bài 3-3, 3-7</td></tr>
+              <tr><td>Dầm gối chốt + con lăn</td><td>&sum;M<sub>khớp</sub> = 0 &rarr; &sum;F<sub>x</sub> = 0 &rarr; &sum;F<sub>y</sub> = 0</td><td>Bài 3-4, 3-5, 3-10</td></tr>
+              <tr><td>Dầm ngàm cứng</td><td>&sum;F<sub>x</sub> = 0, &sum;F<sub>y</sub> = 0 &rarr; &sum;M<sub>ngàm</sub> = 0 tìm M<sub>A</sub></td><td>Bài 3-6</td></tr>
+              <tr><td>Con chạy trên dốc nghiêng</td><td>Đặt N<sub>A</sub> &perp; dốc &rarr; &sum;M<sub>khớp</sub> = 0 tìm N<sub>A</sub></td><td>Bài 3-8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Bẫy hay gặp:</strong> (1) Đưa ngẫu lực <span class="math">M</span> vào <span class="math">&sum;F<sub>x</sub></span> hoặc nhân thêm tay đòn; (2) Vẽ phản lực con chạy <em>dọc</em> thanh thay vì <em>vuông góc</em> thanh; (3) Quên bước thử lại <span class="math">&sum;M</span> quanh một điểm khác để phát hiện sai dấu ngay trong phòng thi.</p>
+      </div>
     `,
     problems: [
       {

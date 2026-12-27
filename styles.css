@@ -1559,6 +1559,200 @@ table.force-table th.num-col {
   color: var(--accent-flag);
 }
 
+/* === Chapter / Formulas 2-Tab Bar, Pedagogical Lecture & Parameter Decoder === */
+.chapter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.chapter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline);
+  background: var(--surface-page);
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.chapter-tab:active {
+  transform: scale(0.97);
+}
+
+.chapter-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.tab-badge {
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-well);
+  color: var(--ink-secondary);
+}
+
+.chapter-tab.active .tab-badge {
+  background: var(--surface-page);
+  color: var(--accent);
+}
+
+.lecture-card {
+  padding: 24px 28px;
+}
+
+.lecture-section {
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.lecture-section:last-of-type {
+  border-bottom: 0;
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+}
+
+.lecture-section h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18em;
+  margin: 0 0 8px;
+  color: var(--accent);
+}
+
+.lecture-section p {
+  margin: 6px 0;
+}
+
+.lecture-section ul,
+.lecture-section ol {
+  margin: 8px 0;
+  padding-left: 22px;
+}
+
+.lecture-section li {
+  margin-bottom: 6px;
+}
+
+.lecture-callout {
+  margin: 10px 0 4px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--explain-bg);
+  border-radius: 0 var(--radius-inner) var(--radius-inner) 0;
+  font-size: 0.94em;
+  color: var(--ink);
+}
+
+.lecture-example {
+  margin: 10px 0 2px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent-ochre);
+  background: var(--trap-bg);
+  border-radius: 0 var(--radius-inner) var(--radius-inner) 0;
+  font-size: 0.93em;
+  color: var(--trap-ink);
+}
+
+.lecture-cta {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.params-strip {
+  margin: 0 0 14px;
+  padding: 4px 0 4px 12px;
+  border-left: 2px solid var(--hairline);
+  font-size: 0.87em;
+  color: var(--ink-secondary);
+}
+
+.params-summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+}
+
+.params-summary::-webkit-details-marker {
+  display: none;
+}
+
+.params-summary::before {
+  content: "\25B8";
+  display: inline-block;
+  font-size: 10px;
+  color: var(--accent);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.params-strip[open] .params-summary::before {
+  transform: rotate(90deg);
+}
+
+.params-list {
+  list-style: none;
+  padding: 6px 0 2px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 16px;
+}
+
+.params-list li {
+  line-height: 1.48;
+}
+
+.params-list strong {
+  color: var(--ink);
+}
+
+.glossary-table td.glossary-sym {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.glossary-group {
+  font-size: 11px;
+  color: var(--ink-tertiary);
+  margin-top: 2px;
+}
+
+.glossary-unit {
+  font-size: 12.5px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.glossary-sign {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  margin-top: 3px;
+}
+
 /* === Pointer-only Hover Effects (motion-craft) === */
 @media (hover: hover) and (pointer: fine) {
   .icon-btn:hover,
@@ -1566,6 +1760,7 @@ table.force-table th.num-col {
   .sidebar-expand-btn:hover,
   .btn:hover:not(:disabled):not(.btn-primary):not(.btn-teal):not(.btn-explain-on),
   .pill-btn:hover:not(.active),
+  .chapter-tab:hover:not(.active),
   .layer-btn:hover:not(.active):not(.active-amber),
   .quiz-option:hover:not(:disabled) {
     background: var(--surface-well);
@@ -1573,7 +1768,8 @@ table.force-table th.num-col {
   }
 
   .btn-primary:hover:not(:disabled),
-  .pill-btn.active:hover {
+  .pill-btn.active:hover,
+  .chapter-tab.active:hover {
     background: var(--accent-hover);
     border-color: var(--accent-hover);
   }
@@ -1657,8 +1853,17 @@ table.force-table th.num-col {
   }
 
   .btn,
-  .pill-btn {
+  .pill-btn,
+  .chapter-tab {
     min-height: 38px;
+  }
+
+  .lecture-card {
+    padding: 18px 16px;
+  }
+
+  .params-list {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1677,6 +1882,7 @@ table.force-table th.num-col {
   .nav-btn,
   .btn,
   .pill-btn,
+  .chapter-tab,
   .layer-btn,
   .formula-inline-link,
   .quiz-option,
@@ -1691,11 +1897,16 @@ table.force-table th.num-col {
   .nav-btn:active,
   .btn:active,
   .pill-btn:active,
+  .chapter-tab:active,
   .layer-btn:active,
   .formula-inline-link:active,
   .quiz-option:active,
   .sidebar-expand-btn:active {
     transform: none;
+  }
+
+  .params-summary::before {
+    transition-duration: 0.01ms;
   }
 }
 
@@ -1709,6 +1920,8 @@ table.force-table th.num-col {
   .steps-actions,
   .problem-pills,
   .problem-pager,
+  .chapter-tabs,
+  .lecture-cta,
   .math-formula-bar,
   .step-formula-inline {
     display: none !important;
